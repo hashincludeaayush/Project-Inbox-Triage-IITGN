@@ -16,7 +16,7 @@ B77-02734,My cash transaction isn't showing on my account,TRANSFERS,transfer_not
 B77-02744,"How much time do transfers take? I sent money to a friend who needs it fast. It's been hours, and the money has not gone through.",TRANSFERS,transfer_not_received_by_recipient,Agree,
 B77-02774,"I'm trying to make a payment to my new landlord. Even though the payment was sent a few days ago, it isn't clearing on their side. Can you verify that payment has been made?",TRANSFERS,transfer_not_received_by_recipient,Agree,
 B77-02951,What currencies and cards do you support?,CARDS,supported_cards_and_currencies,Agree,
-B77-03174,"My money has disappeared. I had recently added money in, and saw it was there and went through. Now it's gone. What is happening?",TOPUPS,top_up_reverted,Disagree,"the queue is correct its related to topups but the intent is wrong, it seems to berelated to something else"
+B77-03174,"My money has disappeared. I had recently added money in, and saw it was there and went through. Now it's gone. What is happening?",TOPUPS,top_up_reverted,Agree,"The top-up completed and then disappeared, matching the top_up_reverted intent."
 B77-03383,"I deposited a cheque, why isn't my balance showing that I did?",TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,Agree,
 B77-03462,where is my money from this morning,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,Agree,
 B77-03708,how to change name on account,ACCOUNT,edit_personal_details,Agree,
