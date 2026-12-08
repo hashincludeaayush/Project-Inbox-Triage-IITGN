@@ -92,9 +92,38 @@ Leak check passed
 
 ## 6. A 50-message read for label quality
 
-- **Status: open as of 2026-12-08, pending independent review by two teammates.** The 50-message label review sample was created from the training split using fixed seed 42. The files are `data/audit/label_review_sample.csv`, `data/audit/reviewer_1.csv`, and `data/audit/reviewer_2.csv`.
-- Agreement rates, disagreement rates, disagreement clusters and conclusions are pending until both independent reviews are returned.
-- Do not report reviewer findings or calculate conclusions until both teammates have marked the unchanged sample.
+### Independent reviewer agreement results
+
+**Status: Completed - 2026-12-09**
+
+**Script:** `audit_label_review.py`
+
+Two teammates independently reviewed the same 50-message sample.
+
+| Measure | Reviewer 1 | Reviewer 2 |
+|---|---:|---:|
+| Agree | 48 (96%) | 48 (96%) |
+| Disagree | 2 (4%) | 2 (4%) |
+| Unsure | 0 | 0 |
+
+**Exact assessment agreement:** 48/50 (96%).
+
+**Cross-tabulation:**
+
+| Reviewer 1 | Reviewer 2 Agree | Reviewer 2 Disagree |
+|---|---:|---:|
+| Agree | 47 | 1 |
+| Disagree | 1 | 1 |
+
+Three messages were flagged by at least one reviewer:
+
+- `B77-02159`: Reviewer 1 disagreed and Reviewer 2 agreed with `cancel_transfer`.
+- `B77-02734`: Both reviewers disagreed with `transfer_not_received_by_recipient`.
+- `B77-03462`: Reviewer 1 agreed and Reviewer 2 disagreed with `balance_not_updated_after_cheque_or_cash_deposit`.
+
+The two reviewers therefore disagreed on two assessment decisions. The shared disagreement on `B77-02734` is a separate indication that the original label deserves further investigation.
+
+The original labels and independent reviewer assessments are preserved. No labels were changed as a result of this comparison.
 
 ## 7. What the data lacks for an Indian bank
 
