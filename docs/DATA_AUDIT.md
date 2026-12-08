@@ -1,58 +1,126 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Data audit
 
-Owner: <Data and Evaluation Owner>. Due at the Stage 1 gate, Mon 7 Dec, 23:59 IST.
+Owner: Data and Evaluation Owner. Due at the Stage 1 gate, Mon 7 Dec, 23:59 IST.
 
 Answer every question below with a number, a table or a short quote from the data, and name the script that produced it. A question you cannot answer yet stays visible with "open" and a date. Nothing here should be guessed.
+
+## Stage 1 duplicate and split status
+
+- **Script:** `src/data.py`
+- **Split policy:** fixed seed 42, normalized-text-group units, 80/20 by original intent, all 100 rows from `data/oos_val.csv` appended to validation.
+- **Duplicate audit:** 31 normalized duplicate groups; 30 same-intent groups retained in full; 1 conflicting-intent group found.
+- **Approved conflict handling:** DEC-002 excludes `B77-02003` ("Has my top up gone through?", `pending_top_up`) and `B77-03161` ("Has my top-up gone through?", `top_up_reverted`). Both original records and labels remain documented in this audit and DEC-002.
+- **Frozen overlaps:** official `python client/accept.py leaks --train data/splits/train.csv --val data/splits/val.csv` result: the split has 20 training texts that also appear in the frozen test. These overlaps were not manually inspected and the frozen test was not changed. **Open as of 2026-12-08:** final treatment remains pending TA/client clarification.
 
 ## 1. Sources and licences
 
 | Source | Link you downloaded from | Licence | Rows you received | What the licence lets you do | How you will cite it |
 |---|---|---|---|---|---|
-| Banking77 train | | | | | |
-| Banking77 test | | | | | |
-| CLINC150 | | | | | |
+| Banking77 train | `https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv` | CC BY 4.0 | 10,003 original messages | Use and adapt the source with attribution under CC BY 4.0 | Casanueva et al. (2020), "Efficient Intent Detection with Dual Sentence Encoders", PolyAI, via the task-specific-datasets repository |
+| Banking77 test | `https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv` | CC BY 4.0 | 3,080 messages | Use and adapt the source with attribution under CC BY 4.0 | Casanueva et al. (2020), "Efficient Intent Detection with Dual Sentence Encoders", PolyAI, via the task-specific-datasets repository |
+| CLINC150 | `https://raw.githubusercontent.com/clinc/oos-eval/master/data/data_full.json` | CC BY 3.0 | 100 OOS validation messages appended to the validation split; 100 OOS training messages supplied in `data/oos_train.csv` but not currently used | Use and adapt the source with attribution under CC BY 3.0 | Larson et al. (2019), "An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction", EMNLP |
 
-- Did `client/build_data.py` report that every file matches the client's copy?
-- Copies of these datasets exist on other sites. Why does the source you use matter?
+The licence entries are confirmed against the project source documentation in `README.md`: Banking77 is listed as CC BY 4.0 and CLINC150 as CC BY 3.0.
+
+- Did `client/build_data.py` report that every file matches the client's copy? **Open as of 2026-12-08:** no saved run transcript is included in this audit. `client/build_data.py` contains byte-for-byte SHA-256 checks for all three raw downloads and the two generated scored files, and would stop on a mismatch. The frozen-test and field-A output checks are encoded in the script as `6f0c377f...` and `cda57b14...` respectively. Re-run from the repository root before publishing a report if a fresh verification transcript is required.
+- Copies of these datasets exist on other sites. Why does the source you use matter? Each source is relevant for provenance and licence compliance, and `client/build_data.py` pins the exact raw file hashes rather than assuming a visually similar copy is the same data. Using a mismatched download would change the frozen-test or field-A population and invalidate the client's byte-for-byte scoring setup.
 
 ## 2. Counts and balance
 
-- How many training messages does each intent have, and each queue once the official map is applied? Show the smallest and largest five intents.
-- How does the queue mix of the training data compare with the frozen test? Why might the two differ?
-- Which queue is smallest, and what does a small queue usually do to a model's errors on it?
+**Script:** Read-only pandas audit from the repository root, using `data/splits/train.csv`, `data/frozen_test.csv` and `client/intent_to_queue.csv`.
+
+The smallest five training intents are `contactless_not_working` (28), `virtual_card_not_working` (33), `card_acceptance` (47), `card_swallowed` (49) and `lost_or_stolen_card` (66).
+
+The largest five are `card_payment_fee_charged` (150), `direct_debit_payment_not_recognised` (146), `balance_not_updated_after_cheque_or_cash_deposit` (145), `wrong_amount_of_cash_received` (144) and `cash_withdrawal_charge` (142).
+
+| Queue | Training count | Training % | Frozen-test count | Frozen-test % |
+|---|---:|---:|---:|---:|
+| ACCOUNT | 810 | 10.12% | 360 | 10.65% |
+| CARDS | 1,912 | 23.88% | 840 | 24.85% |
+| CASH | 516 | 6.45% | 200 | 5.92% |
+| CHARGES | 2,050 | 25.61% | 680 | 20.12% |
+| FRAUD | 640 | 7.99% | 240 | 7.10% |
+| TOPUPS | 950 | 11.87% | 360 | 10.65% |
+| TRANSFERS | 1,128 | 14.09% | 400 | 11.83% |
+| OUT_OF_SCOPE | 0 | 0% | 300 | 8.88% |
+
+CHARGES is the largest training queue and CASH is the smallest. The frozen test includes 300 OUT_OF_SCOPE messages, while the training split contains none. The queue proportions also differ, particularly for CHARGES and TRANSFERS. A smaller queue has fewer examples for learning, which can make its predictions less reliable.
 
 ## 3. Message length
 
-- What are the shortest, median, 95th percentile and longest message lengths in words?
-- Read the five longest and the five shortest messages. What will your system do with each kind, and with an empty message?
+**Script:** Read-only pandas audit over `data/splits/train.csv`; length is measured as `len(text.split())`.
+
+| Measure | Word count |
+|---|---:|
+| Shortest | 2 |
+| Median | 10 |
+| 95th percentile | 30 |
+| Longest | 78 |
+
+The five shortest examples include "Cancel Transaction", "passcode retrieval", "Lost password", "Transfer declined." and "Supported countries". The five longest include detailed messages about unexpected fees, account verification, merchant refunds and duplicate payments. Short messages may provide limited context; longer messages may include multiple details. Empty messages should not be assigned an invented queue and should follow the agreed HUMAN handoff behavior.
 
 ## 4. Repeats and conflicts
 
-- How do you normalise text before comparing messages (case, punctuation, spaces)? Write the rule down.
-- After normalising, how many training messages repeat? Does any text appear with two different intents?
-- What do you do with repeats and conflicts (keep, drop, merge), and why? Record the decision in `docs/DECISIONS.md`.
+- How do you normalise text before comparing messages (case, punctuation, spaces)? The rule is implemented by `src/data.py` and `client/accept.py`: lowercase the text; replace characters outside `a-z`, `0-9`, and spaces with spaces; collapse repeated whitespace to one space; then strip leading and trailing spaces. Concretely: `re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", text.lower())).strip()`.
+- After normalising, how many training messages repeat? `src/data.py` found 31 normalized duplicate groups in the 10,003-row original Banking77 training input. It found 30 same-intent duplicate groups and 1 conflicting-intent group. The official leakage checker reports 28 repeated texts inside the 8,006-row final training file. The different count is because the latter is a message-level/repeated-text check after conflict exclusions and split construction. No text appears with two different intents in the final modelling splits.
+- What do you do with repeats and conflicts (keep, drop, merge), and why? DEC-001 halted split construction after the conflicting normalized text was discovered. DEC-002 then approved exclusion of only the two conflicting records, `B77-02003` ("Has my top up gone through?", `pending_top_up`) and `B77-03161` ("Has my top-up gone through?", `top_up_reverted`), while retaining all rows in the 30 same-intent duplicate groups intact. The normalized duplicate groups are kept as units on one side of the split so evidence from repeated text cannot leak across train and validation.
 
 ## 5. Overlaps between sets
 
 - Paste the output of `python client/accept.py leaks --train data/splits/train.csv --val data/splits/val.csv`.
-- How did you build the split: fraction, stratification, seed, and how repeats were kept on one side?
-- Does any training text also appear in the frozen test? If so, what will you do about it, and how will you report it?
+
+```text
+Leak check: 8006 training rows, 2095 validation rows (text compared after lower-casing and removing punctuation)
+-------------------------------------------------------------------------------------------------
+Validation rows whose text also appears in training: 0   PASS
+Rows of field_a.csv that appear in training: 0   PASS
+Repeated texts inside training: 28   (for your data audit)
+Training texts that also appear in the frozen test: 20   (decide what to do, and record it)
+-------------------------------------------------------------------------------------------------
+Leak check passed
+```
+
+- How did you build the split: fraction, stratification, seed, and how repeats were kept on one side? `src/data.py` uses fixed seed 42 and normalized-text groups as independent units, with 20% of each intent's units assigned to validation and the rest to training. Each normalized-text group remains entirely on one side, and intents with only one independent group remain in training. The final validation appends all 100 rows from `data/oos_val.csv`, producing 1,995 Banking77 validation rows plus 100 OOS rows and 2,095 validation rows total. Final training is 8,006 rows. Train/validation normalized-text overlap is 0.
+- Does any training text also appear in the frozen test? If so, what will you do about it, and how will you report it? Yes. The official checker reports 20 training texts that also appear in `data/frozen_test.csv`; this is informational and is distinct from the 0 validation-overlap and 0 field-A-overlap checks. The frozen test is not changed, and no frozen-test evaluation is performed here. **Open as of 2026-12-08:** final treatment remains pending TA/client clarification; it must be reported in `DECISIONS.md` or a new decision before any frozen-test run rather than silently removing or altering records.
+
+**Verified split hashes**
+
+| File | SHA-256 |
+|---|---|
+| `data/splits/train.csv` | `EFDBFBBCF997F7262DA1D861BC7A487E122DEAD69E25D7C28D2252054ADDE710` |
+| `data/splits/val.csv` | `4112290646DF77F7B2230D927221E5607FFBB0C56A2DC43155FA59A07776D182` |
 
 ## 6. A 50-message read for label quality
 
-- Draw 50 training messages at random with a fixed seed (record the seed). Two members each mark every message as agree, disagree or unsure with its label, using `client/queues.md` and the map.
-- What share do you disagree with? Where do the disagreements cluster?
-- If some labels are wrong, what is the most accuracy any model could honestly show, and what does that tell you about a vendor quoting a single accuracy figure?
+- **Status: open as of 2026-12-08, pending independent review by two teammates.** The 50-message label review sample was created from the training split using fixed seed 42. The files are `data/audit/label_review_sample.csv`, `data/audit/reviewer_1.csv`, and `data/audit/reviewer_2.csv`.
+- Agreement rates, disagreement rates, disagreement clusters and conclusions are pending until both independent reviews are returned.
+- Do not report reviewer findings or calculate conclusions until both teammates have marked the unchanged sample.
 
 ## 7. What the data lacks for an Indian bank
 
-- List the words, payment systems, currency, languages and kinds of request an Indian customer would use that the training data does not contain. Count how often a few of them appear in training.
-- How will field sample B test this gap, and what result would worry you?
+**Script:** Read-only case-insensitive substring search over `data/splits/train.csv`.
+
+| Term searched | Matching rows |
+|---|---:|
+| UPI | 2 |
+| IMPS | 0 |
+| NEFT | 0 |
+| RTGS | 0 |
+| rupee | 0 |
+| INR | 0 |
+| GPay | 0 |
+| PhonePe | 0 |
+| Paytm | 0 |
+| Aadhaar | 0 |
+| Aadhar | 0 |
+| KYC | 0 |
+| Hinglish | 0 |
+
+These are substring-match counts, not confirmed semantic mentions. The data has little explicit coverage of Indian payment systems, currency terms and identity-verification vocabulary. Field sample B should test this gap with realistic, privacy-safe Indian banking messages, including UPI, rupees, KYC and Hinglish. A high rate of incorrect routing or HUMAN handoff on these examples would be concerning.
 
 ## 8. Decisions taken from this audit
 
 | Decision | Entry in `docs/DECISIONS.md` | Owner |
 |---|---|---|
-| | | |
+| DEC-001: halted split construction after the conflicting normalized-text intents were discovered | [DEC-001](DECISIONS.md#dec-001-halt-split-construction-for-conflicting-normalized-text-intents) | Data and Evaluation Owner |
+| DEC-002: excluded the two approved conflicting top-up records and preserved the 30 same-intent duplicate groups | [DEC-002](DECISIONS.md#dec-002-exclude-the-approved-conflicting-top-up-records-and-preserve-duplicate-groups) | Data and Evaluation Owner |
