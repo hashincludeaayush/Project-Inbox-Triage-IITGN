@@ -1,6 +1,6 @@
 # Source code
 
-You write all of it. No model code is supplied. The layout below is a suggestion that keeps ownership clear; change it if you have a better reason, and record the reason in `docs/DECISIONS.md`
+You write all of it. No model code is supplied. The layout below is a suggestion that keeps ownership clear; change it if you have a better reason, and record the reason in `docs/DECISIONS.md`.
 
 | Module | Owner | What it must do | Serves |
 |---|---|---|---|
