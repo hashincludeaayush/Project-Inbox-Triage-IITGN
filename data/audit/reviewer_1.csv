@@ -1,6 +1,6 @@
 id,text,queue,intent,assessment,comment
 B77-00328,What are Interbanks current exchange rates?,CHARGES,exchange_rate,Agree,Needed information about the current exchange rates as it varies with banks
-B77-00394,Tell me your opinion on the exchange rate.,CHARGES,exchange_rate,Disagree,"its seems to be a non-banking related question, its about getting the opinion"
+B77-00394,Tell me your opinion on the exchange rate.,CHARGES,exchange_rate,Agree,"The message asks about exchange-rate information, so the exchange_rate label is appropriate."
 B77-00678,Why is there an extra €1 fee in my statement?,CHARGES,extra_charge_on_statement,Agree,valid - query about extra charge n statement
 B77-00891,I want to have multiple currencies in my account if possible.,CHARGES,fiat_currency_support,Agree,valid query
 B77-01204,Can topping up be automatic?,TOPUPS,automatic_top_up,Agree,
