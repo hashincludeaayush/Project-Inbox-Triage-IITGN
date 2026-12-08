@@ -16,6 +16,7 @@ Rules:
 | DEC-000 | Example | Cap message length at 64 tokens | Example | Example |
 | DEC-001 | 2026-12-07 | Halt split construction for conflicting normalized-text intents | Data and Evaluation Owner | Pending peer review |
 | DEC-002 | 2026-12-07 | Exclude the approved conflicting top-up records and preserve duplicate groups | Data and Evaluation Owner | Pending peer review |
+| DEC-003 | 2026-12-08 | Reject deterministic keyword rules for production and proceed to learned models | Baseline and Operating-Point Owner | Pending peer review |
 
 ## Entry format
 
@@ -51,3 +52,14 @@ Rules:
 - **Alternatives eliminated:** Excluding all normalized duplicates (would discard valid repeated evidence); using `groupby().first()` (would reduce the 30 same-intent groups); relabeling one record without authority (would override the source labels); retaining the conflict in a split (would create an ambiguous intent target).
 - **E, Explain and record:** The approved conflict contains `B77-02003`, text "Has my top up gone through?", intent `pending_top_up`, queue `TOPUPS`, and `B77-03161`, text "Has my top-up gone through?", intent `top_up_reverted`, queue `TOPUPS`. Both normalize to the same text, so both are omitted from modelling. Their original details remain in the duplicate audit. The 30 same-intent groups remain complete and are split as units.
 - **What would change this decision:** An explicit TA/client correction to the conflicting intent labels or an approved changed policy for these records.
+
+### DEC-003 Reject deterministic keyword rules for production and proceed to learned models
+
+- **Date and owner:** 2026-12-08, Baseline and Operating-Point Owner. **Reviewed by:** Pending in pull request.
+- **P, Partition:** Validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope), built under DEC-002.
+- **R, Reference first:** All-human baseline (0% auto-routed, 2,095 handed to a person): Rs 12,000 per 1,000 messages, 0 fraud missed, 0 out-of-scope auto-routed, 0% misroute rate (client acceptance ceiling in `client/accept.py`).
+- **O, One change:** Implement ordered rule matching from `client/keyword_rules.csv` (first match wins, unmatched routed to `HUMAN`) in `src/keyword_router.py` and evaluate via `client/accept.py score` (`results/val/keyword.json`).
+- **V, Verified where we did not tune:** Scored on `data/splits/val.csv` (`results/val/keyword.json`); `data/frozen_test.csv` and field samples were not touched in Phase 1.
+- **Alternatives eliminated:** Deploying `client/keyword_rules.csv` as-is (fails 4 of 5 acceptance terms in `results/val/keyword.json`: auto-routes only 733 of 2,095 messages [35.0% vs. >= 70% limit], misroutes 97 of 733 auto-routed messages [13.2% vs. <= 3% limit], sends 3 of 159 fraud messages to a wrong queue [vs. <= 2 limit], and raises cost to Rs 12,517 per 1,000 messages [vs. < Rs 12,000 limit]); all-human routing (meets safety limits at Rs 12,000 per 1,000 messages, but fails the >= 70% automation target).
+- **E, Explain and record:** Deterministic keyword matching achieves 35.0% automation while generating 97 misroutes and 3 missed fraud cases, resulting in Rs 12,517 per 1,000 messages—Rs 517 worse than routing 100% of messages to human agents (`results/val/keyword.json`). The client's claim that existing keyword rules suffice is disproved on validation; `results/val/keyword.json` is recorded as our Phase 1 baseline, and we proceed to Phase 2 learned classifiers (`src/baseline.py` and `src/neural.py`) with calibrated probability thresholds.
+- **What would change this decision:** Nothing for the standalone rule set; however, high-precision `FRAUD` rules from `client/keyword_rules.csv` may be tested as a post-model safety override if learned models miss fraud on validation.
