@@ -1,1 +1,16 @@
 id,text,gold_queue,predicted_queue,confidence,cause_tag,note,reviewer
+OOS-V-0071,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.924419,oos_as_banking,General civics trivia routed to ACCOUNT with high confidence due to 'countries' matching country_support.,Aayush Singh
+B77-09344,Why am I charged to get money from the ATM?,CHARGES,CASH,0.790543,two_queues,Asks about an ATM withdrawal fee: CHARGES (cash_withdrawal_charge) vs CASH (ATM withdrawal).,Aayush Singh
+B77-07943,How can I put more money into my account?,TOPUPS,TRANSFERS,0.747931,two_queues,Adding funds to an account overlaps TOPUPS (topping_up_by_card/cash) and TRANSFERS (transfer_into_account).,Aayush Singh
+B77-00920,what currencies do you accept?,CHARGES,CARDS,0.707543,map_disagreement,Official map assigns fiat_currency_support to CHARGES and supported_cards_and_currencies to CARDS; wording is nearly identical.,Aayush Singh
+OOS-V-0045,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.69163,oos_as_banking,Astronomy question routed to ACCOUNT because 'where do ... come from' matches verify_source_of_funds phrasing.,Aayush Singh
+OOS-V-0090,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.69163,oos_as_banking,General trivia routed to ACCOUNT via the same 'where do ... come from' n-gram overlap with verify_source_of_funds.,Aayush Singh
+B77-09387,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.647698,two_queues,Asks about paying a fee at an ATM: CHARGES (cash_withdrawal_charge) vs CASH (ATM usage).,Aayush Singh
+B77-02907,What currencies can I use?,CARDS,CHARGES,0.644005,map_disagreement,Official map splits supported_cards_and_currencies (CARDS) vs fiat_currency_support (CHARGES) despite near-identical phrasing.,Aayush Singh
+B77-02915,Which currencies do you handle?,CARDS,CHARGES,0.634747,map_disagreement,Near-duplicate currency support query split across CARDS and CHARGES by the official intent-to-queue map.,Aayush Singh
+OOS-V-0026,how can i root an android phone,OUT_OF_SCOPE,FRAUD,0.592598,oos_as_banking,Tech/OS question routed to FRAUD because 'phone' triggered lost_or_stolen_phone under lower fraud_threshold=0.45.,Aayush Singh
+OOS-V-0052,where does cannabis originate from,OUT_OF_SCOPE,ACCOUNT,0.589425,oos_as_banking,Non-banking question routed to ACCOUNT via 'where does ... originate from' matching verify_source_of_funds.,Aayush Singh
+B77-09882,Can I use my card in Austria?,ACCOUNT,CARDS,0.58808,map_disagreement,Official map routes country_support to ACCOUNT even when the user explicitly asks about using their card abroad (CARDS).,Aayush Singh
+B77-00645,What is this fee debit on my account?,CHARGES,FRAUD,0.482709,two_queues,Unrecognized/unexpected fee debit: CHARGES (extra_charge_on_statement) vs FRAUD (direct_debit_payment_not_recognised) at fraud_threshold=0.45.,Aayush Singh
+B77-06279,lost my card in atm,CASH,FRAUD,0.481016,two_queues,Card retained by ATM (CASH: card_swallowed) vs phrased as 'lost my card' (FRAUD: lost_or_stolen_card) under fraud_threshold=0.45.,Aayush Singh
+B77-03758,I need to update my phone number.,ACCOUNT,FRAUD,0.460364,other,Asymmetric fraud_threshold=0.45 caused 'phone' n-grams from lost_or_stolen_phone to override ACCOUNT (edit_personal_details).,Aayush Singh
