@@ -13,59 +13,56 @@ from config import (
 )
 
 
-def normalize_text(text: str) -> str:
-    """Lowercase, replace non-alphanumerics with spaces, and collapse whitespace."""
-    cleaned = re.sub(r"[^a-z0-9 ]", " ", text.lower())
-    return re.sub(r"\s+", " ", cleaned).strip()
+def prepare_text(text: str) -> str:
+    """Lowercase and collapse whitespace without stripping regex-relevant characters."""
+    return re.sub(r"\s+", " ", str(text).lower()).strip()
 
 
-def load_rules(rules_path: Path) -> list[tuple[str, list[re.Pattern]]]:
-    """Load ordered (queue, compiled_patterns) rules from client/keyword_rules.csv."""
+def load_rules(rules_path: Path) -> list[tuple[str, re.Pattern]]:
+    """Load ordered (queue, compiled_regex) rules from client/keyword_rules.csv."""
     if not rules_path.exists():
         sys.exit(f"STOP: Rules file not found at {rules_path}")
 
-    rules: list[tuple[str, list[re.Pattern]]] = []
+    rules: list[tuple[str, re.Pattern]] = []
     with open(rules_path, mode="r", newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         if not reader.fieldnames or "queue" not in reader.fieldnames:
             sys.exit(f"STOP: {rules_path} must contain a 'queue' column.")
 
-        # Support 'keywords', 'keyword', or 'pattern' column names
-        kw_col = next(
-            (c for c in ("keywords", "keyword", "pattern") if c in reader.fieldnames),
+        pattern_col = next(
+            (c for c in ("pattern", "regex", "keywords", "keyword") if c in reader.fieldnames),
             None,
         )
-        if kw_col is None:
-            sys.exit(f"STOP: {rules_path} needs a 'keywords' or 'keyword' column.")
+        if pattern_col is None:
+            sys.exit(f"STOP: {rules_path} needs a pattern/regex/keywords column.")
 
-        for row in reader:
+        for line_num, row in enumerate(reader, start=2):
             queue = row["queue"].strip().upper()
             if queue not in ALLOWED_QUEUES:
-                sys.exit(f"STOP: Invalid queue '{queue}' in {rules_path}.")
+                sys.exit(f"STOP: Invalid queue '{queue}' on line {line_num} of {rules_path}.")
 
-            # Split on '|' or ',' in case a single row lists multiple keywords
-            raw_terms = re.split(r"[|,]", row[kw_col])
-            patterns = []
-            for term in raw_terms:
-                norm_term = normalize_text(term)
-                if norm_term:
-                    # Word-boundary match prevents partial-word false positives
-                    patterns.append(re.compile(rf"\b{re.escape(norm_term)}\b"))
+            raw_pattern = row[pattern_col].strip()
+            if not raw_pattern:
+                continue
 
-            if patterns:
-                rules.append((queue, patterns))
+            try:
+                compiled = re.compile(raw_pattern, flags=re.IGNORECASE)
+            except re.error as exc:
+                sys.exit(f"STOP: Invalid regex on line {line_num} ({raw_pattern!r}): {exc}")
+
+            rules.append((queue, compiled))
 
     return rules
 
 
-def route_message(text: str, rules: list[tuple[str, list[re.Pattern]]]) -> str:
-    """Return the queue of the first matching rule, or HUMAN if none match."""
-    norm_msg = normalize_text(text)
-    if not norm_msg:
+def route_message(text: str, rules: list[tuple[str, re.Pattern]]) -> str:
+    """Evaluate compiled regex rules in order; return first matching queue or HUMAN."""
+    cleaned = prepare_text(text)
+    if not cleaned:
         return FALLBACK_QUEUE
 
-    for queue, patterns in rules:
-        if any(pattern.search(norm_msg) for pattern in patterns):
+    for queue, pattern in rules:
+        if pattern.search(cleaned):
             return queue
 
     return FALLBACK_QUEUE
@@ -98,7 +95,7 @@ def run_router(rules_path: Path, input_path: Path, output_path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run deterministic keyword router.")
+    parser = argparse.ArgumentParser(description="Run deterministic regex keyword router.")
     parser.add_argument("--rules", type=Path, default=RULES_PATH, help="Path to keyword_rules.csv")
     parser.add_argument("--input", type=Path, default=VAL_SPLIT_PATH, help="Path to input CSV")
     parser.add_argument("--output", type=Path, default=VAL_PRED_PATH, help="Path to output CSV")
