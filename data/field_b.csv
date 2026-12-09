@@ -9,7 +9,7 @@ B07,My replacement debit card was dispatched weeks ago but still has not reached
 B08,Naya card aa gaya hai but app mein activate nahi ho raha. Can someone help?,CARDS,CARDS,CARDS
 B09,My debit card keeps getting declined at shops even though it has not expired.,CARDS,CARDS,CARDS
 B10,"Card ka PIN reset karna hai, but app keeps showing an error when I try.",CARDS,CARDS,CARDS
-B11,Please tell me how to temporarily freeze my misplaced debit card. I may have left it at home.,CARDS,CARDS,CARDS
+B11,Please tell me how to temporarily freeze my misplaced debit card. I may have left it at home.,FRAUD,FRAUD,FRAUD
 B12,My credit card statement shows the same annual fee twice. Please explain and correct it.,CHARGES,CHARGES,CHARGES
 B13,International card payment par exchange rate ke alawa extra charge laga hai. Why?,CHARGES,CHARGES,CHARGES
 B14,The shop charged my card two times for one purchase. I need the duplicate amount reversed.,CHARGES,CHARGES,CHARGES
