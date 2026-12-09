@@ -1,41 +1,41 @@
-id,text,reference_queue,label_1,label_2,queue
-B01,Mere account se ek UPI payment gaya hai jo maine approve nahi kiya. Please check this urgently.,FRAUD,,,
-B02,"I did not make this card purchase, but the amount has been debited. I need to report it as fraud.",FRAUD,,,
-B03,"Mere phone par kisi ne bank ban ke call kiya, uske baad unknown transaction dikha. I did not share an OTP.",FRAUD,,,
-B04,Someone has used my debit card online without my permission. Please block it and investigate the payment.,FRAUD,,,
-B05,Mera SIM achanak band hua aur ab account se paise transfer hue hain jo maine nahi kiye.,FRAUD,,,
-B06,"ATM se cash nikala gaya dikh raha hai, but I was not at the ATM and did not withdraw it.",FRAUD,,,
-B07,My replacement debit card was dispatched weeks ago but still has not reached me.,CARDS,,,
-B08,Naya card aa gaya hai but app mein activate nahi ho raha. Can someone help?,CARDS,,,
-B09,My debit card keeps getting declined at shops even though it has not expired.,CARDS,,,
-B10,"Card ka PIN reset karna hai, but app keeps showing an error when I try.",CARDS,,,
-B11,Please tell me how to temporarily freeze my misplaced debit card. I may have left it at home.,CARDS,,,
-B12,My credit card statement shows the same annual fee twice. Please explain and correct it.,CHARGES,,,
-B13,International card payment par exchange rate ke alawa extra charge laga hai. Why?,CHARGES,,,
-B14,The shop charged my card two times for one purchase. I need the duplicate amount reversed.,CHARGES,,,
-B15,"Maine payment cancel ki thi, but refund abhi tak card statement mein show nahi hua.",CHARGES,,,
-B16,A late-payment fee appeared even though I paid before the due date. Please check the charge.,CHARGES,,,
-B17,"UPI se paise cut gaye, lekin receiver ko payment nahi mila. Transaction is still pending.",TRANSFERS,,,
-B18,My NEFT transfer has been pending since yesterday and the beneficiary has not received it.,TRANSFERS,,,
-B19,IMPS failed on the app but the amount was debited from my account. How can I trace it?,TRANSFERS,,,
-B20,Galat beneficiary ko transfer ho gaya. Please tell me what steps I can take to recover it.,TRANSFERS,,,
-B21,"I added a new payee, but the bank app will not let me send the transfer.",TRANSFERS,,,
-B22,"My account top-up using UPI failed, but the top-up amount was debited.",TOPUPS,,,
-B23,"I loaded money into my card from my bank account, but the available balance did not change.",TOPUPS,,,
-B24,"Cash deposit karke account top up kiya tha, but app still shows the old balance.",TOPUPS,,,
-B25,"The card top-up was reversed, but I cannot see the money back in my account yet.",TOPUPS,,,
-B26,"KYC documents submit kar diye, phir bhi mera account debit-frozen hai. Please help me restore access.",ACCOUNT,,,
-B27,My account details update request keeps getting rejected in the app. What should I do?,ACCOUNT,,,
-B28,I need to close my savings account. The app does not show a close-account option.,ACCOUNT,,,
-B29,Passcode reset nahi ho raha; I cannot sign in to my banking app.,ACCOUNT,,,
-B30,"My fixed deposit renewed, but I cannot find the updated deposit details in the app.",ACCOUNT,,,
-B31,Please send me a statement for my savings account for the previous month.,ACCOUNT,,,
-B32,The ATM debited my account but no cash came out. Please reverse the withdrawal.,CASH,,,
-B33,"ATM se ₹2,000 maange the but machine ne sirf ₹1,000 diye. Account se full amount cut hua.",CASH,,,
-B34,The cash machine kept my card and did not return it after the withdrawal.,CASH,,,
-B35,"My ATM cash withdrawal was declined, but the balance still shows a debit.",CASH,,,
-B36,Please suggest a good place for dinner near my office.,OUT_OF_SCOPE,,,
-B37,Kya iss weekend Goa mein baarish hogi?,OUT_OF_SCOPE,,,
-B38,I am looking for investment tips and do not need help with a bank account.,OUT_OF_SCOPE,,,
-B39,My company's annual performance review is delayed. Can the HR team update me?,OUT_OF_SCOPE,,,
-B40,My broadband provider has not restored the service. When will the connection be back?,OUT_OF_SCOPE,,,
+id,text,label_1,label_2,queue
+B01,Mere account se ek UPI payment gaya hai jo maine approve nahi kiya. Please check this urgently.,,FRAUD,FRAUD
+B02,"I did not make this card purchase, but the amount has been debited. I need to report it as fraud.",,FRAUD,FRAUD
+B03,"Mere phone par kisi ne bank ban ke call kiya, uske baad unknown transaction dikha. I did not share an OTP.",,FRAUD,FRAUD
+B04,Someone has used my debit card online without my permission. Please block it and investigate the payment.,,FRAUD,FRAUD
+B05,Mera SIM achanak band hua aur ab account se paise transfer hue hain jo maine nahi kiye.,,FRAUD,FRAUD
+B06,"ATM se cash nikala gaya dikh raha hai, but I was not at the ATM and did not withdraw it.",,FRAUD,FRAUD
+B07,My replacement debit card was dispatched weeks ago but still has not reached me.,,CARDS,CARDS
+B08,Naya card aa gaya hai but app mein activate nahi ho raha. Can someone help?,,CARDS,CARDS
+B09,My debit card keeps getting declined at shops even though it has not expired.,,CARDS,CARDS
+B10,"Card ka PIN reset karna hai, but app keeps showing an error when I try.",,CARDS,CARDS
+B11,Please tell me how to temporarily freeze my misplaced debit card. I may have left it at home.,,CARDS,CARDS
+B12,My credit card statement shows the same annual fee twice. Please explain and correct it.,,CHARGES,CHARGES
+B13,International card payment par exchange rate ke alawa extra charge laga hai. Why?,,CHARGES,CHARGES
+B14,The shop charged my card two times for one purchase. I need the duplicate amount reversed.,,CHARGES,CHARGES
+B15,"Maine payment cancel ki thi, but refund abhi tak card statement mein show nahi hua.",,CHARGES,CHARGES
+B16,A late-payment fee appeared even though I paid before the due date. Please check the charge.,,CHARGES,CHARGES
+B17,"UPI se paise cut gaye, lekin receiver ko payment nahi mila. Transaction is still pending.",,TRANSFERS,TRANSFERS
+B18,My NEFT transfer has been pending since yesterday and the beneficiary has not received it.,,TRANSFERS,TRANSFERS
+B19,IMPS failed on the app but the amount was debited from my account. How can I trace it?,,TRANSFERS,TRANSFERS
+B20,Galat beneficiary ko transfer ho gaya. Please tell me what steps I can take to recover it.,,TRANSFERS,TRANSFERS
+B21,"I added a new payee, but the bank app will not let me send the transfer.",,TRANSFERS,TRANSFERS
+B22,"My account top-up using UPI failed, but the top-up amount was debited.",,TOPUPS,TOPUPS
+B23,"I loaded money into my card from my bank account, but the available balance did not change.",,TOPUPS,TOPUPS
+B24,"Cash deposit karke account top up kiya tha, but app still shows the old balance.",,TOPUPS,TOPUPS
+B25,"The card top-up was reversed, but I cannot see the money back in my account yet.",,TOPUPS,TOPUPS
+B26,"KYC documents submit kar diye, phir bhi mera account debit-frozen hai. Please help me restore access.",,ACCOUNT,ACCOUNT
+B27,My account details update request keeps getting rejected in the app. What should I do?,,ACCOUNT,ACCOUNT
+B28,I need to close my savings account. The app does not show a close-account option.,,ACCOUNT,ACCOUNT
+B29,Passcode reset nahi ho raha; I cannot sign in to my banking app.,,ACCOUNT,ACCOUNT
+B30,"My fixed deposit renewed, but I cannot find the updated deposit details in the app.",,ACCOUNT,ACCOUNT
+B31,Please send me a statement for my savings account for the previous month.,,ACCOUNT,ACCOUNT
+B32,The ATM debited my account but no cash came out. Please reverse the withdrawal.,,CASH,CASH
+B33,"ATM se ₹2,000 maange the but machine ne sirf ₹1,000 diye. Account se full amount cut hua.",,CASH,CASH
+B34,The cash machine kept my card and did not return it after the withdrawal.,,CASH,CASH
+B35,"My ATM cash withdrawal was declined, but the balance still shows a debit.",,CASH,CASH
+B36,Please suggest a good place for dinner near my office.,,OUT_OF_SCOPE,OUT_OF_SCOPE
+B37,Kya iss weekend Goa mein baarish hogi?,,OUT_OF_SCOPE,OUT_OF_SCOPE
+B38,I am looking for investment tips and do not need help with a bank account.,,OUT_OF_SCOPE,OUT_OF_SCOPE
+B39,My company's annual performance review is delayed. Can the HR team update me?,,OUT_OF_SCOPE,OUT_OF_SCOPE
+B40,My broadband provider has not restored the service. When will the connection be back?,,OUT_OF_SCOPE,OUT_OF_SCOPE
