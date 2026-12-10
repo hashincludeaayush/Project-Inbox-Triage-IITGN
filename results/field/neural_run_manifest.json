@@ -20,20 +20,20 @@
     "field_a": {
       "gold_path": "data/field_a.csv",
       "prediction_command": "py src/evaluate_neural_phase6.py",
-      "prediction_path": "results\\field\\field_a_predictions.csv",
+      "prediction_path": "results/field/field_a_predictions.csv",
       "prediction_sha256": "e4751875a68ab201cd0a9be492ed4539d9f45c0ff6aed6c90ed0b90b6edf2130",
       "score_command": "py client/accept.py score --gold data/field_a.csv --pred results/field/field_a_predictions.csv --out results/field/field_a_scores.json",
-      "score_json_path": "results\\field\\field_a_scores.json",
+      "score_json_path": "results/field/field_a_scores.json",
       "score_json_sha256": "91bd387c4daab0b4658469806e16e8c776a61cb7583e43716ca42ca7996ea444"
     },
     "field_b": {
       "agreement_command": "py client/accept.py agree --file data/field_b.csv",
       "gold_path": "data/field_b.csv",
       "prediction_command": "py src/evaluate_neural_phase6.py",
-      "prediction_path": "results\\field\\field_b_predictions.csv",
+      "prediction_path": "results/field/field_b_predictions.csv",
       "prediction_sha256": "887a54f81f6cc24e4fb1d6a39e83ebc6ae09c8b43c7b2eb10523eaa0588f9c7b",
       "score_command": "py client/accept.py score --gold data/field_b.csv --pred results/field/field_b_predictions.csv --out results/field/field_b_scores.json",
-      "score_json_path": "results\\field\\field_b_scores.json",
+      "score_json_path": "results/field/field_b_scores.json",
       "score_json_sha256": "52234e2c6433e332d5598780548600572b0a74b0b291ec402e16620c7d3a9200"
     }
   },
@@ -47,7 +47,7 @@
   "manifest_version": 1,
   "model": {
     "architecture": "Mean Embedding",
-    "checkpoint_path": "results\\neural\\phase2\\mean_embedding\\best_model.pt",
+    "checkpoint_path": "results/neural/phase2/mean_embedding/best_model.pt",
     "checkpoint_sha256": "0b1538a3f0f52dae10ea426d141ee1523355808c7c273baef117199c07ed1037",
     "checkpoint_training_threshold": 0.5,
     "class_names": [
