@@ -4,7 +4,24 @@ This teaching prototype routes each support message to one of seven bank queues 
 
 ## Evaluation status
 
-This branch does not contain integrated, reviewed validation or field scoring artifacts, frozen-test results, or a `v1-freeze` tag. Add result tables and a ship recommendation only after the model changes and their evidence are integrated and reviewed.
+Validation and field-evaluation artifacts are present; the frozen-test evaluation
+has not been run and remains deferred. The selected epoch-20 Mean Embedding checkpoint at
+threshold 0.80 is the preferred model within the neural experiments, not a
+system-wide or deployment approval. The common validation comparison separately
+reports TF-IDF + Logistic Regression as its strongest overall validation result
+([comparison](docs/VALIDATION_MODEL_COMPARISON.md)). Formal peer sign-off on the
+neural decisions remains pending.
+
+Field performance is substantially weaker than validation: Field A coverage is
+45.28% with a 14.11% misroute rate and 16/90 fraud messages routed to the wrong
+queue; Field B coverage is 40.00% with an 18.75% misroute rate and 1/7 fraud
+messages routed to the wrong queue. Field B contains only 40 messages, so its
+perfect reviewer agreement does not establish generalisation or label
+correctness. Field samples were evaluation-only and were not used to tune the
+model or threshold. These results do not support a claim of field safety or
+production readiness. See [the field report](results/field/PHASE6_REPORT.md),
+[the generalisation analysis](docs/GENERALISATION_ANALYSIS.md), and
+[the decision log](docs/DECISIONS.md).
 
 ## Run the saved-model demo
 

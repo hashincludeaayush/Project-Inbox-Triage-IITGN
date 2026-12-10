@@ -53,9 +53,11 @@ python client/accept.py score --gold data/splits/val.csv --pred results/val/mean
 python client/accept.py score --gold data/splits/val.csv --pred results/val/bilstm_predictions.csv --out results/val/bilstm_predictions.json
 ```
 
-The current Phase 4 evidence selects Mean Embedding. It has lower cost and
-safer fraud routing on validation, while BiLSTM has lower validation loss,
-higher coverage and better macro F1.
+The current Phase 4 evidence selects Mean Embedding among the neural
+architectures. It has lower cost and safer fraud routing on validation, while
+BiLSTM has lower validation loss, higher coverage and better macro F1. This is
+not a system-wide selection: the common cross-system validation comparison
+reports TF-IDF + Logistic Regression as its strongest overall result.
 
 ## Phase 5 validation error analysis
 
@@ -87,6 +89,11 @@ python src/evaluate_neural_phase6.py
 The command writes all field predictions, official scores, distributions,
 confidence summaries, misroutes and the report under `results/field/`.
 It does not train or tune models and does not run frozen-test evaluation.
+The resulting Field A and Field B metrics show lower coverage and higher
+misroute and fraud-error rates than validation. These are separate, limited
+evaluation samples (Field B contains only 40 messages), not evidence of
+production readiness; they were not used for model or threshold tuning. See
+`results/field/PHASE6_REPORT.md` and `docs/GENERALISATION_ANALYSIS.md`.
 
 For traceability, the rerun also creates
 `results/field/neural_run_manifest.json`, with checkpoint and dataset hashes,
