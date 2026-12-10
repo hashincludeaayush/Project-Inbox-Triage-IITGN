@@ -1,5 +1,3 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Who did what
 
 Marks are individual. Each member's marks rest on that member's own commits, reviews, answers and chapter in the main video. A member whose contribution is thin can score lower than the team. This file is the map that points to that evidence; the evidence itself is the git history.
@@ -21,56 +19,65 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 | Neural Model Owner | `src/neural.py`, the loss log and curve | The stopping rule and the model choice |
 | Product and Field Owner | `src/predict.py`, field sample B scoring, the cost chart, `docs/PRD.md` | Whether to ship, in the client's money |
 
-Team of three: there is no Product and Field Owner. The PRD goes to the Data Owner, `src/predict.py` to the Baseline Owner and the cost chart to the Neural Owner, and all three gather field sample B, which has 30 messages.
+Team of four: Aayush is the Product and Field Owner, alongside the Data, Baseline, and Neural Model Owners listed below.
+
+## Named role owners
+
+| Member | GitHub | Role |
+|---|---|---|
+| Harsh | To be confirmed | Data and Evaluation Owner |
+| Nisha | To be confirmed | Baseline and Operating-Point Owner |
+| Malav | To be confirmed | Neural Model Owner |
+| Aayush | @hashincludeaayush | Product and Field Owner |
 
 ## Members
 
 Copy one block per member. Each member fills and commits their own block.
 
-### <Name> (<GitHub handle>)
+### Harsh (GitHub handle to be added by member)
 
 | Field | Entry |
 |---|---|
-| Role | |
+| Role | Data and Evaluation Owner |
 | Files I own | |
-| Pull requests I authored | <#n, #n> |
-| Pull requests I reviewed | <#n, #n> |
-| Decisions I own | <DEC-00n, DEC-00n> |
+| Pull requests I authored | Member to complete |
+| Pull requests I reviewed | Member to complete |
+| Decisions I own | Member to complete |
 | The one number I will defend, and its file | |
 | My chapter in the main video (start time) | |
 
-### <Name> (<GitHub handle>)
+### Nisha (GitHub handle to be added by member)
 
 | Field | Entry |
 |---|---|
-| Role | |
+| Role | Baseline and Operating-Point Owner |
 | Files I own | |
-| Pull requests I authored | |
-| Pull requests I reviewed | |
-| Decisions I own | |
+| Pull requests I authored | Member to complete |
+| Pull requests I reviewed | Member to complete |
+| Decisions I own | Member to complete |
 | The one number I will defend, and its file | |
 | My chapter in the main video (start time) | |
 
-### <Name> (<GitHub handle>)
+### Malav (GitHub handle to be added by member)
 
 | Field | Entry |
 |---|---|
-| Role | |
+| Role | Neural Model Owner |
 | Files I own | |
-| Pull requests I authored | |
-| Pull requests I reviewed | |
-| Decisions I own | |
+| Pull requests I authored | Member to complete |
+| Pull requests I reviewed | Member to complete |
+| Decisions I own | Member to complete |
 | The one number I will defend, and its file | |
 | My chapter in the main video (start time) | |
 
-### <Name> (<GitHub handle>)
+### Aayush (@hashincludeaayush)
 
 | Field | Entry |
 |---|---|
-| Role | |
-| Files I own | |
-| Pull requests I authored | |
-| Pull requests I reviewed | |
-| Decisions I own | |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
+| Role | Product and Field Owner |
+| Files I own | `src/predict.py`, Field B scoring, cost chart, `docs/PRD.md` |
+| Pull requests I authored | #2, #4, #11, #13 |
+| Pull requests I reviewed | To be completed by member |
+| Decisions I own | Product/field ship recommendation; pending frozen-test evidence |
+| The one number I will defend, and its file | To be completed from integrated, reviewed evaluation evidence |
+| My chapter in the main video (start time) | Not recorded |
