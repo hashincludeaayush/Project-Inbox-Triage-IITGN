@@ -114,9 +114,8 @@ Route one message with the Product Owner predictor, without retraining:
 python src/predict.py --message "I think I was charged twice for a transfer"
 ```
 
-The predictor is designed to load a Mean Embedding checkpoint and use an
-operating threshold. Empty input and messages containing only
+The predictor loads the included Mean Embedding checkpoint and uses the
+operating threshold saved with it. Empty input and messages containing only
 out-of-vocabulary tokens go to HUMAN; the shared routing helper handles
-out-of-scope and below-threshold predictions. The neural implementation,
-configuration, and checkpoint are not included on this branch, so the
-predictor is not runnable yet.
+out-of-scope and below-threshold predictions. Install the project dependencies
+with `bash setup.sh` before running the predictor.

@@ -19,7 +19,7 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 | Neural Model Owner | `src/neural.py`, the loss log and curve | The stopping rule and the model choice |
 | Product and Field Owner | `src/predict.py`, field sample B scoring, the cost chart, `docs/PRD.md` | Whether to ship, in the client's money |
 
-Team of three: there is no Product and Field Owner. The PRD goes to the Data Owner, `src/predict.py` to the Baseline Owner and the cost chart to the Neural Owner, and all three gather field sample B, which has 30 messages.
+Team of four: Aayush is the Product and Field Owner, alongside the Data, Baseline, and Neural Model Owners listed below.
 
 ## Named role owners
 

@@ -16,7 +16,6 @@ try:
     from .neural import tokenize
     from .neural_config import EMBEDDING_DIM
     from .neural_config import MAX_LENGTH
-    from .neural_config import MEAN_EMBEDDING_THRESHOLD
     from .neural_config import MODELS_DIR
 except ImportError:
     from neural import HUMAN
@@ -28,7 +27,6 @@ except ImportError:
     from neural import tokenize
     from neural_config import EMBEDDING_DIM
     from neural_config import MAX_LENGTH
-    from neural_config import MEAN_EMBEDDING_THRESHOLD
     from neural_config import MODELS_DIR
 
 
@@ -84,10 +82,17 @@ def load_predictor():
 
     max_length = int(settings.get("max_length", MAX_LENGTH))
     embedding_dim = int(settings.get("embedding_dim", EMBEDDING_DIM))
+    threshold = settings.get("threshold")
     if max_length < 1 or embedding_dim < 1:
         raise ValueError("The saved model has invalid input dimensions.")
-    if not 0.0 <= MEAN_EMBEDDING_THRESHOLD <= 1.0:
-        raise ValueError("The selected operating threshold must be between 0 and 1.")
+    if (
+        isinstance(threshold, bool)
+        or not isinstance(threshold, (int, float))
+        or not 0.0 <= threshold <= 1.0
+    ):
+        raise ValueError(
+            "The saved model operating threshold must be between 0 and 1."
+        )
 
     model = MeanEmbeddingNet(
         len(vocab),
@@ -96,11 +101,11 @@ def load_predictor():
     )
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
-    return model, vocab, label_to_index, intent_to_queue, max_length
+    return model, vocab, label_to_index, intent_to_queue, max_length, threshold
 
 
 def predict_message(message, predictor):
-    model, vocab, label_to_index, intent_to_queue, max_length = predictor
+    model, vocab, label_to_index, intent_to_queue, max_length, threshold = predictor
     if message is None or not str(message).strip():
         return HUMAN, 0.0
 
@@ -124,7 +129,7 @@ def predict_message(message, predictor):
         probabilities,
         label_to_index,
         intent_to_queue,
-        MEAN_EMBEDDING_THRESHOLD,
+        threshold,
     )
     if queue not in ALLOWED_QUEUES:
         raise ValueError("The model returned an unsupported queue: " + str(queue))
