@@ -25,9 +25,9 @@ Team of four: Aayush is the Product and Field Owner, alongside the Data, Baselin
 
 | Member | GitHub | Role |
 |---|---|---|
-| Harsh | To be confirmed | Data and Evaluation Owner |
-| Nisha | To be confirmed | Baseline and Operating-Point Owner |
-| Malav | To be confirmed | Neural Model Owner |
+| Harsh | @harshavardhanraj197-tech | Data and Evaluation Owner |
+| Nisha | @Nisha-Kherala | Baseline and Operating-Point Owner |
+| Malav | @MalavIITGN | Neural Model Owner |
 | Aayush | @hashincludeaayush | Product and Field Owner |
 
 ## Members
@@ -76,8 +76,8 @@ Copy one block per member. Each member fills and commits their own block.
 |---|---|
 | Role | Product and Field Owner |
 | Files I own | `src/predict.py`, Field B scoring, cost chart, `docs/PRD.md` |
-| Pull requests I authored | #2, #4, #11, #13 |
-| Pull requests I reviewed | To be completed by member |
-| Decisions I own | Product/field ship recommendation; pending frozen-test evidence |
-| The one number I will defend, and its file | To be completed from integrated, reviewed evaluation evidence |
-| My chapter in the main video (start time) | Not recorded |
+| Pull requests I authored | #2, #4, #11, #13, #16, #17 |
+| Pull requests I reviewed | #9 and #14 (named as reviewer in the PR descriptions; formal review submissions not confirmed) |
+| Decisions I own | No-go for real-bank or customer use based on current field risk; reassess only after representative field evidence and governance gates |
+| The one number I will defend, and its file | 1 of 7 Field B fraud messages was routed to a non-fraud queue (`results/field/field_b_scores.json`) |
+| My chapter in the main video (start time) | Not recorded; video work excluded from this update |
