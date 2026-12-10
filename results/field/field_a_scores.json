@@ -1,7 +1,7 @@
 {
   "gold": "data\\field_a.csv",
   "pred": "results\\field\\field_a_predictions.csv",
-  "commit": "a758ff8",
+  "commit": "3e81fdf",
   "n": 360,
   "auto": 163,
   "mis": 23,

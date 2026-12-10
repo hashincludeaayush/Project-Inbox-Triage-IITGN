@@ -60,6 +60,24 @@ Sources:
 - `src/neural_config.py`
 - `results/neural/phase2/mean_embedding/best_model.pt`
 - `results/neural/phase3/mean_embedding/phase3_config.json`
+- `results/field/neural_run_manifest.json`
+
+The run manifest records checkpoint and dataset hashes, checkpoint settings,
+class order, intent-to-queue mapping hash, exact field prediction and scorer
+commands, Python/PyTorch versions, and available Git metadata.
+
+Known traceability values:
+
+- Model implementation commit: `3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7`.
+- Existing field evaluation commit: `3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7`.
+- Training commit: unknown / not recoverable.
+- Training timestamp: unknown / not recoverable.
+- Checkpoint SHA-256:
+  `0b1538a3f0f52dae10ea426d141ee1523355808c7c273baef117199c07ed1037`.
+
+These values distinguish the source implementation/evaluation commit from the
+unrecoverable training provenance. They do not claim that the checkpoint was
+trained by the current worktree.
 
 ## 3. Validation vs Field Performance
 
@@ -187,6 +205,45 @@ Sources:
 - `results/field/field_b_scores.json`
 - `results/field/field_a_misroutes.csv`
 - `results/field/field_b_misroutes.csv`
+- `results/field/field_a_fraud_errors.csv`
+- `results/field/field_b_fraud_errors.csv`
+- `results/field/field_a_fraud_confusion_summary.csv`
+- `results/field/field_b_fraud_confusion_summary.csv`
+
+Field A fraud routing is concentrated:
+
+- FRAUD to ACCOUNT: 7.
+- FRAUD to CARDS: 5.
+- FRAUD to TRANSFERS: 4.
+
+All 16 Field A fraud wrong-queue decisions passed the 0.80 threshold. Several
+wrong decisions had confidence above 0.90, including account-freezing examples
+and "transaction is bogus" (A285). This is confirmed high-confidence wrong
+routing, not an inference-time threshold failure.
+
+The detailed fraud table records:
+
+- Gold and predicted intent.
+- Gold and predicted queue.
+- Queue confidence.
+- Aggregated FRAUD probability.
+- Highest and second-highest queue probabilities.
+- OOS probability.
+- Threshold-passed status.
+- Concise wording evidence.
+
+Field B contains one fraud wrong-queue decision:
+
+- B06, an Hinglish unauthorized ATM-withdrawal report, was routed to CASH.
+- Its queue confidence was 0.968976.
+- Its aggregated FRAUD probability was 0.002207.
+- It passed 0.80.
+
+Confirmed observations are supported by the row-level prediction and probability
+tables. It is plausible that field vocabulary and domain shift contribute,
+but the evidence does not establish which unobserved vocabulary item caused the
+CONFUSION. There is no evidence of a mapping inconsistency in these rows:
+the official intent-to-queue file maps the Banking77 fraud intents to FRAUD.
 
 ## 6. OOS and HUMAN Behaviour
 

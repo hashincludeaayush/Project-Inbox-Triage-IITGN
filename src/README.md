@@ -88,6 +88,14 @@ The command writes all field predictions, official scores, distributions,
 confidence summaries, misroutes and the report under `results/field/`.
 It does not train or tune models and does not run frozen-test evaluation.
 
+For traceability, the rerun also creates
+`results/field/neural_run_manifest.json`, with checkpoint and dataset hashes,
+Git commit information, selected configuration, and exact prediction/scorer
+commands. It creates separate fraud-error tables:
+
+- `results/field/field_a_fraud_errors.csv`
+- `results/field/field_b_fraud_errors.csv`
+
 ## Neural implementation style
 
 For future neural-model work, keep code in the old-fashioned Kaggle style:

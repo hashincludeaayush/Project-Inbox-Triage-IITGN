@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 import json
+import hashlib
 
 import pandas as pd
 import torch
@@ -346,6 +347,17 @@ class NeuralPhaseOneTests(unittest.TestCase):
         self.assertEqual(counts["oos_auto_routed"], 9)
         self.assertEqual(counts["fraud_messages"], 159)
         self.assertEqual(counts["fraud_wrong_queue"], 1)
+        summary = pd.read_csv(
+            root / "results" / "val" / "phase5_error_summary.csv"
+        )
+        summary_counts = dict(
+            zip(summary["metric"].tolist(),
+                summary["count"].tolist())
+        )
+        self.assertEqual(
+            summary_counts["same_queue_intent_confusions"],
+            122,
+        )
         self.assertTrue(
             (root / "results" / "val" / "phase5_r5_audit.md").exists()
         )
@@ -521,6 +533,93 @@ class NeuralPhaseOneTests(unittest.TestCase):
                     / (field_name + "_misroutes.csv")
                 ).exists()
             )
+
+        manifest_path = (
+            root
+            / "results"
+            / "field"
+            / "neural_run_manifest.json"
+        )
+        self.assertTrue(manifest_path.exists())
+        manifest = json.loads(
+            manifest_path.read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            manifest["model"]["architecture"],
+            "Mean Embedding",
+        )
+        self.assertEqual(
+            manifest["model"]["number_of_output_classes"],
+            78,
+        )
+        self.assertEqual(
+            manifest["model"]["selected_threshold"],
+            0.80,
+        )
+        self.assertEqual(
+            manifest["git"]["training_commit_recovery"],
+            "The checkpoint metadata does not contain a Git commit or training timestamp.",
+        )
+        checkpoint_path = root / manifest["model"]["checkpoint_path"]
+        checkpoint_hash = hashlib.sha256(
+            checkpoint_path.read_bytes()
+        ).hexdigest()
+        self.assertEqual(
+            manifest["model"]["checkpoint_sha256"],
+            checkpoint_hash,
+        )
+
+        field_a_fraud = pd.read_csv(
+            root
+            / "results"
+            / "field"
+            / "field_a_fraud_errors.csv",
+            dtype=str,
+        )
+        field_b_fraud = pd.read_csv(
+            root
+            / "results"
+            / "field"
+            / "field_b_fraud_errors.csv",
+            dtype=str,
+        )
+        self.assertEqual(len(field_a_fraud), 16)
+        self.assertEqual(len(field_b_fraud), 1)
+        for fraud_table in [field_a_fraud, field_b_fraud]:
+            for probability_column in [
+                "queue_confidence",
+                "fraud_aggregated_probability",
+                "highest_queue_probability",
+                "second_queue_probability",
+                "oos_probability",
+                "highest_minus_second",
+            ]:
+                values = pd.to_numeric(
+                    fraud_table[probability_column],
+                    errors="coerce",
+                )
+                self.assertFalse(values.isna().any())
+                self.assertTrue((values >= 0.0).all())
+                self.assertTrue((values <= 1.0).all())
+
+        field_a_score = json.loads(
+            (
+                root
+                / "results"
+                / "field"
+                / "field_a_scores.json"
+            ).read_text(encoding="utf-8")
+        )
+        field_b_score = json.loads(
+            (
+                root
+                / "results"
+                / "field"
+                / "field_b_scores.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(field_a_score["fraud_missed"], 16)
+        self.assertEqual(field_b_score["fraud_missed"], 1)
 
         agreement = json.loads(
             (
