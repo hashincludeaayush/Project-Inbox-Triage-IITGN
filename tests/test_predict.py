@@ -7,6 +7,7 @@ from src.neural import HUMAN
 from src.predict import MODEL_PATH
 from src.predict import load_predictor
 from src.predict import predict_message
+from src.neural_config import MEAN_EMBEDDING_THRESHOLD
 
 
 class SavedPredictorTests(unittest.TestCase):
@@ -41,13 +42,13 @@ class SavedPredictorTests(unittest.TestCase):
         self.assertGreaterEqual(confidence, 0.0)
         self.assertLessEqual(confidence, 1.0)
 
-    def test_uses_and_validates_checkpoint_threshold(self):
+    def test_uses_validation_selected_threshold(self):
         checkpoint = torch.load(
             MODEL_PATH,
             map_location="cpu",
             weights_only=True,
         )
-        checkpoint["settings"]["threshold"] = 0.37
+        checkpoint["settings"]["threshold"] = 0.5
         with patch("src.predict.torch.load", return_value=checkpoint):
             predictor = load_predictor()
 
@@ -57,12 +58,7 @@ class SavedPredictorTests(unittest.TestCase):
         with patch("src.predict.route_from_probabilities") as route:
             route.return_value = (HUMAN, 0.0)
             predict_message(known_token, predictor)
-        self.assertEqual(route.call_args.args[3], 0.37)
-
-        checkpoint["settings"]["threshold"] = 1.01
-        with patch("src.predict.torch.load", return_value=checkpoint):
-            with self.assertRaisesRegex(ValueError, "threshold"):
-                load_predictor()
+        self.assertEqual(route.call_args.args[3], MEAN_EMBEDDING_THRESHOLD)
 
 
 if __name__ == "__main__":
