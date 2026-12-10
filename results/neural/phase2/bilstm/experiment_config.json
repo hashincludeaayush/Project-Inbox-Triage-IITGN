@@ -1,0 +1,18 @@
+{
+  "architecture": "bilstm",
+  "batch_size": 64,
+  "dropout": 0.2,
+  "embedding_dim": 128,
+  "hidden_dim": 128,
+  "learning_rate": 0.001,
+  "loss_function": "CrossEntropyLoss",
+  "max_epochs": 20,
+  "num_output_classes": 78,
+  "optimizer": "Adam",
+  "patience": 3,
+  "random_seed": 42,
+  "selected_threshold": 0.90,
+  "oos_routing": "OUT_OF_SCOPE routes to HUMAN",
+  "threshold_selection_dataset": "data/splits/val.csv",
+  "threshold_selection_date": "2026-12-09"
+}
