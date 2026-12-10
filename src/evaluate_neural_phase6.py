@@ -634,7 +634,7 @@ def create_neural_run_manifest(
         "pytorch_version": torch.__version__,
         "model": {
             "architecture": "Mean Embedding",
-            "checkpoint_path": str(checkpoint_path.relative_to(ROOT_DIR)),
+            "checkpoint_path": checkpoint_path.relative_to(ROOT_DIR).as_posix(),
             "checkpoint_sha256": sha256_file(checkpoint_path),
             "number_of_output_classes": len(class_names),
             "class_names": class_names,
@@ -675,18 +675,18 @@ def create_neural_run_manifest(
         "evaluations": {
             "field_a": {
                 "gold_path": "data/field_a.csv",
-                "prediction_path": str(field_a_prediction_path.relative_to(ROOT_DIR)),
+                "prediction_path": field_a_prediction_path.relative_to(ROOT_DIR).as_posix(),
                 "prediction_sha256": sha256_file(field_a_prediction_path),
-                "score_json_path": str(field_a_score_path.relative_to(ROOT_DIR)),
+                "score_json_path": field_a_score_path.relative_to(ROOT_DIR).as_posix(),
                 "score_json_sha256": sha256_file(field_a_score_path),
                 "prediction_command": "py src/evaluate_neural_phase6.py",
                 "score_command": "py client/accept.py score --gold data/field_a.csv --pred results/field/field_a_predictions.csv --out results/field/field_a_scores.json",
             },
             "field_b": {
                 "gold_path": "data/field_b.csv",
-                "prediction_path": str(field_b_prediction_path.relative_to(ROOT_DIR)),
+                "prediction_path": field_b_prediction_path.relative_to(ROOT_DIR).as_posix(),
                 "prediction_sha256": sha256_file(field_b_prediction_path),
-                "score_json_path": str(field_b_score_path.relative_to(ROOT_DIR)),
+                "score_json_path": field_b_score_path.relative_to(ROOT_DIR).as_posix(),
                 "score_json_sha256": sha256_file(field_b_score_path),
                 "prediction_command": "py src/evaluate_neural_phase6.py",
                 "score_command": "py client/accept.py score --gold data/field_b.csv --pred results/field/field_b_predictions.csv --out results/field/field_b_scores.json",
