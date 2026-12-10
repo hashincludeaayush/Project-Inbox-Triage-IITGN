@@ -118,23 +118,22 @@ Based on the independently reproduced validation results:
 This comparison does not by itself authorize a final model selection or deployment decision. The model owners and Product & Field Owner must complete the remaining review and integration work.
 
 ## 7. Reproducibility and provenance
-The following prediction artifacts were independently scored:
+The four model prediction files were retrieved from the respective model-owner PR branches and independently scored by Harsh against the canonical validation dataset (`data/splits/val.csv`) using `client/accept.py score`.
 
-| Model | PR branch | Prediction file |
+The scoring was performed using temporary copies outside the project directory. The reported metric counts and costs were reproduced at the time of comparison.
+
+**Reproducibility limitation:** The temporary prediction copies and corresponding scorer output files were not committed to this PR. Therefore, the comparison records the results of an independent scoring exercise, but does not provide a self-contained, independently reproducible artifact package.
+
+| Model | Original source | Prediction file |
 |---|---|---|
-| Keyword | `origin/pr-9` | `results/val/keyword.csv` |
-| TF-IDF + LR | `origin/pr-9` | `results/val/baseline.csv` |
-| Mean Embedding | `origin/pr-14` | `results/val/mean_embedding_predictions.csv` |
-| BiLSTM | `origin/pr-14` | `results/val/bilstm_predictions.csv` |
+| Keyword | Nisha's PR #9 | `results/val/keyword.csv` |
+| TF-IDF + LR | Nisha's PR #9 | `results/val/baseline.csv` |
+| Mean Embedding | Malav's PR #14 | `results/val/mean_embedding_predictions.csv` |
+| BiLSTM | Malav's PR #14 | `results/val/bilstm_predictions.csv` |
 
-Temporary copies were created outside the project directory and scored against `data/splits/val.csv`. The official scorer reproduced the reported metric counts and costs for all four models.
+For full reproducibility, the source commit SHA, prediction-file checksum, and corresponding official scorer output should be retained for each model.
 
-### Outstanding provenance issues
-
-- Nisha's baseline JSON records commit `a3892d2`; its relationship to the complete implementation and result-generation commit should be confirmed.
-- Malav's model comparison JSON contains machine-specific absolute Windows paths. These should be replaced with project-relative paths.
-- Malav's model comparison JSON names `src/neural_config.py` as the selected threshold source, but that file currently contains only the project root definition. The actual thresholds are supported by the individual Phase 3 configuration files.
-- The common comparison should be regenerated if either model owner changes predictions, thresholds, or evaluation code.
+The comparison must be regenerated if any model owner changes predictions, thresholds, or evaluation code.
 
 ## 8. Limitations and evaluation governance
 
