@@ -267,6 +267,22 @@ def export_error_sheet(val_df, pred_df, out_path, top_k=30):
     print(f"Wrote top {len(errors)} confident misroutes to {out_path} (ready for cause_tag & reviewer)")
 
 
+def load_prediction_csv(path):
+    """Load an explicit prediction file for error-sheet export."""
+    prediction_path = Path(path)
+    if not prediction_path.exists():
+        raise ValueError(f"--predictions file not found: {prediction_path}")
+
+    pred_df = pd.read_csv(prediction_path)
+    missing_columns = {"id", "queue", "confidence"} - set(pred_df.columns)
+    if missing_columns:
+        raise ValueError(
+            "--predictions must contain id,queue,confidence columns; missing "
+            f"{', '.join(sorted(missing_columns))}"
+        )
+    return pred_df
+
+
 def main():
     parser = argparse.ArgumentParser(description="Train TF-IDF + LogReg baseline and sweep thresholds.")
     parser.add_argument("--train", default=str(TRAIN_SPLIT_PATH))
@@ -274,6 +290,11 @@ def main():
     parser.add_argument("--threshold", type=float, default=SELECTED_THRESHOLD)
     parser.add_argument("--fraud-threshold", type=float, default=SELECTED_FRAUD_THRESHOLD)
     parser.add_argument("--write-errors", action="store_true", help="Write top 30 misroutes to docs/ERROR_SHEET.csv")
+    parser.add_argument(
+        "--predictions",
+        default=None,
+        help="Optional existing id,queue,confidence prediction CSV to use for --write-errors",
+    )
     args = parser.parse_args()
 
     train_df = pd.read_csv(args.train)
@@ -344,7 +365,22 @@ def main():
     print(f"Saved validation predictions to {BASELINE_PRED_PATH}")
 
     if args.write_errors:
-        export_error_sheet(val_df, final_pred_df, ERROR_SHEET_PATH, top_k=ERROR_TOP_K)
+        if args.predictions is None:
+            print(
+                "Preserved docs/ERROR_SHEET.csv; pass --predictions <csv> with --write-errors "
+                "to export a specific prediction file."
+            )
+        else:
+            try:
+                export_pred_df = load_prediction_csv(args.predictions)
+            except ValueError as exc:
+                parser.error(str(exc))
+            export_error_sheet(
+                val_df,
+                export_pred_df,
+                ERROR_SHEET_PATH,
+                top_k=ERROR_TOP_K,
+            )
 
 
 if __name__ == "__main__":
