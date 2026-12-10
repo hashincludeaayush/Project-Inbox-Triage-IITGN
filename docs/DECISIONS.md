@@ -18,6 +18,8 @@ Rules:
 | DEC-002 | 2026-12-07 | Exclude the approved conflicting top-up records and preserve duplicate groups | Data and Evaluation Owner | Pending peer review |
 | DEC-003 | 2026-12-08 | Reject deterministic keyword rules for production and proceed to learned models | Baseline and Operating-Point Owner | Superseded by DEC-004 |
 | DEC-004 | 2026-12-08 | Re-baseline keyword router with compiled client regex patterns and confirm progression to learned models | Baseline and Operating-Point Owner | Pending peer review |
+| DEC-005 | 2026-12-09 | Select TF-IDF + 77-intent Logistic Regression at operating point (threshold=0.44, fraud_threshold=0.42) | Baseline and Operating-Point Owner | Superseded by DEC-006 |
+| DEC-006 | 2026-12-10 | Re-select the baseline operating point after reviewing 30 validation misroutes | Baseline and Operating-Point Owner | Pending peer review |
 | DEC-005 | 2026-12-09 | Select Mean Embedding validation operating point at threshold 0.80 | Neural Model Owner | Pending peer review |
 | DEC-006 | 2026-12-09 | Select BiLSTM validation operating point at threshold 0.90 | Neural Model Owner | Pending peer review |
 | DEC-007 | 2026-12-09 | Select Mean Embedding as the final neural model from Phase 4 validation evidence | Neural Model Owner | Pending peer review |
@@ -81,6 +83,32 @@ Rules:
 - **E, Explain and record:** Compiling the client's complete regex patterns restores true rule behavior: automation rises to `72.6%` (`1,522/2,095`), and the `23.1%` misroute rate (`352/1,522`) empirically confirms the client's operational claim that roughly one in five auto-routed messages lands in the wrong queue. However, aggressive regex matching routes `58/159` fraud messages to non-fraud queues, inflating cost to `Rs 65,373` per 1,000 messages (`results/val/keyword.json`). This corrected result replaces `DEC-003` as our valid Stage 1 baseline, and we proceed to Stage 2 TF-IDF + Logistic Regression (`src/baseline.py`) with calibrated probability thresholds.
 - **What would change this decision:** Nothing for standalone deployment of `client/keyword_rules.csv`; individual high-precision `FRAUD` regex patterns may still be tested as a post-model guardrail if learned classifiers miss fraud on validation.
 
+### DEC-005 Select TF-IDF + 77-intent Logistic Regression at operating point (threshold=0.44, fraud_threshold=0.42)
+
+- **Date and owner:** 2026-12-09, Baseline and Operating-Point Owner. **Reviewed by:** Pending in pull request.
+- **P, Partition:** Validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope), trained exclusively on `data/splits/train.csv` (`8,006` rows, `seed=42`).
+- **R, Reference first:** Corrected Stage 1 regex keyword router (`DEC-004`, `results/val/keyword.json`, commit `029f799`): `1,522` of `2,095` messages auto-routed (`72.65%`), `352` of `1,522` misroutes (`23.13%`), `58` of `159` fraud messages sent to a wrong queue, `2` of `100` out-of-scope messages auto-routed, `573` handed to `HUMAN`, cost `Rs 65,372.79` per 1,000 messages (2 of 5 client terms passed); alongside the all-human fallback (`Rs 12,000` per 1,000 messages, `0%` auto-routed).
+- **O, One change:** Fit TF-IDF `(1, 2)` n-grams + regularized Logistic Regression (`C=3.0`) across all 77 Banking77 intents (`models/baseline_v1.joblib`), sum class probabilities into the 7 bank queues, and apply confidence threshold `0.44` with asymmetric fraud threshold `0.42` (`results/val/baseline_before_r5.csv`).
+- **V, Verified where we did not tune:** Scored on `data/splits/val.csv` via `client/accept.py score` (`results/val/baseline_before_r5.json`, commit `e23745e`) and compared with `results/val/baseline_sweep.csv`; `data/frozen_test.csv` and field samples were not touched.
+- **Alternatives eliminated:**
+  1. `threshold=0.40, fraud_threshold=0.42` (`results/val/baseline_sweep.csv`): `85.35%` auto-routed, `2.40%` misroutes, `8` of `100` OOS auto-routed, `Rs 5,443.44` per 1,000, but fails fraud safety with `3` of `159` fraud missed.
+  2. `threshold=0.46, fraud_threshold=0.42` (`results/val/baseline_sweep.csv`): passes all terms (`80.53%` auto-routed, `1.54%` misroutes, `1` of `159` fraud missed, `6` of `100` OOS auto-routed), at `Rs 3,788.07` per 1,000.
+  3. `threshold=0.50, fraud_threshold=0.42` (`results/val/baseline_sweep.csv`): passes all terms (`77.57%` auto-routed, `1.23%` misroutes, `1` of `159` fraud missed, `5` of `100` OOS auto-routed), at `Rs 4,028.64` per 1,000.
+  4. `threshold=0.60, fraud_threshold=0.42` (`results/val/baseline_sweep.csv`): `0` fraud missed, `0.97%` misroutes, `4` of `100` OOS auto-routed, `Rs 3,979.00` per 1,000, but fails the `>= 70%` automation requirement at `69.07%`.
+  5. All-human fallback (`0%` auto-routed, `2,095` handed to a person): `0` fraud missed and `0%` misroutes, but fails the `>= 70%` automation requirement at `Rs 12,000` per 1,000 messages.
+- **E, Explain and record:** The initial `(threshold=0.44, fraud_threshold=0.42)` run passes all 5 validation guides in `results/val/baseline_before_r5.json`: `1,714` of `2,095` auto-routed (`81.81%`), `30` of `1,714` misroutes (`1.75%`), `2` fraud messages missed, `7` of `100` OOS auto-routed, and cost `Rs 4,664.44` per 1,000. Its error analysis and follow-up are recorded in DEC-006.
+- **What would change this decision:** A tagged validation-error review identifying an operating point that improves cost and/or safety without violating any client guide.
+
+### DEC-006 Re-select the baseline operating point after reviewing 30 validation misroutes
+
+- **Date and owner:** 2026-12-10, Baseline and Operating-Point Owner. **Reviewed by:** Pending in pull request.
+- **P, Partition:** Validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope), trained exclusively on `data/splits/train.csv`.
+- **R, Reference first:** DEC-005's `(threshold=0.44, fraud_threshold=0.42)` run (`results/val/baseline_before_r5.json`): `1,714` auto-routed, `30` misroutes, `2` fraud missed, `7` OOS auto-routed, and `Rs 4,664.44` per 1,000 messages. The 30 most confident validation misroutes are listed and tagged in `docs/ERROR_SHEET.csv`.
+- **O, One change:** Increase the general confidence threshold from `0.44` to `0.54`, keeping the asymmetric fraud threshold at `0.42` (`src/config.py`).
+- **V, Verified where we did not tune:** Refit and score only on validation (`results/val/baseline.csv`, `results/val/baseline.json`, `results/val/baseline_sweep.csv`); `data/frozen_test.csv` and field samples were not touched.
+- **Alternatives eliminated:** `threshold=0.46, fraud_threshold=0.42` costs `Rs 3,788.07` per 1,000 with `1` fraud missed; `0.50/0.42` costs `Rs 4,028.64` with `1` fraud missed; `0.56/0.42` costs `Rs 3,621.96` with no fraud missed but lower automation (`72.36%`) than `0.54`.
+- **E, Explain and record:** The tagged review found `17` overlapping-queue cases, `7` OOS messages treated as banking, `2` possible fraud signals routed elsewhere, `1` likely spelling/OOV issue, and `3` apparent false-fraud predictions. Before regenerating the selected-point run, the existing sweep predicted that `0.54/0.42` would reduce misroutes from `30` to `16`, fraud missed from `2` to `0`, and cost from `Rs 4,664.44` to `Rs 3,404.30` per 1,000 while keeping automation above `70%`. The scored after result (`results/val/baseline.json`) confirms those predicted changes: `16` of `1,554` misroutes (`1.03%`), no fraud missed, `5` OOS auto-routes, `Rs 3,404.30` per 1,000, and `74.18%` automation. The sheet records an AI-assisted review; independent peer review remains pending.
+- **What would change this decision:** A separate reviewed validation run that reduces cost or errors while preserving all five client acceptance guides.
 ### DEC-005 Select Mean Embedding validation operating point
 
 - **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending in pull request.
@@ -135,6 +163,7 @@ Rules:
 - **Alternatives eliminated:** A 30-row sheet formed from 350 intent-level errors (would mix intent-only, queue-correct, and routing results under the wrong requirement); duplicate or fabricated rows (would violate the 30 genuine-example requirement); treating HUMAN decisions as wrong queues (would conflict with the project scorer).
 - **E, Explain and record:** R5 remains `PARTIALLY COMPLETE`. Intent-level diagnostics confirm 350 broad prediction errors and 122 intent-only errors with a correct auto-routed queue, but the repository explicitly defines R5 validation misroutes as `predicted queue != gold queue` among auto-routed messages. Only 21 distinct examples satisfy that definition, so no defensible 30-row queue-misroute sheet exists in this validation set.
 - **What would change this decision:** A future validation set or model with at least 30 genuine queue misroutes could satisfy R5; an officially approved broader intent-error definition could reopen the interpretation.
+
 
 ### DG-001 — Train–Frozen-Test Overlap Disposition
 
