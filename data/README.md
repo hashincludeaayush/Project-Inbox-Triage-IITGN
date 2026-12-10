@@ -7,7 +7,8 @@
 | `field_a.csv` | `client/build_data.py` | Yes | Field sample A: 360 CLINC150 banking and card messages mapped to the bank's queues |
 | `oos_val.csv`, `oos_train.csv` | `client/build_data.py` | Yes | 100 out-of-scope messages each, for validation and, if you choose, training |
 | `splits/train.csv`, `splits/val.csv` | Your team | Yes | Your fixed, leak-free split of Banking77 train; validation includes `oos_val.csv`; both carry an id column |
-| `field_b.csv` | Your team | Yes | Field sample B (below) |
+| `field_b.csv` | Your team | Yes | Field sample B  |
+|  |  |  |  |
 
 ## Rules
 

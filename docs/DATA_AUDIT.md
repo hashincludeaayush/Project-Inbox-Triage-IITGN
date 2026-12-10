@@ -1,3 +1,4 @@
+
 # Data audit
 
 Owner: Data and Evaluation Owner. Due at the Stage 1 gate, Mon 7 Dec, 23:59 IST.
@@ -10,7 +11,7 @@ Answer every question below with a number, a table or a short quote from the dat
 - **Split policy:** fixed seed 42, normalized-text-group units, 80/20 by original intent, all 100 rows from `data/oos_val.csv` appended to validation.
 - **Duplicate audit:** 31 normalized duplicate groups; 30 same-intent groups retained in full; 1 conflicting-intent group found.
 - **Approved conflict handling:** DEC-002 excludes `B77-02003` ("Has my top up gone through?", `pending_top_up`) and `B77-03161` ("Has my top-up gone through?", `top_up_reverted`). Both original records and labels remain documented in this audit and DEC-002.
-- **Frozen overlaps:** official `python client/accept.py leaks --train data/splits/train.csv --val data/splits/val.csv` result: the split has 20 training texts that also appear in the frozen test. These overlaps were not manually inspected and the frozen test was not changed. **Open as of 2026-12-08:** final treatment remains pending TA/client clarification.
+- **Frozen overlaps:** official `python client/accept.py leaks --train data/splits/train.csv --val data/splits/val.csv` result: the split has 20 training texts that also appear in the frozen test. A read-only normalized-text comparison completed on 2026-12-09 found 19 same-label overlaps and 1 conflicting-label pair. The frozen test and training data remain unchanged. **Open as of 2026-12-09:** final treatment and interpretation remain pending TA/client clarification.
 
 ## 1. Sources and licences
 
@@ -81,8 +82,36 @@ Leak check passed
 ```
 
 - How did you build the split: fraction, stratification, seed, and how repeats were kept on one side? `src/data.py` uses fixed seed 42 and normalized-text groups as independent units, with 20% of each intent's units assigned to validation and the rest to training. Each normalized-text group remains entirely on one side, and intents with only one independent group remain in training. The final validation appends all 100 rows from `data/oos_val.csv`, producing 1,995 Banking77 validation rows plus 100 OOS rows and 2,095 validation rows total. Final training is 8,006 rows. Train/validation normalized-text overlap is 0.
-- Does any training text also appear in the frozen test? If so, what will you do about it, and how will you report it? Yes. The official checker reports 20 training texts that also appear in `data/frozen_test.csv`; this is informational and is distinct from the 0 validation-overlap and 0 field-A-overlap checks. The frozen test is not changed, and no frozen-test evaluation is performed here. **Open as of 2026-12-08:** final treatment remains pending TA/client clarification; it must be reported in `DECISIONS.md` or a new decision before any frozen-test run rather than silently removing or altering records.
-- **Out-of-scope training and validation policy:** [OOS Handling in Training and Validation Data](OOS_TRAINING_AND_VALIDATION_DECISION.md). The policy keeps 100 OOS examples only in validation and 300 only in the frozen test, while the training set remains limited to the 77 supported Banking77 intents.
+- Does any training text also appear in the frozen test? If so, what will you do about it, and how will you report it? Yes. The official checker reports 20 training texts that also appear in `data/frozen_test.csv`; this is informational and is distinct from the 0 validation-overlap and 0 field-A-overlap checks.
+
+  A read-only comparison completed on 2026-12-09 used the same normalization rule as `src/data.py` and `client/accept.py`: lowercase, replace characters outside `a-z`, `0-9`, and spaces with spaces, collapse repeated whitespace, and strip leading/trailing spaces.
+
+  | Finding | Count |
+  |---|---:|
+  | Matching training/frozen-test pairs | 20 |
+  | Same normalized text, same gold queue and intent | 19 |
+  | Same normalized text, conflicting gold queue and intent | 1 |
+  | Banking77 frozen-test matches | 19 |
+  | CLINC150 OOS frozen-test matches | 1 |
+
+  The one conflicting-label pair is:
+
+  | Field | Training record | Frozen-test record |
+  |---|---|---|
+  | ID | `B77-03735` | `T0804` |
+  | Source | Banking77 | CLINC150 OOS |
+  | Original text | `I need to update my address.` | `i need to update my address` |
+  | Queue | `ACCOUNT` | `OUT_OF_SCOPE` |
+  | Intent | `edit_personal_details` | `out_of_scope` |
+
+  The two messages are identical after normalization. The remaining 19 matching pairs have identical normalized text and matching gold queue and intent labels.
+
+  The 19 same-label overlaps indicate repeated content across the training and frozen-test sets. The one conflicting-label pair is a source-label disagreement that may affect interpretation of frozen-test OOS evaluation, but this finding does not establish which source label is correct.
+
+  The frozen test and training data were not modified. **Open as of 2026-12-09:** final treatment and interpretation remain pending TA/client clarification. Do not delete, relabel, regenerate or otherwise alter the approved canonical datasets without explicit authorization; a decision must be recorded before any frozen-test evaluation if treatment is defined.
+
+- **Out-of-scope training and validation policy:** [OOS Handling in Training and Validation Data](OOS_TRAINING_AND_VALIDATION_DECISION.md). The canonical Banking77 training split remains unchanged at 8,006 rows and 77 intents. Under the approved neural-model-specific policy, the neural model may additionally use the separate 100-row `data/oos_train.csv` as a 78th `OUT_OF_SCOPE` class. The canonical validation set remains unchanged at 2,095 rows, including 100 OOS examples. Internal neural `OUT_OF_SCOPE` predictions must map to final `HUMAN` handoff.
+
 
 **Verified split hashes**
 
