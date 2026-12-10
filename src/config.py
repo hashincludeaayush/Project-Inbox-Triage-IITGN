@@ -69,8 +69,8 @@ LOGREG_PARAMS = {
 }
 
 # Candidate confidence thresholds to sweep on validation
-THRESHOLD_GRID = [round(0.30 + 0.05 * i, 2) for i in range(14)]  # 0.30 to 0.95
+THRESHOLD_GRID = [round(0.40 + 0.02 * i, 2) for i in range(16)]  # 0.40 to 0.66
 
 # Selected operating point (update after inspecting baseline_sweep.csv)
-SELECTED_THRESHOLD = 0.55
-SELECTED_FRAUD_THRESHOLD = 0.45
+SELECTED_THRESHOLD = 0.44
+SELECTED_FRAUD_THRESHOLD = 0.42

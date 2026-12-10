@@ -130,7 +130,7 @@ def apply_operating_point(prob_df, threshold, fraud_threshold=None):
         top_p = float(row["top_prob"])
         fraud_p = float(row["fraud_prob"])
 
-if fraud_p >= fraud_threshold:
+        if fraud_p >= fraud_threshold:
             preds.append("FRAUD")
             confs.append(round(fraud_p, 6))
         elif top_p >= threshold:
