@@ -115,7 +115,8 @@ python src/predict.py --message "I think I was charged twice for a transfer"
 ```
 
 The predictor loads the included Mean Embedding checkpoint and uses the
-operating threshold saved with it. Empty input and messages containing only
+validation-selected threshold in `src/neural_config.py`, not the training
+threshold saved in the checkpoint. Empty input and messages containing only
 out-of-vocabulary tokens go to HUMAN; the shared routing helper handles
 out-of-scope and below-threshold predictions. Install the project dependencies
 with `bash setup.sh` before running the predictor.
