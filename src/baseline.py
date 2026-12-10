@@ -247,7 +247,7 @@ def run_threshold_sweep(val_df, prob_df, thresholds, fraud_threshold=None):
 
 
 def export_error_sheet(val_df, pred_df, out_path, top_k=30):
-    """Populate docs/ERROR_SHEET.csv with top-K most confident auto-routed misroutes."""
+    """Populate docs/ERROR_SHEET_baseline.csv with top-K most confident auto-routed misroutes."""
     merged = val_df[["id", "text", "queue"]].rename(columns={"queue": "gold_queue"}).merge(
         pred_df[["id", "queue", "confidence"]].rename(columns={"queue": "predicted_queue"}),
         on="id",
@@ -289,7 +289,7 @@ def main():
     parser.add_argument("--val", default=str(VAL_SPLIT_PATH))
     parser.add_argument("--threshold", type=float, default=SELECTED_THRESHOLD)
     parser.add_argument("--fraud-threshold", type=float, default=SELECTED_FRAUD_THRESHOLD)
-    parser.add_argument("--write-errors", action="store_true", help="Write top 30 misroutes to docs/ERROR_SHEET.csv")
+    parser.add_argument("--write-errors", action="store_true", help="Write top 30 misroutes to docs/ERROR_SHEET_baseline.csv")
     parser.add_argument(
         "--predictions",
         default=None,
@@ -366,21 +366,18 @@ def main():
 
     if args.write_errors:
         if args.predictions is None:
-            print(
-                "Preserved docs/ERROR_SHEET.csv; pass --predictions <csv> with --write-errors "
-                "to export a specific prediction file."
-            )
+            export_pred_df = final_pred_df
         else:
             try:
                 export_pred_df = load_prediction_csv(args.predictions)
             except ValueError as exc:
                 parser.error(str(exc))
-            export_error_sheet(
-                val_df,
-                export_pred_df,
-                ERROR_SHEET_PATH,
-                top_k=ERROR_TOP_K,
-            )
+        export_error_sheet(
+            val_df,
+            export_pred_df,
+            ERROR_SHEET_PATH,
+            top_k=ERROR_TOP_K,
+        )
 
 
 if __name__ == "__main__":
