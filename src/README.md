@@ -19,3 +19,17 @@ You write all of it. No model code is supplied. The layout below is a suggestion
 - Never name a file after a Python standard library module, such as `keyword.py`, `random.py` or `json.py`: Python would import your file in its place and break libraries that depend on the original.
 - Notebooks are welcome for exploring, but the pipeline must run from scripts, so that the README commands reproduce every result.
 - Keep functions short enough that their owner can explain each line, because they will be asked to.
+## Single-message saved-model demo
+
+Route one message with the Product Owner predictor, without retraining:
+
+```bash
+python src/predict.py --message "I think I was charged twice for a transfer"
+```
+
+The predictor is designed to load a Mean Embedding checkpoint and use an
+operating threshold. Empty input and messages containing only
+out-of-vocabulary tokens go to HUMAN; the shared routing helper handles
+out-of-scope and below-threshold predictions. The neural implementation,
+configuration, and checkpoint are not included on this branch, so the
+predictor is not runnable yet.
