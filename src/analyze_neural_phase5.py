@@ -253,13 +253,39 @@ def create_error_sheet():
         probability_row = probabilities.iloc[position]
         probability_by_id[str(probability_row["id"])] = probability_row
 
+    same_queue_count = 0
+    for position in range(len(joined)):
+        row = joined.iloc[position]
+        message_id = str(row["id"])
+        gold_intent = str(row["intent"])
+        if gold_intent == "out_of_scope":
+            gold_intent = OUT_OF_SCOPE
+
+        probability_row = probability_by_id[message_id]
+        predicted_intent = find_predicted_intent(
+            probability_row,
+            probability_columns,
+        )
+        predicted_queue = str(row["queue_pred"])
+
+        if gold_intent == OUT_OF_SCOPE:
+            gold_queue = OUT_OF_SCOPE
+        else:
+            gold_queue = map_dict.get(gold_intent)
+
+        if (
+            predicted_intent != gold_intent
+            and predicted_queue != HUMAN
+            and predicted_queue == gold_queue
+        ):
+            same_queue_count = same_queue_count + 1
+
     misroutes.sort(key=lambda row: float(row["confidence"]), reverse=True)
 
     sheet_rows = []
     cause_counts = {}
     fraud_related_count = 0
     cross_queue_count = 0
-    same_queue_count = 0
     oos_count = 0
 
     for row in misroutes:
@@ -309,10 +335,6 @@ def create_error_sheet():
 
             if gold_queue != predicted_queue:
                 cross_queue_count = cross_queue_count + 1
-
-            gold_map_queue = map_dict.get(gold_intent)
-            if gold_map_queue == predicted_queue:
-                same_queue_count = same_queue_count + 1
 
         if cause_tag not in cause_counts:
             cause_counts[cause_tag] = 0
@@ -385,7 +407,7 @@ def create_error_sheet():
     summary_rows.append({
         "metric": "same_queue_intent_confusions",
         "count": same_queue_count,
-        "percentage": same_queue_count * 100.0 / len(sheet_rows),
+        "percentage": same_queue_count * 100.0 / len(joined),
     })
     summary_rows.append({
         "metric": "oos_errors",

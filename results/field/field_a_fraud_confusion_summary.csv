@@ -1,0 +1,4 @@
+gold_queue,predicted_queue,count
+FRAUD,ACCOUNT,7
+FRAUD,CARDS,5
+FRAUD,TRANSFERS,4

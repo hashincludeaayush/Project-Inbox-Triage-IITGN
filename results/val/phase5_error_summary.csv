@@ -5,5 +5,5 @@ other,1,4.761904761904762
 two_queues,10,47.61904761904762
 fraud_related_errors,1,4.761904761904762
 cross_queue_errors,12,57.142857142857146
-same_queue_intent_confusions,0,0.0
+same_queue_intent_confusions,122,5.823389021479714
 oos_errors,9,42.857142857142854

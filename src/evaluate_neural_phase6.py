@@ -9,6 +9,9 @@ import csv
 import json
 import subprocess
 import sys
+import hashlib
+import platform
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -323,6 +326,175 @@ def save_misroute_matrix(field_name, field, gold_column, prediction_frame):
     return output_path
 
 
+def sha256_file(path):
+    path = Path(path)
+    digest = hashlib.sha256()
+    f = open(path, "rb")
+    block = f.read(1024 * 1024)
+    while block:
+        digest.update(block)
+        block = f.read(1024 * 1024)
+    f.close()
+    return digest.hexdigest()
+
+
+def git_output(arguments):
+    result = subprocess.run(
+        arguments,
+        cwd=str(ROOT_DIR),
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        return "UNKNOWN / NOT RECOVERABLE"
+    return result.stdout.strip()
+
+
+def create_fraud_error_analysis(field_name, field, prediction_frame):
+    (
+        model,
+        vocab,
+        label_to_index,
+        index_to_label,
+        intent_to_queue,
+        checkpoint,
+    ) = load_phase2_checkpoint("mean_embedding")
+
+    max_length = int(checkpoint["settings"]["max_length"])
+    encoded_rows = []
+    for text in field["text"]:
+        encoded_rows.append(encode_text(text, vocab, max_length))
+
+    field_x = torch.tensor(encoded_rows, dtype=torch.long)
+    model.eval()
+    with torch.no_grad():
+        logits = model(field_x)
+        probabilities = torch.softmax(logits, dim=1)
+
+    probability_rows = {}
+    for position in range(len(field)):
+        probability_rows[str(field.iloc[position]["id"])] = position
+
+    fraud_rows = []
+    confusion = {}
+
+    for position in range(len(field)):
+        gold_queue = str(field.iloc[position]["queue"]).strip()
+        predicted_queue = str(prediction_frame.iloc[position]["queue"]).strip()
+        if gold_queue != "FRAUD" or predicted_queue == "FRAUD" or predicted_queue == HUMAN:
+            continue
+
+        probability_row = probabilities[position]
+        queue_probabilities = {}
+        for intent in label_to_index:
+            queue = intent_to_queue.get(intent)
+            if queue is None:
+                continue
+            class_index = int(label_to_index[intent])
+            probability = float(probability_row[class_index].item())
+            if queue not in queue_probabilities:
+                queue_probabilities[queue] = 0.0
+            queue_probabilities[queue] += probability
+
+        fraud_probability = 0.0
+        if "FRAUD" in label_to_index:
+            fraud_probability = 0.0
+        fraud_probability = sum(
+            float(probability_row[int(label_to_index[intent])].item())
+            for intent in label_to_index
+            if intent_to_queue.get(intent) == "FRAUD"
+        )
+
+        oos_probability = 0.0
+        if OUT_OF_SCOPE in label_to_index:
+            oos_probability = float(
+                probability_row[int(label_to_index[OUT_OF_SCOPE])].item()
+            )
+
+        ranked_queues = sorted(
+            queue_probabilities,
+            key=lambda queue: queue_probabilities[queue],
+            reverse=True,
+        )
+        highest_queue = ranked_queues[0]
+        highest_probability = queue_probabilities[highest_queue]
+        second_queue = ranked_queues[1] if len(ranked_queues) > 1 else "NONE"
+        second_probability = (
+            queue_probabilities[second_queue]
+            if second_queue != "NONE"
+            else 0.0
+        )
+        difference = highest_probability - second_probability
+
+        predicted_intent = None
+        predicted_intent_probability = -1.0
+        for intent in label_to_index:
+            class_index = int(label_to_index[intent])
+            probability = float(probability_row[class_index].item())
+            if probability > predicted_intent_probability:
+                predicted_intent_probability = probability
+                predicted_intent = intent
+
+        gold_intent = ""
+        if "intent" in field.columns:
+            gold_intent = str(field.iloc[position]["intent"]).strip()
+
+        message_text = str(field.iloc[position]["text"]).strip()
+        relevant_words = ""
+        for word in message_text.lower().split():
+            clean_word = "".join(
+                character
+                for character in word
+                if character.isalnum()
+            )
+            if clean_word:
+                relevant_words += clean_word + " "
+        relevant_words = relevant_words.strip()[:160]
+
+        key = "FRAUD -> " + predicted_queue
+        if key not in confusion:
+            confusion[key] = 0
+        confusion[key] += 1
+
+        fraud_rows.append({
+            "message_id": str(field.iloc[position]["id"]),
+            "gold_queue": gold_queue,
+            "predicted_queue": predicted_queue,
+            "gold_intent": gold_intent,
+            "predicted_intent": predicted_intent,
+            "queue_confidence": str(prediction_frame.iloc[position]["confidence"]),
+            "fraud_aggregated_probability": format(fraud_probability, ".6f"),
+            "highest_queue": highest_queue,
+            "highest_queue_probability": format(highest_probability, ".6f"),
+            "second_queue": second_queue,
+            "second_queue_probability": format(second_probability, ".6f"),
+            "oos_probability": format(oos_probability, ".6f"),
+            "highest_minus_second": format(difference, ".6f"),
+            "passed_threshold_0_80": "yes" if highest_probability >= 0.80 else "no",
+            "relevant_words": relevant_words,
+            "confirmed_cause": "To be reviewed",
+            "hypothesis": "Queue confusion or domain-shift expression",
+            "status": "Plausible explanation",
+        })
+
+    output_dir = RESULTS_DIR / "field"
+    error_output = output_dir / (field_name + "_fraud_errors.csv")
+    pd.DataFrame(fraud_rows).to_csv(error_output, index=False)
+
+    confusion_rows = []
+    for key in sorted(confusion):
+        parts = key.split(" -> ")
+        confusion_rows.append({
+            "gold_queue": parts[0],
+            "predicted_queue": parts[1],
+            "count": confusion[key],
+        })
+    confusion_output = output_dir / (field_name + "_fraud_confusion_summary.csv")
+    pd.DataFrame(confusion_rows).to_csv(confusion_output, index=False)
+
+    return len(fraud_rows), error_output, confusion_output
+
+
 def run_official_scorer(field_name, prediction_path):
     gold_path = ROOT_DIR / "data" / ("field_a.csv" if field_name == "field_a" else "field_b.csv")
     score_path = RESULTS_DIR / "field" / (field_name + "_scores.json")
@@ -372,6 +544,170 @@ def run_agreement():
     if result.returncode != 0:
         raise RuntimeError("Official Field B agreement command failed.")
     return result.stdout
+
+
+def create_neural_run_manifest(
+    field_a_score_path,
+    field_b_score_path,
+    field_a_prediction_path,
+    field_b_prediction_path,
+):
+    checkpoint_path = (
+        ROOT_DIR
+        / "results"
+        / "neural"
+        / "phase2"
+        / "mean_embedding"
+        / "best_model.pt"
+    )
+    checkpoint = torch.load(
+        checkpoint_path,
+        map_location="cpu",
+        weights_only=False,
+    )
+
+    head_commit = git_output(["git", "rev-parse", "HEAD"])
+    model_implementation_commit = git_output([
+        "git",
+        "log",
+        "-1",
+        "--format=%H",
+        "--",
+        "src/neural.py",
+        "src/neural_config.py",
+    ])
+    evaluation_commit = git_output([
+        "git",
+        "log",
+        "-1",
+        "--format=%H",
+        "--",
+        "src/evaluate_neural_phase6.py",
+        "results/field/field_a_predictions.csv",
+        "results/field/field_b_predictions.csv",
+    ])
+
+    class_names = []
+    index_to_label = checkpoint["index_to_label"]
+    for index in range(len(index_to_label)):
+        if index in index_to_label:
+            class_names.append(index_to_label[index])
+        else:
+            class_names.append(index_to_label[str(index)])
+
+    intent_map_path = ROOT_DIR / "client" / "intent_to_queue.csv"
+    intent_map = pd.read_csv(
+        intent_map_path,
+        dtype=str,
+        keep_default_na=False,
+    )
+    intent_to_queue_list = []
+    for position in range(len(intent_map)):
+        intent_to_queue_list.append({
+            "intent": intent_map.iloc[position]["intent"],
+            "queue": intent_map.iloc[position]["queue"],
+        })
+
+    config_snapshot = {
+        "architecture": "mean_embedding",
+        "threshold": MEAN_EMBEDDING_THRESHOLD,
+        "max_sequence_length": checkpoint["settings"]["max_length"],
+        "embedding_dimension": checkpoint["settings"]["embedding_dim"],
+        "batch_size": checkpoint["settings"]["batch_size"],
+        "learning_rate": checkpoint["settings"]["learning_rate"],
+        "optimizer": checkpoint["settings"]["optimizer"],
+        "loss_function": checkpoint["settings"]["loss_function"],
+        "random_seed": checkpoint["settings"]["seed"],
+        "patience": checkpoint["settings"]["patience"],
+        "epochs_requested": checkpoint["settings"]["epochs_requested"],
+        "stopped_epoch": checkpoint["settings"]["stopped_epoch"],
+        "best_epoch": checkpoint["settings"]["best_epoch"],
+        "best_validation_loss": checkpoint["settings"]["best_validation_loss"],
+        "oos_handling": "OUT_OF_SCOPE routes to HUMAN",
+        "human_fallback": "Below-threshold queue confidence routes to HUMAN",
+    }
+
+    manifest = {
+        "manifest_version": 1,
+        "evaluation_timestamp": datetime.now().astimezone().isoformat(),
+        "python_version": platform.python_version(),
+        "pytorch_version": torch.__version__,
+        "model": {
+            "architecture": "Mean Embedding",
+            "checkpoint_path": str(checkpoint_path.relative_to(ROOT_DIR)),
+            "checkpoint_sha256": sha256_file(checkpoint_path),
+            "number_of_output_classes": len(class_names),
+            "class_names": class_names,
+            "intent_to_queue_mapping_path": "client/intent_to_queue.csv",
+            "intent_to_queue_mapping_sha256": sha256_file(intent_map_path),
+            "intent_to_queue_mapping_hash": sha256_file(intent_map_path),
+            "intent_to_queue_mapping": intent_to_queue_list,
+            "vocabulary": "Stored in checkpoint; vocabulary construction fits 8,106 combined training texts",
+            "vocabulary_size": len(checkpoint["vocab"]),
+            "special_tokens": ["<PAD>", "<UNK>"],
+            "preprocessing": "Lowercase, replace non-a-z0-9 characters with spaces, collapse whitespace, split tokens",
+            "selected_threshold": MEAN_EMBEDDING_THRESHOLD,
+            "checkpoint_training_threshold": checkpoint["settings"]["threshold"],
+            "model_implementation_commit": model_implementation_commit,
+            "training_commit": "UNKNOWN / NOT RECOVERABLE",
+            "training_timestamp": "UNKNOWN / NOT RECOVERABLE",
+            "configuration": config_snapshot,
+        },
+        "git": {
+            "head_commit": head_commit,
+            "model_implementation_commit": model_implementation_commit,
+            "existing_field_evaluation_commit": evaluation_commit,
+            "working_tree_evaluation_script_modified": True,
+            "training_commit_recovery": "The checkpoint metadata does not contain a Git commit or training timestamp.",
+        },
+        "datasets": {
+            "training_banking77_path": "data/splits/train.csv",
+            "training_banking77_sha256": sha256_file(ROOT_DIR / "data" / "splits" / "train.csv"),
+            "training_oos_path": "data/oos_train.csv",
+            "training_oos_sha256": sha256_file(ROOT_DIR / "data" / "oos_train.csv"),
+            "validation_path": "data/splits/val.csv",
+            "validation_sha256": sha256_file(ROOT_DIR / "data" / "splits" / "val.csv"),
+            "field_a_path": "data/field_a.csv",
+            "field_a_sha256": sha256_file(ROOT_DIR / "data" / "field_a.csv"),
+            "field_b_path": "data/field_b.csv",
+            "field_b_sha256": sha256_file(ROOT_DIR / "data" / "field_b.csv"),
+        },
+        "evaluations": {
+            "field_a": {
+                "gold_path": "data/field_a.csv",
+                "prediction_path": str(field_a_prediction_path.relative_to(ROOT_DIR)),
+                "prediction_sha256": sha256_file(field_a_prediction_path),
+                "score_json_path": str(field_a_score_path.relative_to(ROOT_DIR)),
+                "score_json_sha256": sha256_file(field_a_score_path),
+                "prediction_command": "py src/evaluate_neural_phase6.py",
+                "score_command": "py client/accept.py score --gold data/field_a.csv --pred results/field/field_a_predictions.csv --out results/field/field_a_scores.json",
+            },
+            "field_b": {
+                "gold_path": "data/field_b.csv",
+                "prediction_path": str(field_b_prediction_path.relative_to(ROOT_DIR)),
+                "prediction_sha256": sha256_file(field_b_prediction_path),
+                "score_json_path": str(field_b_score_path.relative_to(ROOT_DIR)),
+                "score_json_sha256": sha256_file(field_b_score_path),
+                "prediction_command": "py src/evaluate_neural_phase6.py",
+                "score_command": "py client/accept.py score --gold data/field_b.csv --pred results/field/field_b_predictions.csv --out results/field/field_b_scores.json",
+                "agreement_command": "py client/accept.py agree --file data/field_b.csv",
+            },
+        },
+        "official_scorer": {
+            "path": "client/accept.py",
+            "sha256": sha256_file(ROOT_DIR / "client" / "accept.py"),
+        },
+        "evaluation_script": {
+            "path": "src/evaluate_neural_phase6.py",
+            "sha256": sha256_file(ROOT_DIR / "src" / "evaluate_neural_phase6.py"),
+        },
+    }
+
+    manifest_path = ROOT_DIR / "results" / "field" / "neural_run_manifest.json"
+    f = open(manifest_path, "w", encoding="utf-8")
+    f.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    f.close()
+    return manifest_path
 
 
 def parse_agreement_output(agreement_output):
@@ -468,6 +804,13 @@ def main():
         "queue",
         field_a_frame,
     )
+    field_a_fraud_count, field_a_fraud_path, field_a_fraud_summary_path = (
+        create_fraud_error_analysis(
+            "field_a",
+            field_a,
+            field_a_frame,
+        )
+    )
     field_a_score_path = run_official_scorer(
         "field_a",
         field_a_prediction_path,
@@ -543,8 +886,22 @@ def main():
         "queue",
         field_b_frame,
     )
+    field_b_fraud_count, field_b_fraud_path, field_b_fraud_summary_path = (
+        create_fraud_error_analysis(
+            "field_b",
+            field_b,
+            field_b_frame,
+        )
+    )
     field_b_score_path = run_official_scorer(
         "field_b",
+        field_b_prediction_path,
+    )
+
+    manifest_path = create_neural_run_manifest(
+        field_a_score_path,
+        field_b_score_path,
+        field_a_prediction_path,
         field_b_prediction_path,
     )
 
@@ -568,6 +925,9 @@ def main():
     f.write("- Coverage: " + format(field_a_metrics["coverage_percent"], ".2f") + "%\n")
     f.write("- Misroutes: " + str(field_a_metrics["misroutes"]) + "\n")
     f.write("- Misroute rate: " + format(field_a_metrics["misroute_percent"], ".2f") + "%\n")
+    f.write("- Fraud wrong queue: " + str(field_a_fraud_count) + "\n")
+    f.write("- Fraud error table: results/field/field_a_fraud_errors.csv\n")
+    f.write("- Fraud confusion summary: results/field/field_a_fraud_confusion_summary.csv\n")
     f.write("- Cost metrics: from the official Field A JSON score\n\n")
     f.write("## Field B\n\n")
     f.write("- Size: " + str(field_b_metrics["total_messages"]) + "\n")
@@ -585,10 +945,14 @@ def main():
     f.write("- Coverage: " + format(field_b_metrics["coverage_percent"], ".2f") + "%\n")
     f.write("- Misroutes: " + str(field_b_metrics["misroutes"]) + "\n")
     f.write("- Misroute rate: " + format(field_b_metrics["misroute_percent"], ".2f") + "%\n")
+    f.write("- Fraud wrong queue: " + str(field_b_fraud_count) + "\n")
+    f.write("- Fraud error table: results/field/field_b_fraud_errors.csv\n")
+    f.write("- Fraud confusion summary: results/field/field_b_fraud_confusion_summary.csv\n")
     f.write("\n## Restrictions\n\n")
     f.write("- No training or fine-tuning was performed.\n")
     f.write("- Threshold 0.80 was not changed.\n")
-    f.write("- Frozen test data and scorer were not used.\n")
+    f.write("- Frozen-test labels and the frozen-test `test` scorer were not used.\n")
+    f.write("- The official field `score` command was used for Field A and Field B.\n")
     f.close()
 
     print("Field A prediction:", field_a_prediction_path)
@@ -600,6 +964,7 @@ def main():
     print("Phase 6 report:", report_path)
     print("Field A misroute matrix:", field_a_matrix_path)
     print("Field B misroute matrix:", field_b_matrix_path)
+    print("Neural run manifest:", manifest_path)
     return 0
 
 
