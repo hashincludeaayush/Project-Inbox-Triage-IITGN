@@ -25,6 +25,7 @@ try:
     from .neural_config import BILSTM_THRESHOLD
     from .neural_config import MEAN_EMBEDDING_THRESHOLD
     from .neural_config import RESULTS_DIR
+    from .neural_config import ROOT_DIR
     from .neural_config import VAL_SPLIT_PATH
 except ImportError:
     from evaluate_neural_phase3 import generate_validation_probabilities
@@ -34,6 +35,7 @@ except ImportError:
     from neural_config import BILSTM_THRESHOLD
     from neural_config import MEAN_EMBEDDING_THRESHOLD
     from neural_config import RESULTS_DIR
+    from neural_config import ROOT_DIR
     from neural_config import VAL_SPLIT_PATH
 
 
@@ -295,10 +297,16 @@ def evaluate_architecture(
         "total_messages": get_official_metric(official_score, "n"),
         "coverage_percent": None,
         "cost_per_1000": get_official_metric(official_score, "cost"),
-        "prediction_path": str(prediction_path),
-        "probability_path": str(probability_output),
-        "per_intent_f1_path": str(per_intent_output),
-        "checkpoint_path": metadata["checkpoint_path"],
+        "prediction_path": prediction_path.relative_to(ROOT_DIR).as_posix(),
+        "probability_path": probability_output.relative_to(ROOT_DIR).as_posix(),
+        "per_intent_f1_path": per_intent_output.relative_to(ROOT_DIR).as_posix(),
+        "checkpoint_path": (
+            RESULTS_DIR
+            / "neural"
+            / "phase2"
+            / architecture
+            / "best_model.pt"
+        ).relative_to(ROOT_DIR).as_posix(),
     }
 
     if result["overall_misroutes"] is not None and result["auto_routed"]:
@@ -357,7 +365,7 @@ def main():
     pd.DataFrame(comparison).to_csv(comparison_output, index=False)
 
     comparison_json = {
-        "validation_dataset": str(VAL_SPLIT_PATH),
+        "validation_dataset": VAL_SPLIT_PATH.relative_to(ROOT_DIR).as_posix(),
         "evaluation_date": str(date.today()),
         "selected_threshold_source": "src/neural_config.py",
         "official_scorer": "client/accept.py",
