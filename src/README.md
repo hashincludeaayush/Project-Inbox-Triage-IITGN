@@ -19,3 +19,82 @@ You write all of it. No model code is supplied. The layout below is a suggestion
 - Never name a file after a Python standard library module, such as `keyword.py`, `random.py` or `json.py`: Python would import your file in its place and break libraries that depend on the original.
 - Notebooks are welcome for exploring, but the pipeline must run from scripts, so that the README commands reproduce every result.
 - Keep functions short enough that their owner can explain each line, because they will be asked to.
+
+## Phase 3 threshold evaluation
+
+Regenerate validation probabilities and independent threshold sweeps without
+retraining either saved checkpoint:
+
+```bash
+python src/evaluate_neural_phase3.py --architecture all
+```
+
+The command writes separate probability, threshold, configuration, and chart
+outputs for Mean Embedding and BiLSTM under
+`results/neural/phase3/<architecture>/`. It reads only the approved validation
+split and the saved Phase 2 checkpoints.
+
+## Phase 4 model comparison
+
+Generate queue-level validation predictions and intent-level diagnostic F1
+artifacts from the saved Phase 2 checkpoints:
+
+```bash
+python src/evaluate_neural_phase4.py
+```
+
+The command uses Mean Embedding threshold 0.80 and BiLSTM threshold 0.90.
+It writes `results/val/mean_embedding_predictions.csv`,
+`results/val/bilstm_predictions.csv`, and per-intent F1 files under
+`results/val/`. Official queue routing metrics must be confirmed with:
+
+```bash
+python client/accept.py score --gold data/splits/val.csv --pred results/val/mean_embedding_predictions.csv --out results/val/mean_embedding_predictions.json
+python client/accept.py score --gold data/splits/val.csv --pred results/val/bilstm_predictions.csv --out results/val/bilstm_predictions.json
+```
+
+The current Phase 4 evidence selects Mean Embedding. It has lower cost and
+safer fraud routing on validation, while BiLSTM has lower validation loss,
+higher coverage and better macro F1.
+
+## Phase 5 validation error analysis
+
+Recreate the Mean Embedding Phase 5 audit:
+
+```bash
+python src/analyze_neural_phase5.py
+```
+
+The audit has 21 genuine routing misroutes. It does not fabricate 30 rows.
+It writes `docs/ERROR_SHEET.csv`, cause-summary and before/after evidence under
+`results/val/`. No routing rule or threshold change is made because the 21
+examples do not support one reliably. The selected threshold remains 0.80.
+
+The R5 reconciliation audit is written to
+`results/val/phase5_r5_audit.md` and
+`results/val/phase5_diagnostic_counts.csv`. It distinguishes 350 intent-level
+errors from 21 queue-level misroutes.
+
+## Phase 6 field sample evaluation
+
+Evaluate the saved Mean Embedding checkpoint at threshold 0.80 on Field A
+and, when present, Field B:
+
+```bash
+python src/evaluate_neural_phase6.py
+```
+
+The command writes all field predictions, official scores, distributions,
+confidence summaries, misroutes and the report under `results/field/`.
+It does not train or tune models and does not run frozen-test evaluation.
+
+## Neural implementation style
+
+For future neural-model work, keep code in the old-fashioned Kaggle style:
+
+- Use plain functions, basic loops, and simple `if` statements.
+- Use pandas DataFrames and NumPy arrays for dataset and tensor preparation.
+- Use explicit `nn.Module` classes for PyTorch networks.
+- Use argparse for command-line settings.
+- Avoid generators, dataclasses, advanced decorators, and heavily nested abstractions when a simple loop or function is clearer.
+- Put result-affecting settings in `src/neural_config.py`.
