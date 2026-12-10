@@ -135,3 +135,94 @@ Rules:
 - **Alternatives eliminated:** A 30-row sheet formed from 350 intent-level errors (would mix intent-only, queue-correct, and routing results under the wrong requirement); duplicate or fabricated rows (would violate the 30 genuine-example requirement); treating HUMAN decisions as wrong queues (would conflict with the project scorer).
 - **E, Explain and record:** R5 remains `PARTIALLY COMPLETE`. Intent-level diagnostics confirm 350 broad prediction errors and 122 intent-only errors with a correct auto-routed queue, but the repository explicitly defines R5 validation misroutes as `predicted queue != gold queue` among auto-routed messages. Only 21 distinct examples satisfy that definition, so no defensible 30-row queue-misroute sheet exists in this validation set.
 - **What would change this decision:** A future validation set or model with at least 30 genuine queue misroutes could satisfy R5; an officially approved broader intent-error definition could reopen the interpretation.
+
+### DG-001 — Train–Frozen-Test Overlap Disposition
+
+**Status:** Approved — Interim TA/Client Proxy Decision
+
+**Decision owner:** Harsh, acting as interim TA/Client proxy
+
+**Date:** 11 December 2026
+
+**Context**
+
+The data audit identified 20 normalized-text overlaps between the canonical training and frozen-test datasets. Nineteen pairs have matching labels. One pair has conflicting labels:
+
+- Training: `B77-03735` — ACCOUNT / `edit_personal_details`
+- Frozen test: `T0804` — OUT_OF_SCOPE / `out_of_scope`
+
+**Decision**
+
+1. Retain all canonical datasets unchanged.
+2. Document all 20 overlapping pairs and explicitly flag the conflicting pair.
+3. Permit one controlled frozen-test evaluation only after the evaluation protocol and reporting treatment are documented.
+4. Do not use frozen-test results for training, tuning, threshold selection, or model selection.
+5. Disclose the overlap limitation and its potential effect on evaluation metrics in the final report.
+6. Submit this interim decision for retrospective review by the actual TA/client when available.
+
+**Rationale**
+
+This approach preserves dataset integrity, makes the known overlap transparent, and prevents frozen-test information from influencing model development.
+
+**Approval limitation**
+
+This is an interim decision made by Harsh acting as TA/Client proxy because the actual TA/client is unavailable. It must not be represented as personal approval from the actual TA/client.
+
+### DG-003 — R5 Error Evidence and Counting Policy
+
+**Status:** Approved — Interim TA/Client Proxy Decision
+
+**Decision owner:** Harsh, acting as interim TA/Client proxy
+
+**Date:** 11 December 2026
+
+**Decision**
+
+1. Count genuine queue-level misroutes as queue-level misroute examples.
+2. Keep intent-level errors separate from queue-level misroutes.
+3. Record OOS auto-routing and fraud-routing errors in their appropriate categories.
+4. Do not combine unrelated error categories merely to reach the target of 30 examples.
+5. If fewer than 30 genuine queue-level misroutes are available, report the actual number and document the limitation.
+6. Preserve the evidence and methodology used to select and classify examples.
+7. Submit this interim decision for retrospective review by the actual TA/client.
+
+**Rationale**
+
+Accurate error categorization is more important than meeting a numerical target through inconsistent definitions. This ensures R5 evidence reflects actual model failures.
+
+**Approval limitation**
+
+This is an interim decision made by Harsh acting as TA/Client proxy because the actual TA/client is unavailable. It must not be represented as personal approval from the actual TA/client.
+
+### DG-002 — OOS Training Extension for Baseline_v2
+
+**Status:** Approved — Interim TA/Client Proxy Decision
+
+**Decision owner:** Harsh, acting as interim TA/Client proxy
+
+**Date:** 11 December 2026
+
+**Context**
+
+The existing OOS training approval was specific to the neural-model workflow. Nisha proposed a separate baseline_v2 experiment using the 100 examples in `data/oos_train.csv`.
+
+**Decision**
+
+Approve the use of `data/oos_train.csv` as an additional `OUT_OF_SCOPE` training class for baseline_v2, subject to the following conditions:
+
+1. Baseline_v1 must remain unchanged as the reference baseline.
+2. The canonical validation split must remain unchanged.
+3. OOS validation and frozen-test examples must not be used for training.
+4. `OUT_OF_SCOPE` predictions must map to the final `HUMAN` route.
+5. Before/after validation metrics and scorer outputs must be retained separately.
+6. The experiment and its impact must be documented and reviewed.
+7. Frozen-test data must not be used for tuning or model selection.
+8. Submit this interim decision for retrospective review by the actual TA/client.
+
+**Rationale**
+
+This permits a controlled experiment to assess whether explicit OOS training improves baseline handling without changing the canonical validation or frozen-test datasets.
+
+**Approval limitation**
+
+This is an interim decision made by Harsh acting as TA/Client proxy because the actual TA/client is unavailable. It must not be represented as personal approval from the actual TA/client.
