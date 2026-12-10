@@ -1,0 +1,13 @@
+{
+  "architecture": "mean_embedding",
+  "cost_per_1000": 4248.210023866349,
+  "coverage_percent": 75.89498806682577,
+  "fraud_rule": "No additional fraud rule",
+  "fraud_wrong_queue": 1,
+  "misroute_percent": 1.320754716981132,
+  "oos_auto_routed": 9,
+  "oos_routing": "OUT_OF_SCOPE routes to HUMAN",
+  "selected_threshold": 0.8,
+  "selection_date": "2026-12-09",
+  "validation_dataset": "data/splits/val.csv"
+}

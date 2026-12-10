@@ -1,0 +1,4 @@
+id,text,gold_queue,predicted_queue,confidence
+B06,"ATM se cash nikala gaya dikh raha hai, but I was not at the ATM and did not withdraw it.",FRAUD,CASH,0.968976
+B30,"My fixed deposit renewed, but I cannot find the updated deposit details in the app.",ACCOUNT,TOPUPS,0.956385
+B37,Kya iss weekend Goa mein baarish hogi?,OUT_OF_SCOPE,CASH,0.821677

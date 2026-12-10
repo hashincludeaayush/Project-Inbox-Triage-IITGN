@@ -1,0 +1,8 @@
+{
+  "messages": 40,
+  "matching_labels": 40,
+  "raw_agreement_percent": 100.0,
+  "cohen_kappa": 1.0,
+  "disagreement_count": 0,
+  "disagreement_ids": []
+}
