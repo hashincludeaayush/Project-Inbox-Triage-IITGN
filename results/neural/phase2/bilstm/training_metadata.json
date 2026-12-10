@@ -1,0 +1,11 @@
+{
+  "architecture": "bilstm",
+  "best_epoch": 10,
+  "best_validation_loss": 0.6544564962387085,
+  "checkpoint_path": "C:\\Users\\Dharmen\\Desktop\\Build_week_10\\Project-Inbox-Triage-IITGN\\results\\neural\\phase2\\bilstm\\best_model.pt",
+  "epochs_completed": 13,
+  "loss_curve_path": "C:\\Users\\Dharmen\\Desktop\\Build_week_10\\Project-Inbox-Triage-IITGN\\results\\neural\\phase2\\bilstm\\loss_curve.png",
+  "loss_history_path": "C:\\Users\\Dharmen\\Desktop\\Build_week_10\\Project-Inbox-Triage-IITGN\\results\\neural\\phase2\\bilstm\\loss_history.csv",
+  "stopped_early": true,
+  "training_time_seconds": 294.8969461917877
+}

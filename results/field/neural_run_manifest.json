@@ -1,0 +1,483 @@
+{
+  "datasets": {
+    "field_a_path": "data/field_a.csv",
+    "field_a_sha256": "eedf48af60f799b8d24f814b8255265cf34d04dc38cec461243271a3e9dea5f0",
+    "field_b_path": "data/field_b.csv",
+    "field_b_sha256": "5142e24dc3f6e95aa353fb7933bd16ef2faa7de4393ccd405e0ffad7c10cc98b",
+    "training_banking77_path": "data/splits/train.csv",
+    "training_banking77_sha256": "3d1f5dda0e1e9c2b771959d74a6f3f5f4687b261bf75786759d80db8b3622189",
+    "training_oos_path": "data/oos_train.csv",
+    "training_oos_sha256": "5ab31cd8a04e7019d5b2b1b4fb046fa757e12e4609bf83ddd31b657a71e40036",
+    "validation_path": "data/splits/val.csv",
+    "validation_sha256": "3ad354ca396c4255935b651f57db923d3cb000ad94ddd5f1f2c687aa31e497ca"
+  },
+  "evaluation_script": {
+    "path": "src/evaluate_neural_phase6.py",
+    "sha256": "e9445cdb95b1a3b4cdc5936f02ba863f44d3b6e8d349a28daddc50820cdb7a23"
+  },
+  "evaluation_timestamp": "2026-12-10T23:25:46.061855+05:30",
+  "evaluations": {
+    "field_a": {
+      "gold_path": "data/field_a.csv",
+      "prediction_command": "py src/evaluate_neural_phase6.py",
+      "prediction_path": "results/field/field_a_predictions.csv",
+      "prediction_sha256": "e4751875a68ab201cd0a9be492ed4539d9f45c0ff6aed6c90ed0b90b6edf2130",
+      "score_command": "py client/accept.py score --gold data/field_a.csv --pred results/field/field_a_predictions.csv --out results/field/field_a_scores.json",
+      "score_json_path": "results/field/field_a_scores.json",
+      "score_json_sha256": "91bd387c4daab0b4658469806e16e8c776a61cb7583e43716ca42ca7996ea444"
+    },
+    "field_b": {
+      "agreement_command": "py client/accept.py agree --file data/field_b.csv",
+      "gold_path": "data/field_b.csv",
+      "prediction_command": "py src/evaluate_neural_phase6.py",
+      "prediction_path": "results/field/field_b_predictions.csv",
+      "prediction_sha256": "887a54f81f6cc24e4fb1d6a39e83ebc6ae09c8b43c7b2eb10523eaa0588f9c7b",
+      "score_command": "py client/accept.py score --gold data/field_b.csv --pred results/field/field_b_predictions.csv --out results/field/field_b_scores.json",
+      "score_json_path": "results/field/field_b_scores.json",
+      "score_json_sha256": "52234e2c6433e332d5598780548600572b0a74b0b291ec402e16620c7d3a9200"
+    }
+  },
+  "git": {
+    "existing_field_evaluation_commit": "3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7",
+    "head_commit": "3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7",
+    "model_implementation_commit": "3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7",
+    "training_commit_recovery": "The checkpoint metadata does not contain a Git commit or training timestamp.",
+    "working_tree_evaluation_script_modified": true
+  },
+  "manifest_version": 1,
+  "model": {
+    "architecture": "Mean Embedding",
+    "checkpoint_path": "results/neural/phase2/mean_embedding/best_model.pt",
+    "checkpoint_sha256": "0b1538a3f0f52dae10ea426d141ee1523355808c7c273baef117199c07ed1037",
+    "checkpoint_training_threshold": 0.5,
+    "class_names": [
+      "OUT_OF_SCOPE",
+      "Refund_not_showing_up",
+      "activate_my_card",
+      "age_limit",
+      "apple_pay_or_google_pay",
+      "atm_support",
+      "automatic_top_up",
+      "balance_not_updated_after_bank_transfer",
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      "beneficiary_not_allowed",
+      "cancel_transfer",
+      "card_about_to_expire",
+      "card_acceptance",
+      "card_arrival",
+      "card_delivery_estimate",
+      "card_linking",
+      "card_not_working",
+      "card_payment_fee_charged",
+      "card_payment_not_recognised",
+      "card_payment_wrong_exchange_rate",
+      "card_swallowed",
+      "cash_withdrawal_charge",
+      "cash_withdrawal_not_recognised",
+      "change_pin",
+      "compromised_card",
+      "contactless_not_working",
+      "country_support",
+      "declined_card_payment",
+      "declined_cash_withdrawal",
+      "declined_transfer",
+      "direct_debit_payment_not_recognised",
+      "disposable_card_limits",
+      "edit_personal_details",
+      "exchange_charge",
+      "exchange_rate",
+      "exchange_via_app",
+      "extra_charge_on_statement",
+      "failed_transfer",
+      "fiat_currency_support",
+      "get_disposable_virtual_card",
+      "get_physical_card",
+      "getting_spare_card",
+      "getting_virtual_card",
+      "lost_or_stolen_card",
+      "lost_or_stolen_phone",
+      "order_physical_card",
+      "passcode_forgotten",
+      "pending_card_payment",
+      "pending_cash_withdrawal",
+      "pending_top_up",
+      "pending_transfer",
+      "pin_blocked",
+      "receiving_money",
+      "request_refund",
+      "reverted_card_payment?",
+      "supported_cards_and_currencies",
+      "terminate_account",
+      "top_up_by_bank_transfer_charge",
+      "top_up_by_card_charge",
+      "top_up_by_cash_or_cheque",
+      "top_up_failed",
+      "top_up_limits",
+      "top_up_reverted",
+      "topping_up_by_card",
+      "transaction_charged_twice",
+      "transfer_fee_charged",
+      "transfer_into_account",
+      "transfer_not_received_by_recipient",
+      "transfer_timing",
+      "unable_to_verify_identity",
+      "verify_my_identity",
+      "verify_source_of_funds",
+      "verify_top_up",
+      "virtual_card_not_working",
+      "visa_or_mastercard",
+      "why_verify_identity",
+      "wrong_amount_of_cash_received",
+      "wrong_exchange_rate_for_cash_withdrawal"
+    ],
+    "configuration": {
+      "architecture": "mean_embedding",
+      "batch_size": 64,
+      "best_epoch": 20,
+      "best_validation_loss": 0.6907289028167725,
+      "embedding_dimension": 128,
+      "epochs_requested": 20,
+      "human_fallback": "Below-threshold queue confidence routes to HUMAN",
+      "learning_rate": 0.001,
+      "loss_function": "CrossEntropyLoss",
+      "max_sequence_length": 64,
+      "oos_handling": "OUT_OF_SCOPE routes to HUMAN",
+      "optimizer": "Adam",
+      "patience": 3,
+      "random_seed": 42,
+      "stopped_epoch": 20,
+      "threshold": 0.8
+    },
+    "intent_to_queue_mapping": [
+      {
+        "intent": "card_payment_not_recognised",
+        "queue": "FRAUD"
+      },
+      {
+        "intent": "cash_withdrawal_not_recognised",
+        "queue": "FRAUD"
+      },
+      {
+        "intent": "compromised_card",
+        "queue": "FRAUD"
+      },
+      {
+        "intent": "direct_debit_payment_not_recognised",
+        "queue": "FRAUD"
+      },
+      {
+        "intent": "lost_or_stolen_card",
+        "queue": "FRAUD"
+      },
+      {
+        "intent": "lost_or_stolen_phone",
+        "queue": "FRAUD"
+      },
+      {
+        "intent": "activate_my_card",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "apple_pay_or_google_pay",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_about_to_expire",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_acceptance",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_arrival",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_delivery_estimate",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_linking",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_not_working",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "change_pin",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "contactless_not_working",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "declined_card_payment",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "disposable_card_limits",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "get_disposable_virtual_card",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "get_physical_card",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "getting_spare_card",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "getting_virtual_card",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "order_physical_card",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "pin_blocked",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "supported_cards_and_currencies",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "virtual_card_not_working",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "visa_or_mastercard",
+        "queue": "CARDS"
+      },
+      {
+        "intent": "card_payment_fee_charged",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "card_payment_wrong_exchange_rate",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "cash_withdrawal_charge",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "exchange_charge",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "exchange_rate",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "exchange_via_app",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "extra_charge_on_statement",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "fiat_currency_support",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "pending_card_payment",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "Refund_not_showing_up",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "request_refund",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "reverted_card_payment?",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "top_up_by_bank_transfer_charge",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "top_up_by_card_charge",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "transaction_charged_twice",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "transfer_fee_charged",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "wrong_exchange_rate_for_cash_withdrawal",
+        "queue": "CHARGES"
+      },
+      {
+        "intent": "balance_not_updated_after_bank_transfer",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "beneficiary_not_allowed",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "cancel_transfer",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "declined_transfer",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "failed_transfer",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "pending_transfer",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "receiving_money",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "transfer_into_account",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "transfer_not_received_by_recipient",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "transfer_timing",
+        "queue": "TRANSFERS"
+      },
+      {
+        "intent": "automatic_top_up",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "balance_not_updated_after_cheque_or_cash_deposit",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "pending_top_up",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "top_up_by_cash_or_cheque",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "top_up_failed",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "top_up_limits",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "top_up_reverted",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "topping_up_by_card",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "verify_top_up",
+        "queue": "TOPUPS"
+      },
+      {
+        "intent": "age_limit",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "country_support",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "edit_personal_details",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "passcode_forgotten",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "terminate_account",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "unable_to_verify_identity",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "verify_my_identity",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "verify_source_of_funds",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "why_verify_identity",
+        "queue": "ACCOUNT"
+      },
+      {
+        "intent": "atm_support",
+        "queue": "CASH"
+      },
+      {
+        "intent": "card_swallowed",
+        "queue": "CASH"
+      },
+      {
+        "intent": "declined_cash_withdrawal",
+        "queue": "CASH"
+      },
+      {
+        "intent": "pending_cash_withdrawal",
+        "queue": "CASH"
+      },
+      {
+        "intent": "wrong_amount_of_cash_received",
+        "queue": "CASH"
+      }
+    ],
+    "intent_to_queue_mapping_hash": "35f652c547c8be483dd77f52d8b0ff8ac035710d69c8dba88dc00ce2999e2fc8",
+    "intent_to_queue_mapping_path": "client/intent_to_queue.csv",
+    "intent_to_queue_mapping_sha256": "35f652c547c8be483dd77f52d8b0ff8ac035710d69c8dba88dc00ce2999e2fc8",
+    "model_implementation_commit": "3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7",
+    "number_of_output_classes": 78,
+    "preprocessing": "Lowercase, replace non-a-z0-9 characters with spaces, collapse whitespace, split tokens",
+    "selected_threshold": 0.8,
+    "special_tokens": [
+      "<PAD>",
+      "<UNK>"
+    ],
+    "training_commit": "UNKNOWN / NOT RECOVERABLE",
+    "training_timestamp": "UNKNOWN / NOT RECOVERABLE",
+    "vocabulary": "Stored in checkpoint; vocabulary construction fits 8,106 combined training texts",
+    "vocabulary_size": 2358
+  },
+  "official_scorer": {
+    "path": "client/accept.py",
+    "sha256": "6c124607dc34a672aa89e3ed0acb3046e465b023ebae58c5a16681cd877c0043"
+  },
+  "python_version": "3.12.6",
+  "pytorch_version": "2.14.0+cpu"
+}

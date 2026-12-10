@@ -1,0 +1,22 @@
+{
+  "gold": "data\\splits\\val.csv",
+  "pred": "results\\val\\neural_mean_embedding_v1.csv",
+  "commit": "a8dc2f5",
+  "n": 2095,
+  "auto": 0,
+  "mis": 0,
+  "fraud": 159,
+  "fraud_missed": 0,
+  "oos": 100,
+  "oos_auto": 0,
+  "humans": 2095,
+  "cost": 12000.0,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": true,
+    "Out-of-scope messages auto-routed": true,
+    "Misroutes among auto-routed messages": true,
+    "Messages auto-routed": false,
+    "Cost per 1,000 messages": false
+  },
+  "all_terms_pass": false
+}

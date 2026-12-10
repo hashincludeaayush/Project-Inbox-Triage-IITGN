@@ -1,0 +1,12 @@
+metric,count
+total_validation_messages,2095
+correct_intent_predictions,1745
+incorrect_intent_predictions,350
+correct_queue_auto_predictions,1569
+incorrect_queue_auto_predictions,21
+human_decisions,505
+oos_messages,100
+oos_auto_routed,9
+fraud_messages,159
+fraud_wrong_queue,1
+intent_only_errors_with_correct_queue,122
