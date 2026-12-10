@@ -1,85 +1,56 @@
-# <Product name>: support inbox triage for an Indian digital bank
+# Support inbox triage for an Indian digital bank
 
-<One paragraph, three sentences at most. Who uses this, what it decides for every message, and what it saves the bank, in the client's money. Write it last, when you have the numbers.>
+This teaching prototype routes each support message to one of seven bank queues or to HUMAN when it is empty, unfamiliar, uncertain, or below the selected confidence threshold. It compares a keyword router and learned text classifiers using public intent datasets and small field samples. The client, bank, and all business costs are invented for teaching; this is not a production banking system.
 
-Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. The client and every business figure are invented for teaching. Freshworks and Freshdesk are named to make the scenario concrete; Freshworks did not supply this project or its data.
+## Evaluation status
 
-## Verdict on the frozen test
+This branch does not contain integrated, reviewed validation or field scoring artifacts, frozen-test results, or a `v1-freeze` tag. Add result tables and a ship recommendation only after the model changes and their evidence are integrated and reviewed.
 
-Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accept.py test`. Copy the numbers from `results/final/*.json`; never type them from memory.
+## Run the saved-model demo
 
-| System | Fraud missed (of 240), limit 4 | Out-of-scope auto-routed (of 300), limit 30 | Misroutes among auto-routed, limit 3% | Auto-routed, at least 70% | Cost per 1,000, below Rs 12,000 | Verdict |
-|---|---|---|---|---|---|---|
-| Keyword router (the client's) | | | | | | |
-| TF-IDF plus logistic regression | | | | | | |
-| PyTorch model | | | | | | |
+From the repository root, route one message without training:
 
-<One sentence: which system you recommend the bank ships, and the single number that decides it.>
-
-## How to run it
-
-```
-bash setup.sh                     # CPU-only PyTorch and the libraries
-python client/build_data.py       # downloads and checks the data; builds the frozen test
-<command>                         # route one message with the saved model, no training
-<command>                         # reproduce every result file from scratch
-<command>                         # regenerate the threshold trade-off chart
+```bash
+python src/predict.py --message "I think I was charged twice for a transfer"
 ```
 
-<State how long each command takes on a 2-core Codespace. A stranger should be able to clone and run this in under five minutes.>
+The command prints the selected queue (or `HUMAN`) and confidence. Empty input and all-out-of-vocabulary messages are handed to HUMAN; other inputs use the selected model checkpoint and operating threshold. The predictor, neural implementation, and checkpoint are included on this branch.
+
+Install the project dependencies first with `bash setup.sh`.
+
+See [src/README.md](src/README.md) for predictor details and [models/README.md](models/README.md) for saved-model requirements.
+
 
 ## Architecture
 
-<Replace this paragraph with your own diagram, as an image in `docs/` or a Mermaid block: every component from an incoming message to a queue or a person, the saved models, the settings file and the scorer. Then explain in two or three sentences how a message flows through it.>
+```mermaid
+flowchart LR
+  A[Incoming message] --> B[Tokenize and encode]
+  B --> C[Saved Mean Embedding model]
+  C --> D{Queue confidence above configured threshold?}
+  D -- Yes --> E[Predicted bank queue]
+  D -- No --> F[HUMAN]
+  A --> G{Empty or all tokens unknown?}
+  G -- Yes --> F
+```
 
-## Decisions that shaped the system
-
-| Decision | Alternatives eliminated, with numbers | Entry |
-|---|---|---|
-| <operating point for the baseline> | | `docs/DECISIONS.md` DEC-00n |
-| <operating point for the neural model> | | |
-| <the one change from the error sheet> | | |
-
-**Stopping rule for the neural model:** <the rule, and the epoch where it stopped>.
-
-## Field samples
-
-| Sample | What it is | Result | Evidence |
-|---|---|---|---|
-| A | 360 banking and card messages written for another dataset | | `results/field/` |
-| B | <n> messages written by people outside the team; labeller agreement <x>% (kappa <y>) | | `results/field/` |
-
-<Two sentences: what the field samples say about the client's third claim.>
-
-## Known limitations
-
-- <Each limitation in one line, with the evidence or the reason you could not test it.>
+The saved checkpoint and shared model configuration are included on this branch. Run `bash setup.sh` to install the dependencies before using the demo. Empty and all-unknown messages are explicitly handed off; remaining routing depends on the saved model and its routing helper.
 
 ## Team and roles
 
 | Member | GitHub | Role | Main video chapter |
 |---|---|---|---|
-| | | Data and Evaluation Owner | |
-| | | Baseline and Operating-Point Owner | |
-| | | Neural Model Owner | |
-| | | Product and Field Owner | |
+| Harsh | To be confirmed | Data and Evaluation Owner | Not recorded |
+| Nisha | To be confirmed | Baseline and Operating-Point Owner | Not recorded |
+| Malav | To be confirmed | Neural Model Owner | Not recorded |
+| Aayush | @hashincludeaayush | Product and Field Owner | Not recorded |
 
-Who did what, with pull request numbers: `docs/CONTRIBUTIONS.md`.
-
-## Videos
-
-Main video, `video/main.mp4`, <length>. Chapters: <mm:ss member, part>; <...>.
-
-Top-up video, `video/topup.mp4`, <length>. Changes shown, each with its commits: <change: commit hashes>; <...>.
-
-## How we used AI
-
-<Three or four sentences: which tools, for what, what you rejected, and where the chats are kept (`ai/`).>
+See [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) for the evidence map. Video files and chapter timings are not yet recorded; see [video/README.md](video/README.md) for the requirements.
 
 ## Data sources and licences
 
 - Banking77: Casanueva et al. (2020), "Efficient Intent Detection with Dual Sentence Encoders", PolyAI. CC BY 4.0. https://github.com/PolyAI-LDN/task-specific-datasets
 - CLINC150: Larson et al. (2019), "An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction", EMNLP. CC BY 3.0. https://github.com/clinc/oos-eval
-- Field sample B: messages written for this project by people outside the team, with personal details removed.
+- Field sample B: project evaluation messages from people outside the team; personal details are removed or replaced with invented details.
 
 The files in `client/` come from the client and are used unchanged.

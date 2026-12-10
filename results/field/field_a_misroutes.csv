@@ -1,0 +1,24 @@
+id,text,gold_queue,predicted_queue,confidence
+A061,can you freeze my bank account,FRAUD,TRANSFERS,0.906833
+A063,i want my account locked out,FRAUD,ACCOUNT,0.900494
+A064,stop all access to my account,FRAUD,ACCOUNT,0.822219
+A065,i need my account frozen!,FRAUD,ACCOUNT,0.921439
+A068,please stop my account,FRAUD,ACCOUNT,0.975437
+A069,please allow my account to freeze,FRAUD,ACCOUNT,0.880902
+A079,my account needs to be frozen,FRAUD,ACCOUNT,0.803014
+A080,freeze my account for me,FRAUD,ACCOUNT,0.913260
+A088,i need my bank account frozen,FRAUD,TRANSFERS,0.830811
+A089,how do i freeze my bank account,FRAUD,TRANSFERS,0.812231
+A128,can you report a lost card for me,FRAUD,CARDS,0.849702
+A132,can you tell me how to report a card lost,FRAUD,CARDS,0.825372
+A133,please tell me how to go about reporting a lost card,FRAUD,CARDS,0.801633
+A134,search steps for how to report a card lost,FRAUD,CARDS,0.843960
+A135,i need to to know how to report a lost card,FRAUD,CARDS,0.817696
+A186,i would like to change the name on my checking account,CARDS,ACCOUNT,0.889256
+A189,i would like to change the name on my first bankcard account,CARDS,ACCOUNT,0.853139
+A212,how do i unlock my bank account,ACCOUNT,TRANSFERS,0.918345
+A213,can you unlock my bank account,ACCOUNT,TRANSFERS,0.960184
+A214,how did my bank account get frozen,ACCOUNT,TRANSFERS,0.878975
+A219,why did my bank place a hold on my bank account,ACCOUNT,TRANSFERS,0.913268
+A222,how can i unfreeze my bank account,ACCOUNT,TRANSFERS,0.959456
+A285,i think this transaction is bogus,FRAUD,TRANSFERS,0.910563

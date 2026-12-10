@@ -1,0 +1,4 @@
+gold_queue,predicted_queue,count
+ACCOUNT,TOPUPS,1
+FRAUD,CASH,1
+OUT_OF_SCOPE,CASH,1

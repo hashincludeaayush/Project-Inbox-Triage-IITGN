@@ -4,7 +4,7 @@ Day 1 draft for team review. Validation targets below are the Product and Field 
 
 | Owner | Reviewed by | Version and date | Pull request |
 |---|---|---|---|
-| Product and Field Owner (member name to add) | Two teammates (review pending) | v1 draft, Mon 7 Dec 2026 | Add after PR is opened |
+| Aayush (@hashincludeaayush), Product and Field Owner | Two teammates (review pending) | v1 draft, Mon 7 Dec 2026 | Pending |
 
 ## T: Task. The problem in the client's money
 

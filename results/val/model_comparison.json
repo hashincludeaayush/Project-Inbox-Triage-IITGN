@@ -1,0 +1,72 @@
+{
+  "validation_dataset": "data/splits/val.csv",
+  "evaluation_date": "2026-12-09",
+  "selected_threshold_source": "src/neural_config.py",
+  "official_scorer": "client/accept.py",
+  "metric_sources": {
+    "official_scorer_metrics": [
+      "oos_auto_routed",
+      "fraud_wrong_queue",
+      "overall_misroutes",
+      "misroute_percent",
+      "auto_routed",
+      "coverage_percent",
+      "cost_per_1000"
+    ],
+    "calculated_separately": [
+      "intent_accuracy",
+      "queue_accuracy",
+      "macro_f1",
+      "per_intent_f1"
+    ]
+  },
+  "human_handling": "HUMAN is routing output and is excluded from gold 78-class intent and OOS macro-F1 labels.",
+  "models": [
+    {
+      "model": "mean_embedding",
+      "selected_threshold": 0.8,
+      "best_validation_loss_epoch": 20,
+      "best_validation_loss": 0.6907289028167725,
+      "intent_accuracy": 0.6906921241050119,
+      "queue_accuracy": 0.7489260143198091,
+      "macro_f1": 0.792331657369562,
+      "oos_auto_routed": 9,
+      "oos_total": 100,
+      "fraud_wrong_queue": 1,
+      "fraud_total": 159,
+      "overall_misroutes": 21,
+      "misroute_percent": 1.320754716981132,
+      "auto_routed": 1590,
+      "total_messages": 2095,
+      "coverage_percent": 75.89498806682577,
+      "cost_per_1000": 4248.21,
+      "prediction_path": "results/val/mean_embedding_predictions.csv",
+      "probability_path": "results/neural/phase3/mean_embedding/validation_probabilities.csv",
+      "per_intent_f1_path": "results/val/mean_embedding_per_intent_f1.csv",
+      "checkpoint_path": "results/neural/phase2/mean_embedding/best_model.pt"
+    },
+    {
+      "model": "bilstm",
+      "selected_threshold": 0.9,
+      "best_validation_loss_epoch": 10,
+      "best_validation_loss": 0.6544564962387085,
+      "intent_accuracy": 0.7011933174224344,
+      "queue_accuracy": 0.7651551312649165,
+      "macro_f1": 0.7968516669244327,
+      "oos_auto_routed": 2,
+      "oos_total": 100,
+      "fraud_wrong_queue": 6,
+      "fraud_total": 159,
+      "overall_misroutes": 20,
+      "misroute_percent": 1.2322858903265557,
+      "auto_routed": 1623,
+      "total_messages": 2095,
+      "coverage_percent": 77.47016706443914,
+      "cost_per_1000": 8813.37,
+      "prediction_path": "results/val/bilstm_predictions.csv",
+      "probability_path": "results/neural/phase3/bilstm/validation_probabilities.csv",
+      "per_intent_f1_path": "results/val/bilstm_per_intent_f1.csv",
+      "checkpoint_path": "results/neural/phase2/bilstm/best_model.pt"
+    }
+  ]
+}
