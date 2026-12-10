@@ -14,9 +14,11 @@ From the repository root, route one message without training:
 python src/predict.py --message "I think I was charged twice for a transfer"
 ```
 
-The command prints the selected queue (or `HUMAN`) and confidence. Empty input and all-out-of-vocabulary messages are handed to HUMAN; other inputs use the selected model checkpoint and operating threshold. This branch contains the Product Owner predictor, but not its neural implementation or checkpoint, so the command is not runnable until those dependencies are integrated.
+The command prints the selected queue (or `HUMAN`) and confidence. Empty input and all-out-of-vocabulary messages are handed to HUMAN; other inputs use the selected model checkpoint and operating threshold. The predictor, neural implementation, and checkpoint are included on this branch.
 
-See [src/README.md](src/README.md) for the predictor dependency note and [models/README.md](models/README.md) for saved-model requirements.
+Install the project dependencies first with `bash setup.sh`.
+
+See [src/README.md](src/README.md) for predictor details and [models/README.md](models/README.md) for saved-model requirements.
 
 
 ## Architecture
@@ -32,7 +34,7 @@ flowchart LR
   G -- Yes --> F
 ```
 
-The predictor expects a saved checkpoint and shared model configuration, neither of which is included on this branch. Empty and all-unknown messages are explicitly handed off; remaining routing depends on the integrated model and its routing helper.
+The saved checkpoint and shared model configuration are included on this branch. Run `bash setup.sh` to install the dependencies before using the demo. Empty and all-unknown messages are explicitly handed off; remaining routing depends on the saved model and its routing helper.
 
 ## Team and roles
 

@@ -1,6 +1,10 @@
 import unittest
+from unittest.mock import patch
+
+import torch
 
 from src.neural import HUMAN
+from src.predict import MODEL_PATH
 from src.predict import load_predictor
 from src.predict import predict_message
 
@@ -36,6 +40,29 @@ class SavedPredictorTests(unittest.TestCase):
         self.assertEqual(queue, HUMAN)
         self.assertGreaterEqual(confidence, 0.0)
         self.assertLessEqual(confidence, 1.0)
+
+    def test_uses_and_validates_checkpoint_threshold(self):
+        checkpoint = torch.load(
+            MODEL_PATH,
+            map_location="cpu",
+            weights_only=True,
+        )
+        checkpoint["settings"]["threshold"] = 0.37
+        with patch("src.predict.torch.load", return_value=checkpoint):
+            predictor = load_predictor()
+
+        known_token = next(
+            token for token in predictor[1] if token not in ("<PAD>", "<UNK>")
+        )
+        with patch("src.predict.route_from_probabilities") as route:
+            route.return_value = (HUMAN, 0.0)
+            predict_message(known_token, predictor)
+        self.assertEqual(route.call_args.args[3], 0.37)
+
+        checkpoint["settings"]["threshold"] = 1.01
+        with patch("src.predict.torch.load", return_value=checkpoint):
+            with self.assertRaisesRegex(ValueError, "threshold"):
+                load_predictor()
 
 
 if __name__ == "__main__":
