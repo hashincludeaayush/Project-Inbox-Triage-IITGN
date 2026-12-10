@@ -1,0 +1,11 @@
+{
+  "architecture": "mean_embedding",
+  "best_epoch": 20,
+  "best_validation_loss": 0.6907289028167725,
+  "checkpoint_path": "C:\\Users\\Dharmen\\Desktop\\Build_week_10\\Project-Inbox-Triage-IITGN\\results\\neural\\phase2\\mean_embedding\\best_model.pt",
+  "epochs_completed": 20,
+  "loss_curve_path": "C:\\Users\\Dharmen\\Desktop\\Build_week_10\\Project-Inbox-Triage-IITGN\\results\\neural\\phase2\\mean_embedding\\loss_curve.png",
+  "loss_history_path": "C:\\Users\\Dharmen\\Desktop\\Build_week_10\\Project-Inbox-Triage-IITGN\\results\\neural\\phase2\\mean_embedding\\loss_history.csv",
+  "stopped_early": false,
+  "training_time_seconds": 58.90315842628479
+}

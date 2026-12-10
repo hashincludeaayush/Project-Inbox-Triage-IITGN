@@ -1,0 +1,9 @@
+metric,count,percentage
+fraud_signal_missed,1,4.761904761904762
+oos_as_banking,9,42.857142857142854
+other,1,4.761904761904762
+two_queues,10,47.61904761904762
+fraud_related_errors,1,4.761904761904762
+cross_queue_errors,12,57.142857142857146
+same_queue_intent_confusions,0,0.0
+oos_errors,9,42.857142857142854
