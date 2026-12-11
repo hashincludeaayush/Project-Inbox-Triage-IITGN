@@ -58,17 +58,17 @@ Copy one block per member. Each member fills and commits their own block.
 | The one number I will defend, and its file | `Rs 3,396.66` per 1,000 messages (`0/159` fraud missed, `4/100` OOS auto-routed, `15/1,552` misroutes) for `baseline_v2` (`results/val/baseline_v2.json`), down from `Rs 4,664.44` (`2/159` fraud missed, `30/1,714` misroutes) in `baseline_v1` (`results/val/baseline.json`) |
 | My chapter in the main video (start time) | Not recorded |
 
-### Malav (GitHub handle to be added by member)
+### Malav (@MalavIITGN)
 
 | Field | Entry |
 |---|---|
 | Role | Neural Model Owner |
-| Files I own | |
-| Pull requests I authored | Member to complete |
-| Pull requests I reviewed | Member to complete |
-| Decisions I own | Member to complete |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
+| Files I own | `src/neural.py`, `src/neural_config.py`, `src/prepare_neural_data.py`, `src/evaluate_neural_phase3.py`, `src/evaluate_neural_phase4.py`, `src/analyze_neural_phase5.py`, `src/evaluate_neural_phase6.py`, `models/neural_mean_embedding_v1.pt`, `models/neural_bilstm_v1.pt`, `docs/ERROR_SHEET.csv`, `docs/GENERALISATION_ANALYSIS.md`, `tests/test_neural_data.py` |
+| Pull requests I authored | #5, #14, #19, #21 |
+| Pull requests I reviewed | #9 (branch sync), #17 |
+| Decisions I own | `DEC-010`, `DEC-011`, `DEC-012`, `DEC-013`, `DEC-014`, `DEC-015` |
+| The one number I will defend, and its file | `1 of 159` fraud wrong-queue (`75.89%` coverage, `21/1,590` misroutes = `1.32%`, `9/100` OOS auto-routed, `Rs 4,248.21`/1,000) for Mean Embedding at threshold `0.80` (`results/val/neural.json` / `results/val/mean_embedding_predictions.json`), alongside `16/90` Field A and `1/7` Field B fraud wrong-queue (`results/field/field_a_scores.json`, `results/field/field_b_scores.json`) |
+| My chapter in the main video (start time) | Not recorded |
 
 ### Aayush (@hashincludeaayush)
 
@@ -77,7 +77,7 @@ Copy one block per member. Each member fills and commits their own block.
 | Role | Product and Field Owner |
 | Files I own | `src/predict.py`, `src/evaluate_field_baseline.py`, Field B scoring, `docs/cost_model.csv`, `docs/PRD.md` |
 | Pull requests I authored | #2, #4, #11, #13, #16, #17 |
-| Pull requests I reviewed | #9, #14 (PR description), #20; peer-reviewed `DEC-004`, `DEC-006`, `DEC-007`, and `docs/ERROR_SHEET_baseline.csv` |
+| Pull requests I reviewed | #9, #14 (explicit post-merge sign-off), #19, #20, #21; peer-reviewed `DEC-004`, `DEC-006`, `DEC-007`, `DEC-010`–`DEC-015`, `docs/ERROR_SHEET.csv`, `docs/ERROR_SHEET_baseline.csv`, and `results/field/field_*_fraud_errors.csv` |
 | Decisions I own | `DEC-008` — No-go for real-bank or customer use based on field fraud and coverage failures across both TF-IDF baselines and Mean Embedding; reassess only after representative field evidence and governance gates |
 | The one number I will defend, and its file | `2 of 7` Field B fraud messages missed by `baseline_v2` (`results/field/b_baseline_v2.json`, `Rs 111,800`/1,000) and `1 of 7` by Mean Embedding (`results/field/field_b_scores.json`, `Rs 60,200`/1,000) |
 | My chapter in the main video (start time) | Not recorded; video work excluded from this update |

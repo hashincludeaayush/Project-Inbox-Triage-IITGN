@@ -1,6 +1,6 @@
 {
   "validation_dataset": "data/splits/val.csv",
-  "evaluation_date": "2026-12-09",
+  "evaluation_date": "2026-12-11",
   "selected_threshold_source": "src/neural_config.py",
   "official_scorer": "client/accept.py",
   "metric_sources": {

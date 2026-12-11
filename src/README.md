@@ -45,11 +45,13 @@ python src/evaluate_neural_phase4.py
 
 The command uses Mean Embedding threshold 0.80 and BiLSTM threshold 0.90.
 It writes `results/val/mean_embedding_predictions.csv`,
+`results/val/neural.csv` (alias for the selected Mean Embedding predictions),
 `results/val/bilstm_predictions.csv`, and per-intent F1 files under
 `results/val/`. Official queue routing metrics must be confirmed with:
 
 ```bash
 python client/accept.py score --gold data/splits/val.csv --pred results/val/mean_embedding_predictions.csv --out results/val/mean_embedding_predictions.json
+python client/accept.py score --gold data/splits/val.csv --pred results/val/neural.csv --out results/val/neural.json
 python client/accept.py score --gold data/splits/val.csv --pred results/val/bilstm_predictions.csv --out results/val/bilstm_predictions.json
 ```
 
