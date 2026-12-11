@@ -2,7 +2,8 @@
 **Project:** Indian Digital Bank Support Inbox Triage
 **Owner:** Harsh — Data & Evaluation
 **Evaluation stage:** Common validation comparison
-**Date:** 10 December 2026
+**Document date:** 10 December 2026
+**Fresh validation scoring date:** 11 December 2026
 
 ## 1. Purpose
 This document compares the keyword router, TF-IDF + Logistic Regression, Mean Embedding, and BiLSTM using one common validation dataset and the official client scoring implementation.
@@ -67,13 +68,13 @@ These acceptance checks are validation indicators only. They are not frozen-test
 | Model | Selected confidence threshold | Additional fraud rule |
 |---|---|---|
 | Keyword router | Not applicable | Not applicable |
-| TF-IDF + Logistic Regression | 0.55 | Fraud threshold 0.45 |
+| TF-IDF + Logistic Regression | 0.54 | Fraud threshold 0.42 |
 | Mean Embedding | 0.80 | No additional fraud rule |
 | BiLSTM | 0.90 | No additional fraud rule |
 
 **Threshold evidence:**
 
-- TF-IDF: `results/val/baseline_sweep.csv` on Nisha's PR branch. The 0.55 confidence and 0.45 fraud threshold row records all five terms passing.
+- TF-IDF: Retained configuration and scoring evidence at commit `fbc2e48` supports a confidence threshold of 0.54 and fraud threshold of 0.42. The retained result records 1,554 auto-routed messages, 16 misroutes, zero fraud wrong-queue predictions, five OOS auto-routes, and cost of ₹3,404.30 per 1,000 messages. The separate 0.55 / 0.45 comparison result has not been reconciled to a retained prediction artifact and is not treated as the same evaluation.
 - Mean Embedding: `results/neural/phase3/mean_embedding/phase3_config.json`.
 - BiLSTM: `results/neural/phase3/bilstm/phase3_config.json`.
 
