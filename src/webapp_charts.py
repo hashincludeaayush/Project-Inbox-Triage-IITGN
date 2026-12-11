@@ -15,9 +15,13 @@ _FONT = "Plus Jakarta Sans, sans-serif"
 
 def _apply_glass_theme(chart: alt.Chart | alt.LayerChart, height: int) -> alt.Chart | alt.LayerChart:
     return (
-        chart.properties(height=height, background="transparent")
-        .configure_view(strokeWidth=0, fill="rgba(255,255,255,0.28)")
-        .configure_title(font=_FONT, fontSize=14, fontWeight=700, color="#0F172A", anchor="start")
+        chart.properties(
+            height=height,
+            background="transparent",
+            padding={"left": 6, "right": 16, "top": 8, "bottom": 6},
+        )
+        .configure_view(strokeWidth=0, fill="rgba(255,255,255,0.22)")
+        .configure_title(font=_FONT, fontSize=13, fontWeight=700, color="#0F172A", anchor="start")
         .configure_axis(
             labelFont=_FONT,
             titleFont=_FONT,
@@ -31,6 +35,7 @@ def _apply_glass_theme(chart: alt.Chart | alt.LayerChart, height: int) -> alt.Ch
             titleFont=_FONT,
             labelColor="#334155",
             orient="top",
+            labelLimit=140,
         )
     )
 
@@ -60,7 +65,7 @@ def make_queue_probabilities_chart(
         alt.Chart(df)
         .mark_bar(cornerRadiusEnd=6, size=18)
         .encode(
-            x=alt.X("probability:Q", scale=alt.Scale(domain=[0, 1.12]), axis=alt.Axis(format="%", title=None)),
+            x=alt.X("probability:Q", scale=alt.Scale(domain=[0, 1.15]), axis=alt.Axis(format="%", title=None)),
             y=alt.Y("queue:N", sort=order, axis=alt.Axis(title=None)),
             color=alt.Color("color:N", scale=None, legend=None),
             tooltip=[
@@ -113,14 +118,14 @@ def make_top_intents_chart(top_intents: list[dict[str, Any]]) -> alt.Chart | alt
     df["color"] = df["queue"].map(lambda q: QUEUE_COLORS.get(q, "#6366F1"))
     df["pct_label"] = df["probability"].map(lambda p: f"{p:.1%}")
     order = df["intent"].tolist()
-    max_x = max(float(df["probability"].max()) * 1.28, 0.25)
+    max_x = max(float(df["probability"].max()) * 1.32, 0.25)
 
     bars = (
         alt.Chart(df)
         .mark_bar(cornerRadiusEnd=6, size=20)
         .encode(
             x=alt.X("probability:Q", scale=alt.Scale(domain=[0, max_x]), axis=alt.Axis(format="%", title=None)),
-            y=alt.Y("intent:N", sort=order, axis=alt.Axis(title=None, labelLimit=180)),
+            y=alt.Y("intent:N", sort=order, axis=alt.Axis(title=None, labelLimit=145)),
             color=alt.Color("color:N", scale=None, legend=None),
             tooltip=[
                 alt.Tooltip("intent:N", title="Intent"),
@@ -153,7 +158,7 @@ def make_confidence_gauge(confidence: float, threshold: float, queue: str) -> al
     )
     arc = (
         alt.Chart(ring_df)
-        .mark_arc(innerRadius=62, outerRadius=86, cornerRadius=6)
+        .mark_arc(innerRadius=58, outerRadius=82, cornerRadius=6)
         .encode(
             theta=alt.Theta("value:Q", stack=True),
             color=alt.Color("color:N", scale=None, legend=None),
@@ -173,7 +178,7 @@ def make_confidence_gauge(confidence: float, threshold: float, queue: str) -> al
     )
     main_txt = (
         alt.Chart(center_df)
-        .mark_text(dy=-8, fontSize=26, fontWeight=800, color="#0F172A")
+        .mark_text(dy=-8, fontSize=24, fontWeight=800, color="#0F172A")
         .encode(text="main:N")
     )
     sub_txt = (
@@ -229,7 +234,7 @@ def make_threshold_sweep_chart(
     chart = (
         alt.layer(cov_line, alt.layer(cost_line, sel_dot), sel_rule)
         .resolve_scale(y="independent")
-        .properties(title="Threshold Sweep: Coverage (%) vs. Cost per 1,000 Msgs (Rs)")
+        .properties(title="Threshold Sweep: Coverage (%) vs. Cost (Rs)")
     )
     return _apply_glass_theme(chart, height=315)
 
@@ -245,24 +250,24 @@ def make_cost_breakdown_chart(benchmark_df: pd.DataFrame) -> alt.LayerChart:
     name_map = {
         "cost_human_1k": "HUMAN (Rs 12)",
         "cost_misroute_1k": "Misroute (Rs 40)",
-        "cost_fraud_1k": "Missed Fraud (Rs 2,000)",
+        "cost_fraud_1k": "Missed Fraud (Rs 2k)",
     }
     melted["component_label"] = melted["component"].map(name_map)
     model_order = benchmark_df["model"].tolist()
 
     bars = (
         alt.Chart(melted)
-        .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=36)
+        .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=34)
         .encode(
-            x=alt.X("model:N", sort=model_order, axis=alt.Axis(title=None, labelAngle=-12)),
+            x=alt.X("model:N", sort=model_order, axis=alt.Axis(title=None, labelAngle=-14, labelLimit=100)),
             y=alt.Y("cost:Q", axis=alt.Axis(title="Rs / 1,000 Msgs")),
             color=alt.Color(
                 "component_label:N",
                 scale=alt.Scale(
-                    domain=["HUMAN (Rs 12)", "Misroute (Rs 40)", "Missed Fraud (Rs 2,000)"],
+                    domain=["HUMAN (Rs 12)", "Misroute (Rs 40)", "Missed Fraud (Rs 2k)"],
                     range=["#6366F1", "#F59E0B", "#EF4444"],
                 ),
-                legend=alt.Legend(title=None),
+                legend=alt.Legend(title=None, columns=3),
             ),
             tooltip=[
                 alt.Tooltip("model:N", title="Model"),
@@ -272,7 +277,7 @@ def make_cost_breakdown_chart(benchmark_df: pd.DataFrame) -> alt.LayerChart:
             ],
         )
     )
-    ceil_df = pd.DataFrame([{"limit": 12000, "label": "Client Ceiling Rs 12,000"}])
+    ceil_df = pd.DataFrame([{"limit": 12000}])
     ceil_rule = alt.Chart(ceil_df).mark_rule(color="#0F172A", strokeDash=[5, 4], strokeWidth=1.8).encode(y="limit:Q")
     return _apply_glass_theme(alt.layer(bars, ceil_rule).properties(title="Cost Breakdown per 1,000 Msgs (Rs)"), height=315)
 
@@ -307,7 +312,7 @@ def make_pareto_frontier_chart(sweeps: dict[str, pd.DataFrame]) -> alt.LayerChar
                     domain=["TF-IDF + LR v2", "TF-IDF + LR v1", "Mean Embedding", "BiLSTM"],
                     range=["#10B981", "#0EA5E9", "#6366F1", "#8B5CF6"],
                 ),
-                legend=alt.Legend(title=None),
+                legend=alt.Legend(title=None, columns=4),
             ),
             tooltip=[
                 alt.Tooltip("model:N", title="Model"),
@@ -318,43 +323,48 @@ def make_pareto_frontier_chart(sweeps: dict[str, pd.DataFrame]) -> alt.LayerChar
             ],
         )
     )
-    return _apply_glass_theme(alt.layer(safe_zone, lines).properties(title="Safety vs. Coverage Pareto Frontier (Green = Client Safe Zone)"), height=295)
+    return _apply_glass_theme(
+        alt.layer(safe_zone, lines).properties(title="Safety vs. Coverage Pareto Frontier (Green = Safe Zone)"),
+        height=295,
+    )
 
 
 def make_field_comparison_chart(summary_df: pd.DataFrame) -> alt.Chart:
     """Grouped bar chart comparing Coverage % and Misroute Rate % across Val, Field A, Field B."""
-    melted = summary_df.melt(
-        id_vars=["dataset"],
+    df = summary_df.copy()
+    df["short_ds"] = df["dataset"].str.replace(r"\s*\(.*\)", "", regex=True)
+    melted = df.melt(
+        id_vars=["short_ds"],
         value_vars=["coverage_pct", "misroute_pct"],
         var_name="metric",
         value_name="pct",
     )
     melted["metric_label"] = melted["metric"].map(
-        {"coverage_pct": "Auto-Routed Coverage (%)", "misroute_pct": "Misroute Rate (%)"}
+        {"coverage_pct": "Coverage (%)", "misroute_pct": "Misroute (%)"}
     )
-    order = summary_df["dataset"].tolist()
+    order = df["short_ds"].tolist()
     chart = (
         alt.Chart(melted)
         .mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5)
         .encode(
-            x=alt.X("dataset:N", sort=order, axis=alt.Axis(title=None, labelAngle=-10)),
+            x=alt.X("short_ds:N", sort=order, axis=alt.Axis(title=None, labelAngle=0)),
             y=alt.Y("pct:Q", scale=alt.Scale(domain=[0, 90]), axis=alt.Axis(title="Percentage (%)")),
             xOffset="metric_label:N",
             color=alt.Color(
                 "metric_label:N",
                 scale=alt.Scale(
-                    domain=["Auto-Routed Coverage (%)", "Misroute Rate (%)"],
+                    domain=["Coverage (%)", "Misroute (%)"],
                     range=["#6366F1", "#EF4444"],
                 ),
-                legend=alt.Legend(title=None),
+                legend=alt.Legend(title=None, columns=2),
             ),
             tooltip=[
-                alt.Tooltip("dataset:N", title="Dataset"),
+                alt.Tooltip("short_ds:N", title="Dataset"),
                 alt.Tooltip("metric_label:N", title="Metric"),
                 alt.Tooltip("pct:Q", title="Percent", format=".2f"),
             ],
         )
-        .properties(title="Coverage vs. Misroute Rate Across Datasets")
+        .properties(title="Coverage vs. Misroute Rate")
     )
     return _apply_glass_theme(chart, height=300)
 
@@ -364,14 +374,14 @@ def make_queue_allocation_chart(queue_dist_df: pd.DataFrame) -> alt.Chart:
     queues = ["FRAUD", "CARDS", "CHARGES", "TRANSFERS", "TOPUPS", "ACCOUNT", "CASH", "HUMAN"]
     chart = (
         alt.Chart(queue_dist_df)
-        .mark_bar(size=30)
+        .mark_bar(size=28)
         .encode(
             y=alt.Y("dataset:N", sort=["Validation", "Field A", "Field B"], axis=alt.Axis(title=None)),
             x=alt.X("share_pct:Q", stack="normalize", axis=alt.Axis(format="%", title=None)),
             color=alt.Color(
                 "queue:N",
                 scale=alt.Scale(domain=queues, range=[QUEUE_COLORS[q] for q in queues]),
-                legend=alt.Legend(title=None, columns=4),
+                legend=alt.Legend(title=None, columns=4, symbolSize=80),
             ),
             tooltip=[
                 alt.Tooltip("dataset:N", title="Dataset"),
@@ -380,7 +390,7 @@ def make_queue_allocation_chart(queue_dist_df: pd.DataFrame) -> alt.Chart:
                 alt.Tooltip("share_pct:Q", title="Share %", format=".1f"),
             ],
         )
-        .properties(title="Queue Allocation vs. HUMAN Fallback (%)")
+        .properties(title="Queue Allocation vs. HUMAN (%)")
     )
     return _apply_glass_theme(chart, height=300)
 
@@ -390,7 +400,7 @@ def make_confusion_heatmap(matrix_df: pd.DataFrame, title: str) -> alt.Chart | a
     if matrix_df.empty:
         empty_df = pd.DataFrame([{"msg": "No misroute matrix rows"}])
         return _apply_glass_theme(
-            alt.Chart(empty_df).mark_text().encode(text="msg:N").properties(title=title),
+            alt.Chart(empty_df).mark_text(color="#64748B").encode(text="msg:N").properties(title=title),
             height=300,
         )
 
@@ -398,7 +408,7 @@ def make_confusion_heatmap(matrix_df: pd.DataFrame, title: str) -> alt.Chart | a
         alt.Chart(matrix_df)
         .mark_rect(cornerRadius=4)
         .encode(
-            x=alt.X("predicted_queue:N", axis=alt.Axis(title="Predicted Queue")),
+            x=alt.X("predicted_queue:N", axis=alt.Axis(title="Predicted Queue", labelAngle=-20)),
             y=alt.Y("gold_queue:N", axis=alt.Axis(title="Gold Queue")),
             color=alt.Color(
                 "count:Q",
@@ -431,10 +441,10 @@ def make_batch_donut_chart(counts_series: pd.Series) -> alt.Chart:
     colors = [QUEUE_COLORS.get(q, "#64748B") for q in domain]
     chart = (
         alt.Chart(df)
-        .mark_arc(innerRadius=54, outerRadius=96, stroke="#FFFFFF", strokeWidth=2)
+        .mark_arc(innerRadius=54, outerRadius=94, stroke="#FFFFFF", strokeWidth=2)
         .encode(
             theta=alt.Theta("count:Q"),
-            color=alt.Color("queue:N", scale=alt.Scale(domain=domain, range=colors), legend=alt.Legend(title=None)),
+            color=alt.Color("queue:N", scale=alt.Scale(domain=domain, range=colors), legend=alt.Legend(title=None, columns=4)),
             tooltip=[
                 alt.Tooltip("queue:N", title="Queue"),
                 alt.Tooltip("count:Q", title="Messages"),
@@ -447,11 +457,10 @@ def make_batch_donut_chart(counts_series: pd.Series) -> alt.Chart:
 
 def make_confidence_distribution_chart(conf_df: pd.DataFrame, threshold: float) -> alt.LayerChart:
     """Overlapping confidence distribution across Correct, Misrouted, and HUMAN outcomes."""
-    # Pre-bin cleanly so density overlays stay fast and crisp
     if conf_df.empty:
         empty_df = pd.DataFrame([{"msg": "Confidence distribution unavailable without validation probabilities"}])
         return _apply_glass_theme(
-            alt.Chart(empty_df).mark_text().encode(text="msg:N").properties(
+            alt.Chart(empty_df).mark_text(color="#64748B").encode(text="msg:N").properties(
                 title="Confidence Distribution (Correct vs. Misrouted vs. HUMAN)"
             ),
             height=280,
@@ -489,7 +498,7 @@ def make_confidence_distribution_chart(conf_df: pd.DataFrame, threshold: float) 
         .encode(
             x=alt.X("bin_mid:Q", scale=alt.Scale(domain=[0, 1.02]), axis=alt.Axis(title="Confidence Score")),
             y=alt.Y("density:Q", stack=None, axis=alt.Axis(title="Density")),
-            color=alt.Color("outcome:N", scale=alt.Scale(domain=domain, range=palette), legend=alt.Legend(title=None)),
+            color=alt.Color("outcome:N", scale=alt.Scale(domain=domain, range=palette), legend=alt.Legend(title=None, columns=3)),
             tooltip=[
                 alt.Tooltip("outcome:N", title="Outcome"),
                 alt.Tooltip("bin_mid:Q", title="Confidence", format=".2f"),
@@ -497,10 +506,10 @@ def make_confidence_distribution_chart(conf_df: pd.DataFrame, threshold: float) 
             ],
         )
     )
-    thr_df = pd.DataFrame([{"threshold": threshold, "label": f"Thr {threshold:.2f}"}])
+    thr_df = pd.DataFrame([{"threshold": threshold}])
     rule = alt.Chart(thr_df).mark_rule(color="#0F172A", strokeDash=[5, 4], strokeWidth=2).encode(x="threshold:Q")
     return _apply_glass_theme(
-        alt.layer(area, rule).properties(title="Confidence Distribution (Correct vs. Misrouted vs. HUMAN)"),
+        alt.layer(area, rule).properties(title="Confidence Distribution"),
         height=280,
     )
 
@@ -510,7 +519,7 @@ def make_error_tags_chart(error_df: pd.DataFrame) -> alt.Chart | alt.LayerChart:
     if error_df.empty or "Error Tag" not in error_df.columns:
         empty_df = pd.DataFrame([{"msg": "No matching error rows"}])
         return _apply_glass_theme(
-            alt.Chart(empty_df).mark_text().encode(text="msg:N").properties(title="Misroute & Error Tag Breakdown"),
+            alt.Chart(empty_df).mark_text(color="#64748B").encode(text="msg:N").properties(title="Misroute & Error Tag Breakdown"),
             height=280,
         )
 
@@ -531,7 +540,7 @@ def make_error_tags_chart(error_df: pd.DataFrame) -> alt.Chart | alt.LayerChart:
         .mark_bar(cornerRadiusEnd=6, size=20)
         .encode(
             x=alt.X("count:Q", axis=alt.Axis(title="Messages")),
-            y=alt.Y("tag:N", sort=order, axis=alt.Axis(title=None, labelLimit=200)),
+            y=alt.Y("tag:N", sort=order, axis=alt.Axis(title=None, labelLimit=180)),
             color=alt.Color("color:N", scale=None, legend=None),
             tooltip=[alt.Tooltip("tag:N", title="Tag"), alt.Tooltip("count:Q", title="Count")],
         )
