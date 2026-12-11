@@ -27,7 +27,25 @@ These are official-scorer verdicts on validation data, not frozen-test acceptanc
 | Messages auto-routed | PASS | PASS | PASS | PASS |
 | Cost per 1,000 messages | FAIL | PASS | PASS | PASS |
 
-Field results are a deployment concern. On Field A, the selected Mean Embedding model sent 16 of 90 fraud messages to a wrong queue (17.8%). On Field B, it sent 1 of 7 to a wrong queue (14.3%); Field B had 40/40 reviewer label agreement, which measures label consistency, not model accuracy. Field A and B cost estimates were Rs 98,011.11 and Rs 60,200 per 1,000 messages, respectively.
+### Model-selection scope and field limitations
+
+Mean Embedding at epoch 20 and threshold 0.80 is selected only among the neural
+experiments; it is not the overall validation winner or a deployment approval.
+The common validation comparison identifies TF-IDF + Logistic Regression as
+the strongest overall validation result. That baseline has not been evaluated
+on the field samples, so its field performance is unknown.
+
+- **Field A (360 messages):** 45.28% coverage; 23/163 auto-routed messages
+  misrouted (14.11%); 16/90 fraud messages sent to a wrong queue (17.8%); cost
+  Rs 98,011.11 per 1,000.
+- **Field B (40 messages):** 40.00% coverage; 3/16 auto-routed messages
+  misrouted (18.75%); 1/7 fraud messages sent to a wrong queue (14.3%); cost
+  Rs 60,200 per 1,000. The 40/40 reviewer agreement measures label consistency,
+  not label correctness or population representativeness.
+
+Field A and Field B were evaluation-only; they were not used for training or
+model/threshold selection. Their results are not evidence of field safety or
+production readiness.
 
 **Product recommendation: no-go for real-bank or customer use.** The field results show material fraud-routing risk; the baseline has not been evaluated on these field samples. Keep the saved-model CLI as a teaching demo only until a candidate has adequate representative field evidence and the data-governance/frozen-test gates are resolved.
 
