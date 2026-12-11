@@ -2,7 +2,7 @@
 
 **Owner:** Aayush (@hashincludeaayush), Product and Field Owner
 
-**Version/date:** 2, 11 December 2026
+**Version/date:** 3, 11 December 2026
 
 **Status:** Evidence-backed product assessment; proposed internal margins still require team ratification. This is a teaching prototype, not a production banking system.
 
@@ -24,7 +24,7 @@ The teaching cost model assigns Rs 12 per human-handled message, Rs 40 per misro
 ## I: Inputs and evidence limits
 
 - The project uses Banking77, CLINC150, the supplied queue map, fixed train/validation splits, and small evaluation-only field samples. Sources and licences are recorded in `data/README.md`.
-- The data audit records 20 normalized-text overlaps between training and frozen test: 19 with matching labels and one conflicting pair (`B77-03735` / `T0804`). The frozen-test file currently fails the scorer's expected-client-copy hash check. Actual TA/client authorization and a documented evaluation protocol are still required; frozen-test scoring remains on hold.
+- The data audit records 20 normalized-text overlaps between training and frozen test: 19 with matching labels and one conflicting pair (`B77-03735` / `T0804`). The frozen-test file currently fails the scorer's expected-client-copy hash check on Windows CRLF checkouts. Actual TA/client authorization and a documented evaluation protocol are still required; frozen-test scoring remains on hold.
 - Field A contains 360 messages and Field B 40. Field B labels match on all 40 examples (100% raw agreement, Cohen's kappa 1.00). Agreement measures reviewer consistency, not model correctness.
 - Field samples are diagnostic and must not be used for training, threshold selection, or model tuning.
 
@@ -52,23 +52,28 @@ All results below use the 2,095-message canonical validation split and the offic
 
 | Model / operating point | Auto-routed | Misroutes | Fraud wrong-queue | OOS auto-routed | Cost / 1,000 | Client terms |
 |---|---:|---:|---:|---:|---:|---:|
-| Keyword router | 72.65% | 352 / 1,522 (23.13%) | 58 / 159 | 2 / 100 | Rs 65,372.79 | 2 / 5 |
-| TF-IDF + Logistic Regression, 0.54 / fraud 0.42 | 74.18% | 16 / 1,554 (1.03%) | 0 / 159 | 5 / 100 | Rs 3,404.30 | 5 / 5 |
-| Mean Embedding, 0.80 | 75.89% | 21 / 1,590 (1.32%) | 1 / 159 | 9 / 100 | Rs 4,248.21 | 5 / 5 |
-| BiLSTM, 0.90 | 77.47% | 20 / 1,623 (1.23%) | 6 / 159 | 2 / 100 | Rs 8,813.37 | 4 / 5 |
+| Keyword router (`results/val/keyword.json`) | 72.65% | 352 / 1,522 (23.13%) | 58 / 159 | 2 / 100 | Rs 65,372.79 | 2 / 5 |
+| TF-IDF + LR `baseline_v1`, 0.44 / fraud 0.42 (`results/val/baseline.json`) | 81.81% | 30 / 1,714 (1.75%) | 2 / 159 | 7 / 100 | Rs 4,664.44 | 5 / 5 |
+| TF-IDF + LR `baseline_v2`, 0.54 / fraud 0.42 (`results/val/baseline_v2.json`) | 74.08% | 15 / 1,552 (0.97%) | 0 / 159 | 4 / 100 | Rs 3,396.66 | 5 / 5 |
+| Mean Embedding, 0.80 (`results/val/mean_embedding_predictions.json`) | 75.89% | 21 / 1,590 (1.32%) | 1 / 159 | 9 / 100 | Rs 4,248.21 | 5 / 5 |
+| BiLSTM, 0.90 (`results/val/bilstm_predictions.json`) | 77.47% | 20 / 1,623 (1.23%) | 6 / 159 | 2 / 100 | Rs 8,813.37 | 4 / 5 |
 
-The TF-IDF result passes all five client validation terms, but its 74.18% automation is below the proposed 75% internal guide. Mean Embedding also passes all client validation terms, but its 9/100 OOS auto-routes exceed the proposed 8% internal guide. BiLSTM fails the client validation fraud term. None of these results establishes frozen-test acceptance.
+The `baseline_v2` result (implementing approved `DG-002` + R5 in `DEC-007`) cuts misroutes from 30 to 15, fraud wrong-queue from 2 to 0, OOS auto-routes from 7 to 4, and cost from Rs 4,664.44 to Rs 3,396.66 per 1,000 messages (`docs/cost_model.csv`), passing all five client validation terms (though its 74.08% coverage is just below the proposed 75% internal guide). Mean Embedding also passes all five client validation terms, while its 9/100 OOS auto-routes exceed the proposed 8% internal guide. BiLSTM fails the client validation fraud term. None of these results establishes frozen-test acceptance.
 
 ## Field results and product decision
 
-The selected Mean Embedding model was evaluated on both field samples:
+Both the TF-IDF baselines (`src/evaluate_field_baseline.py`) and the selected Mean Embedding model (`src/evaluate_neural_phase6.py`) were evaluated on the evaluation-only field samples via `client/accept.py score`:
 
-| Sample | Messages | Auto-routed | Misroutes among auto-routed | Fraud wrong-queue | Cost / 1,000 |
-|---|---:|---:|---:|---:|---:|
-| Field A | 360 | 163 (45.28%) | 23 / 163 (14.11%) | 16 / 90 (17.8%) | Rs 98,011.11 |
-| Field B | 40 | 16 (40.00%) | 3 / 16 (18.75%) | 1 / 7 (14.3%) | Rs 60,200.00 |
+| Model / sample | Messages | Auto-routed | Misroutes among auto-routed | Fraud wrong-queue | OOS auto-routed | Cost / 1,000 |
+|---|---:|---:|---:|---:|---:|---:|
+| TF-IDF `baseline_v1` (0.44 / 0.42) — Field A (`a_baseline.json`) | 360 | 168 (46.67%) | 20 / 168 (11.90%) | 9 / 90 (10.0%) | — | Rs 58,622.22 |
+| TF-IDF `baseline_v2` (0.54 / 0.42) — Field A (`a_baseline_v2.json`) | 360 | 96 (26.67%) | 3 / 96 (3.13%) | 1 / 90 (1.1%) | — | Rs 14,688.89 |
+| Mean Embedding (0.80) — Field A (`field_a_scores.json`) | 360 | 163 (45.28%) | 23 / 163 (14.11%) | 16 / 90 (17.8%) | — | Rs 98,011.11 |
+| TF-IDF `baseline_v1` (0.44 / 0.42) — Field B (`b_baseline.json`) | 40 | 18 (45.00%) | 4 / 18 (22.22%) | 2 / 7 (28.6%) | 0 / 5 | Rs 110,600.00 |
+| TF-IDF `baseline_v2` (0.54 / 0.42) — Field B (`b_baseline_v2.json`) | 40 | 14 (35.00%) | 4 / 14 (28.57%) | 2 / 7 (28.6%) | 0 / 5 | Rs 111,800.00 |
+| Mean Embedding (0.80) — Field B (`field_b_scores.json`) | 40 | 16 (40.00%) | 3 / 16 (18.75%) | 1 / 7 (14.3%) | 1 / 5 | Rs 60,200.00 |
 
-**Product recommendation (11 December 2026): NO-GO for real-bank or customer use.** The neural model's field results show material fraud-routing and cost risks. The TF-IDF baseline has not been evaluated on these field samples, so its validation result is not enough to establish field safety. Keep the predictor as a teaching demo only; reconsider deployment only after representative field evaluation and the required governance gates.
+**Product recommendation (11 December 2026, `DEC-008`): NO-GO for real-bank or customer use.** Every evaluated model fails field automation and safety: `baseline_v2` improves Field A fraud safety to 1/90 (Rs 14,688.89/1,000) but drops to 26.67% coverage, and both `baseline_v1` and `baseline_v2` miss 2/7 Hinglish fraud messages on Field B (`B05` SIM-swap transfer fraud routed to `TRANSFERS`, `B06` ATM cash fraud routed to `CASH`; `results/field/b_baseline_v2_fraud_errors.csv`), while Mean Embedding misses 16/90 on Field A and 1/7 on Field B. Keep the predictor as a teaching demo only; reconsider deployment only after representative multilingual/domain field evidence, Hinglish fraud guardrails, and authorized frozen-test gates.
 
 ## Guardrails and frozen-test gate
 

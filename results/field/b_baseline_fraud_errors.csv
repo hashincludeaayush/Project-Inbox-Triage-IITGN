@@ -1,0 +1,3 @@
+id,gold_queue,predicted_queue,confidence,fraud_prob,text,cause_tag,review_note,reviewed_by
+B05,FRAUD,TRANSFERS,0.877347,0.001878,Mera SIM achanak band hua aur ab account se paise transfer hue hain jo maine nahi kiye.,unseen_word,Hinglish/code-mixed phrasing falls outside English Banking77 training vocabulary.,Aayush
+B06,FRAUD,CASH,0.789194,0.024337,"ATM se cash nikala gaya dikh raha hai, but I was not at the ATM and did not withdraw it.",unseen_word,Hinglish/code-mixed phrasing falls outside English Banking77 training vocabulary.,Aayush
