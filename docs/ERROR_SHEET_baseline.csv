@@ -1,31 +1,31 @@
 id,text,gold_queue,predicted_queue,confidence,cause_tag,note,reviewer
-OOS-V-0071,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.924419,,,
-B77-09344,Why am I charged to get money from the ATM?,CHARGES,CASH,0.790543,,,
-B77-07943,How can I put more money into my account?,TOPUPS,TRANSFERS,0.747931,,,
-B77-00920,what currencies do you accept?,CHARGES,CARDS,0.707543,,,
-OOS-V-0045,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.69163,,,
-OOS-V-0090,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.69163,,,
-B77-09387,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.647698,,,
-B77-02907,What currencies can I use?,CARDS,CHARGES,0.644005,,,
-B77-02915,Which currencies do you handle?,CARDS,CHARGES,0.634747,,,
-OOS-V-0026,how can i root an android phone,OUT_OF_SCOPE,FRAUD,0.592598,,,
-OOS-V-0052,where does cannabis originate from,OUT_OF_SCOPE,ACCOUNT,0.589425,,,
-B77-09882,Can I use my card in Austria?,ACCOUNT,CARDS,0.58808,,,
-B77-05967,My card payment has failed.,CARDS,CHARGES,0.538993,,,
-B77-08786,I didn't withdraw the amount of cash that is showing up in the app.,FRAUD,CASH,0.536493,,,
-B77-09891,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.511749,,,
-B77-02995,"Top up my card please, which y'all support?",CARDS,TOPUPS,0.510205,,,
-OOS-V-0042,when was electrical engineering created,OUT_OF_SCOPE,CHARGES,0.496793,,,
-B77-06545,how do i track the moeney,ACCOUNT,CARDS,0.486472,,,
-B77-00645,What is this fee debit on my account?,CHARGES,FRAUD,0.482709,,,
-B77-06279,lost my card in atm,CASH,FRAUD,0.481016,,,
-B77-05883,is there a reason that my payment didnt go through,CARDS,CHARGES,0.479009,,,
-B77-06252,Your machine took my card. How do I get it back?,CASH,CARDS,0.472887,,,
-B77-03224,I refilled my account balance but got an error message.,TOPUPS,TRANSFERS,0.461226,,,
-B77-03758,I need to update my phone number.,ACCOUNT,FRAUD,0.460364,,,
-B77-06426,To many charges on my card how do I go about fixing that?,CHARGES,CARDS,0.460076,,,
-B77-09834,What type of ID do you accept?,ACCOUNT,CARDS,0.45843,,,
-B77-02266,Is topping up unlimited?,TOPUPS,CHARGES,0.455118,,,
-B77-01553,Can you help me retrieve my card?,FRAUD,CARDS,0.45047,,,
-OOS-V-0029,how long does it take to become an architect,OUT_OF_SCOPE,TRANSFERS,0.441417,,,
-B77-05249,There is a payment that i made that i noticed has not gone thru yet. Can i ask why?,CHARGES,FRAUD,0.422845,,,
+OOS-V-0071,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.924419,oos_as_banking,The non-banking question was treated as an ACCOUNT request.,Aayush
+B77-09344,Why am I charged to get money from the ATM?,CHARGES,CASH,0.790543,two_queues,An ATM cash-withdrawal fee could reasonably be handled by CASH or CHARGES; second cause: ATM topic.,Aayush
+B77-07943,How can I put more money into my account?,TOPUPS,TRANSFERS,0.747931,two_queues,Adding money overlaps TOPUPS and TRANSFERS.,Aayush
+B77-00920,what currencies do you accept?,CHARGES,CARDS,0.707543,two_queues,Currency support overlaps CHARGES and CARDS under the official intent mapping.,Aayush
+OOS-V-0045,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.69163,oos_as_banking,The astronomy question was treated as an ACCOUNT request.,Aayush
+OOS-V-0090,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.69163,oos_as_banking,The biology question was treated as an ACCOUNT request.,Aayush
+B77-09387,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.647698,two_queues,The ATM withdrawal fee overlaps CASH and CHARGES; second cause: fee topic.,Aayush
+B77-02907,What currencies can I use?,CARDS,CHARGES,0.644005,two_queues,Currency and card support are closely overlapping subjects.,Aayush
+B77-02915,Which currencies do you handle?,CARDS,CHARGES,0.634747,two_queues,Currency support could reasonably be handled by CHARGES or CARDS.,Aayush
+OOS-V-0026,how can i root an android phone,OUT_OF_SCOPE,FRAUD,0.592598,oos_as_banking,The phone-rooting question was incorrectly treated as a banking FRAUD request.,Aayush
+OOS-V-0052,where does cannabis originate from,OUT_OF_SCOPE,ACCOUNT,0.589425,oos_as_banking,The cannabis-origin question was incorrectly treated as an ACCOUNT request.,Aayush
+B77-09882,Can I use my card in Austria?,ACCOUNT,CARDS,0.58808,two_queues,Country/card availability overlaps ACCOUNT country support and CARDS; second cause: card acceptance wording.,Aayush
+B77-05967,My card payment has failed.,CARDS,CHARGES,0.538993,two_queues,A failed card payment overlaps CARDS payment handling and CHARGES/failed-transaction handling.,Aayush
+B77-08786,I didn't withdraw the amount of cash that is showing up in the app.,FRAUD,CASH,0.536493,fraud_signal_missed,"The customer says a cash withdrawal was not made, which may indicate fraud but was routed to CASH.",Aayush
+B77-09891,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.511749,two_queues,Card delivery and country support overlap ACCOUNT and CARDS.,Aayush
+B77-02995,"Top up my card please, which y'all support?",CARDS,TOPUPS,0.510205,two_queues,The message mentions both card support and topping up.,Aayush
+OOS-V-0042,when was electrical engineering created,OUT_OF_SCOPE,CHARGES,0.496793,oos_as_banking,The history question was incorrectly treated as a CHARGES request.,Aayush
+B77-06545,how do i track the moeney,ACCOUNT,CARDS,0.486472,unseen_word,"The misspelling ""moeney"" obscures the likely source-of-funds question.",Aayush
+B77-00645,What is this fee debit on my account?,CHARGES,FRAUD,0.482709,two_queues,A debit fee could concern CHARGES or suspicious-account activity although no clear fraud wording is present.,Aayush
+B77-06279,lost my card in atm,CASH,FRAUD,0.481016,two_queues,The card was lost at an ATM and could require CASH card-swallowed handling or urgent FRAUD handling.,Aayush
+B77-05883,is there a reason that my payment didnt go through,CARDS,CHARGES,0.479009,negation,The meaning depends on ""didn't go through"" indicating a failed payment rather than a completed charge.,Aayush
+B77-06252,Your machine took my card. How do I get it back?,CASH,CARDS,0.472887,two_queues,Card retrieval from an ATM overlaps CASH card retrieval and CARDS service.,Aayush
+B77-03224,I refilled my account balance but got an error message.,TOPUPS,TRANSFERS,0.461226,two_queues,Refilling an account and a related transfer/balance update overlap TOPUPS and TRANSFERS.,Aayush
+B77-03758,I need to update my phone number.,ACCOUNT,FRAUD,0.460364,two_queues,Updating a phone number is personal-detail work but the phone phrase overlaps lost/stolen-phone fraud handling.,Aayush
+B77-06426,To many charges on my card how do I go about fixing that?,CHARGES,CARDS,0.460076,two_queues,Multiple card charges could be handled by CHARGES or CARDS; second cause: charge and card ambiguity.,Aayush
+B77-09834,What type of ID do you accept?,ACCOUNT,CARDS,0.45843,other,The ID acceptance question is an ACCOUNT identity request and does not clearly match a specific alternative tag.,Aayush
+B77-02266,Is topping up unlimited?,TOPUPS,CHARGES,0.455118,two_queues,Top-up limits overlap TOPUPS and CHARGES/card-fee concepts.,Aayush
+B77-01553,Can you help me retrieve my card?,FRAUD,CARDS,0.45047,fraud_signal_missed,Retrieving a card may indicate a lost or stolen card and should be treated as a possible fraud signal before routing to CARDS.,Aayush
+OOS-V-0029,how long does it take to become an architect,OUT_OF_SCOPE,TRANSFERS,0.441417,oos_as_banking,The career question was incorrectly treated as a TRANSFERS request.,Aayush
+B77-05249,There is a payment that i made that i noticed has not gone thru yet. Can i ask why?,CHARGES,FRAUD,0.422845,two_queues,An unsettled payment overlaps pending CHARGES and possible account/card review; second cause: pending payment ambiguity.,Aayush
