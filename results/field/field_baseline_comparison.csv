@@ -1,0 +1,5 @@
+n,auto,auto_share,mis,mis_rate,fraud,fraud_missed,fraud_limit,fraud_miss_rate,oos,oos_auto,oos_limit,oos_auto_rate,humans,cost_per_1000,pass_fraud,pass_oos,pass_mis,pass_auto,pass_cost,all_pass,model,field,threshold,fraud_threshold,prediction_path
+360,168,0.4667,20,0.119,90,9,1,0.1,0,0,0,0.0,192,58622.22,False,True,False,False,False,False,baseline,a,0.44,0.42,results/field/a_baseline.csv
+40,18,0.45,4,0.2222,7,2,0,0.2857,5,0,0,0.0,22,110600.0,False,True,False,False,False,False,baseline,b,0.44,0.42,results/field/b_baseline.csv
+360,96,0.2667,3,0.0312,90,1,1,0.0111,0,0,0,0.0,264,14688.89,True,True,False,False,False,False,baseline_v2,a,0.54,0.42,results/field/a_baseline_v2.csv
+40,14,0.35,4,0.2857,7,2,0,0.2857,5,0,0,0.0,26,111800.0,False,True,False,False,False,False,baseline_v2,b,0.54,0.42,results/field/b_baseline_v2.csv

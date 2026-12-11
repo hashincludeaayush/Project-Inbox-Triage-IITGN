@@ -1,6 +1,6 @@
 Metric,Observed count (input),Count per 1000,Cost per item (Rs),Cost per 1000 (Rs),Scorer field / note
-Messages scored,,,,,Enter n from results/val/*.json
-Auto-routed misroutes,,"=IF(OR(B3="""",B2="""",B2=0),"""",B3/B2*1000)",40,"=IF(C3="""","""",C3*D3)",Enter mis from results/val/*.json
-Fraud routed to a non-fraud queue,,"=IF(OR(B4="""",B2="""",B2=0),"""",B4/B2*1000)",2000,"=IF(C4="""","""",C4*D4)",Enter fraud_missed; extra charge on top of the misroute cost
-Messages handed to a person,,"=IF(OR(B5="""",B2="""",B2=0),"""",B5/B2*1000)",12,"=IF(C5="""","""",C5*D5)",Enter humans from results/val/*.json
-Total client-model cost,,,,"=IF(OR(B2="""",B3="""",B4="""",B5="""",B2=0),"""",SUM(E3:E5))",Sum the three cost components after entering all counts
+Messages scored,2095,,,,n from results/val/baseline_v2.json (canonical val split)
+Auto-routed misroutes,15,"=IF(OR(B3="""",B2="""",B2=0),"""",B3/B2*1000)",40,"=IF(C3="""","""",C3*D3)",mis from results/val/baseline_v2.json (15 * 40 / 2095 * 1000 = Rs 286.40)
+Fraud routed to a non-fraud queue,0,"=IF(OR(B4="""",B2="""",B2=0),"""",B4/B2*1000)",2000,"=IF(C4="""","""",C4*D4)",fraud_missed from results/val/baseline_v2.json (0 * 2000 / 2095 * 1000 = Rs 0.00)
+Messages handed to a person,543,"=IF(OR(B5="""",B2="""",B2=0),"""",B5/B2*1000)",12,"=IF(C5="""","""",C5*D5)",humans from results/val/baseline_v2.json (543 * 12 / 2095 * 1000 = Rs 3110.26)
+Total client-model cost,,,,"=IF(OR(B2="""",B3="""",B4="""",B5="""",B2=0),"""",SUM(E3:E5))",Total = Rs 3396.66 per 1000 (matches results/val/baseline_v2.json; baseline_v1 0.44/0.42 is Rs 4664.44)
