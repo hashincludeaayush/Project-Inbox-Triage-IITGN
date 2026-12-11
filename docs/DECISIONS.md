@@ -37,9 +37,11 @@ named teammate.
 | DEC-001 | 2026-12-07 | Halt split construction for conflicting normalized-text intents | Data and Evaluation Owner | Pending peer review |
 | DEC-002 | 2026-12-07 | Exclude the approved conflicting top-up records and preserve duplicate groups | Data and Evaluation Owner | Pending peer review |
 | DEC-003 | 2026-12-08 | Reject deterministic keyword rules for production and proceed to learned models | Baseline and Operating-Point Owner | Superseded by DEC-004 |
-| DEC-004 | 2026-12-08 | Re-baseline keyword router with compiled client regex patterns and confirm progression to learned models | Baseline and Operating-Point Owner | Pending peer review |
+| DEC-004 | 2026-12-08 | Re-baseline keyword router with compiled client regex patterns and confirm progression to learned models | Baseline and Operating-Point Owner | Aayush (@hashincludeaayush), 2026-12-11 |
 | DEC-005 | 2026-12-09 | Select TF-IDF + 77-intent Logistic Regression at operating point (threshold=0.44, fraud_threshold=0.42) | Baseline and Operating-Point Owner | Superseded by DEC-006 |
-| DEC-006 | 2026-12-10 | Select the 0.44/0.42 baseline point from the validation sweep; cause-driven intervention pending | Baseline and Operating-Point Owner | Pending current-head peer review |
+| DEC-006 | 2026-12-10 | Select the 0.44/0.42 baseline point from the validation sweep; cause-driven intervention pending | Baseline and Operating-Point Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-007 | 2026-12-11 | Implement DG-002 baseline_v2 (OOS training class + 0.54/0.42 operating point) as R5 cause-driven change | Baseline and Operating-Point Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-008 | 2026-12-11 | Evaluate baseline_v1 and baseline_v2 on Field A/B and confirm NO-GO product recommendation | Product and Field Owner | Nisha (@Nisha-Kherala), 2026-12-11 |
 | DEC-010 | 2026-12-09 | Select Mean Embedding validation operating point at threshold 0.80 | Neural Model Owner | Pending explicit peer sign-off |
 | DEC-011 | 2026-12-09 | Select BiLSTM validation operating point at threshold 0.90 | Neural Model Owner | Pending explicit peer sign-off |
 | DEC-012 | 2026-12-09 | Select Mean Embedding as the neural model from Phase 4 validation evidence | Neural Model Owner | Pending explicit peer sign-off |
@@ -84,7 +86,7 @@ named teammate.
 
 ### DEC-003 Reject deterministic keyword rules for production and proceed to learned models
 
-- **Date and owner:** 2026-12-08, Baseline and Operating-Point Owner. **Reviewed by:** Pending in pull request.
+- **Date and owner:** 2026-12-08, Baseline and Operating-Point Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified regex compilation in `src/keyword_router.py` against `client/keyword_rules.csv` and official metrics in `results/val/keyword.json`).
 - **P, Partition:** Validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope), built under DEC-002.
 - **R, Reference first:** All-human baseline (0% auto-routed, 2,095 handed to a person): Rs 12,000 per 1,000 messages, 0 fraud missed, 0 out-of-scope auto-routed, 0% misroute rate (client acceptance ceiling in `client/accept.py`).
 - **O, One change:** Implement ordered rule matching from `client/keyword_rules.csv` (first match wins, unmatched routed to `HUMAN`) in `src/keyword_router.py` and evaluate via `client/accept.py score` (preserved in `results/val/keyword_dec003.json`).
@@ -95,7 +97,7 @@ named teammate.
 
 ### DEC-004 Re-baseline keyword router with compiled client regex patterns and confirm progression to learned models
 
-- **Date and owner:** 2026-12-08, Baseline and Operating-Point Owner. **Reviewed by:** Pending in pull request.
+- **Date and owner:** 2026-12-08, Baseline and Operating-Point Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified regex compilation in `src/keyword_router.py` against `client/keyword_rules.csv` and official metrics in `results/val/keyword.json`).
 - **P, Partition:** Validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope), built under DEC-002.
 - **R, Reference first:** Initial `DEC-003` keyword router run preserved in `results/val/keyword_dec003.json` (which escaped regex operators via `re.escape` and split on `|`), producing `35.0%` auto-routed (`733/2,095`), `13.2%` misroute rate (`97/733`), `3/159` fraud missed, `1/100` out-of-scope auto-routed, and `Rs 12,517` per 1,000 messages; alongside the all-human fallback (`Rs 12,000` per 1,000 messages, `0%` auto-routed).
 - **O, One change:** Fix `src/keyword_router.py` per PR review findings to compile complete rule patterns from `client/keyword_rules.csv` directly as regular expressions (`re.compile(..., flags=re.IGNORECASE)`) without splitting or escaping regex operators, and regenerate `results/val/keyword.csv` and `results/val/keyword.json`.
@@ -122,7 +124,7 @@ named teammate.
 
 ### DEC-006 Select the 0.44/0.42 baseline point from the validation sweep; cause-driven intervention pending
 
-- **Date and owner:** 2026-12-10, Baseline and Operating-Point Owner. **Reviewed by:** Current-head peer review pending.
+- **Date and owner:** 2026-12-10, Baseline and Operating-Point Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified all 30 tagged rows in `docs/ERROR_SHEET_baseline.csv`, `results/val/baseline.json` at `0.44/0.42`, and sweep metrics in `results/val/baseline_sweep.csv`).
 - **P, Partition:** Validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope), trained exclusively on `data/splits/train.csv`.
 - **R, Reference first:** The previous `0.54/0.42` operating point (`results/val/baseline.csv`, `results/val/baseline.json`, commit `fbc2e48`) auto-routed `1,554` messages (`74.18%`), with `16` misroutes, `0` fraud missed, `5` OOS auto-routes, and cost `Rs 3,404.30` per 1,000. The `0.44/0.42` candidate (`results/val/baseline_before_r5.csv`, `results/val/baseline_before_r5.json`, commit `e23745e`) auto-routed `1,714` messages (`81.81%`), with `30` misroutes, `2` fraud missed, `7` OOS auto-routes, and cost `Rs 4,664.44` per 1,000. The 30 most-confident queue-level misroutes are recorded in `docs/ERROR_SHEET_baseline.csv`; `docs/ERROR_SHEET.csv` is a separate 21-row Mean Embedding Phase 5 audit.
 - **O, One change:** Select `0.44/0.42` from the aggregate validation threshold sweep because it gives the highest automation among candidates passing all five validation guides. This is an operating-point choice based on sweep metrics, not a model or routing intervention selected from error causes.
@@ -130,6 +132,36 @@ named teammate.
 - **Alternatives considered:** `0.46/0.42` passes the guides with `80.53%` automation, `1` fraud missed, and cost `Rs 3,788.07` per 1,000; `0.50/0.42` passes with `77.57%` automation, `1` fraud missed, and cost `Rs 4,028.64`; `0.54/0.42` passes with `74.18%` automation, `0` fraud missed, and cost `Rs 3,404.30`. The selected point favors automation, with higher cost and two fraud misses than `0.54/0.42`.
 - **E, Explain and record:** The baseline sheet has 30 tagged rows: `18` `two_queues`, `7` `oos_as_banking`, `2` `fraud_signal_missed`, `1` `unseen_word`, `1` `negation`, and `1` `other`. It records `Aayush` in the reviewer column. These tags describe the selected validation error sample; they do not establish that a cause-specific intervention was tested. No such intervention is included in this decision, so R5's tag-driven change and before/after evidence remain incomplete. The new sheet revision was pushed after the prior PR approval; a fresh review of the current head remains pending.
 - **What would change this decision:** A separately documented, cause-targeted validation experiment with a prediction written before the change, unchanged validation/scorer protocol, and measured before/after results. Do not use frozen-test results for tuning.
+
+### DEC-007 Implement DG-002 baseline_v2 (OOS training class + 0.54/0.42 operating point) as R5 cause-driven change
+
+- **Date and owner:** 2026-12-11, Baseline and Operating-Point Owner (Nisha, `@Nisha-Kherala`). **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11.
+- **P, Partition:** Canonical validation split `data/splits/val.csv` (`2,095` messages: `159` fraud, `100` out of scope). Training combines `data/splits/train.csv` (`8,006` Banking77 messages) with `data/oos_train.csv` (`100` OOS messages) under approved `DG-002` (`0` overlap with `val.csv`, `field_a.csv`, `field_b.csv`, or `frozen_test.csv`). `baseline_v1` (`models/baseline_v1.joblib`, `results/val/baseline.json`) remains unchanged as the reference baseline.
+- **R, Reference first:** `baseline_v1` at `0.44/0.42` (`results/val/baseline.json`, `results/val/baseline_before_r5.json`): `1,714` auto-routed (`81.81%`), `30` misroutes (`1.75%`), `2` fraud missed (`Rs 4,080` fraud+misroute cost), `7` OOS auto-routed (`Rs 280`), `381` handed to `HUMAN`, cost `Rs 4,664.44` per 1,000. Its 30 tagged misroutes in `docs/ERROR_SHEET_baseline.csv` contain `18` `two_queues`, `7` `oos_as_banking` (including 1 routed to `FRAUD`), `2` `fraud_signal_missed` (`B77-08786`, `B77-01553`), `1` `unseen_word`, `1` `negation`, and `1` `other`.
+- **Pre-run prediction (R5):** Training an explicit `out_of_scope` class from `data/oos_train.csv` (mapped to `HUMAN`) and raising the general confidence threshold from `0.44` to `0.54` (keeping `fraud_threshold=0.42`) is predicted to cut `oos_as_banking` auto-routes from `7` to `4–5`, eliminate both `fraud_signal_missed` errors (`2` → `0`), halve overall misroutes (`30` → `~15`), and reduce total validation cost by `~Rs 1,200` per 1,000 while keeping automation above `73%`.
+- **O, One change:** Implement `src/baseline_v2.py` per `DG-002` (`8,106` training rows across 78 classes with `out_of_scope -> HUMAN`), save `models/baseline_v2.joblib`, sweep validation thresholds in `results/val/baseline_v2_sweep.csv` / `results/baseline_v2_tradeoff.png`, and select `(threshold=0.54, fraud_threshold=0.42)`.
+- **V, Verified where we did not tune:** Scored on unchanged `data/splits/val.csv` via `client/accept.py score` (`results/val/baseline_v2.json`). Neither `data/oos_val.csv` nor `data/frozen_test.csv` was used in training.
+- **Alternatives eliminated:**
+  1. `baseline_v2` at `0.44/0.42` (`results/val/baseline_v2_sweep.csv`): lowers OOS auto-routes from `7` to `5` and misroutes from `30` to `28`, but leaves `2/159` fraud missed (zero margin on the limit of 2) at `Rs 4,666.35` per 1,000.
+  2. `baseline_v2` at `0.46/0.42` (`results/val/baseline_v2_sweep.csv`): `80.19%` auto-routed, `23` misroutes (`1.37%`), `5` OOS auto-routed, `Rs 3,770.88` per 1,000, but still misses `1/159` fraud message.
+  3. `baseline_v2` at `0.60/0.42` (`results/val/baseline_v2_sweep.csv`): `0` fraud missed and `4` OOS auto-routed, `Rs 4,001.91` per 1,000, but fails the `>= 70%` automation floor at `68.88%`.
+  4. Retaining `baseline_v1` at `0.54/0.42` (`results/val/reproducibility/tfidf_lr_score.json`, `Rs 3,404.30`): eliminates fraud misses (`0/159`), but leaves `5/100` OOS auto-routed and `16` misroutes. (Also note: `docs/VALIDATION_MODEL_COMPARISON.md` cites `0.55/0.45`, which is not in `THRESHOLD_GRID` (`0.40..0.70` step `0.02`); the retained `fbc2e48` / `reproducibility/tfidf_lr_score.json` numbers match `0.54/0.42`.)
+- **E, Explain and record:** In `results/val/baseline_v2.json`, `baseline_v2` (`0.54/0.42`) achieves `1,552/2,095` auto-routed (`74.08%`), `15` misroutes (`0.97%`), `0/159` fraud missed, `4/100` OOS auto-routed, and cost **`Rs 3,396.66` per 1,000** (all 5 client validation terms PASS), saving `Rs 1,267.78` per 1,000 versus `baseline_v1` (`0.44/0.42`, `Rs 4,664.44`).
+- **What would change this decision:** Frozen-test evaluation (`results/final/`), once authorized, or representative field evidence showing a calibrated fraud threshold below `0.42` reduces field fraud misses without breaking precision.
+
+### DEC-008 Evaluate baseline_v1 and baseline_v2 on Field A and Field B and confirm NO-GO product recommendation
+
+- **Date and owner:** 2026-12-11, Product and Field Owner (Aayush, `@hashincludeaayush`). **Reviewed by:** Nisha (`@Nisha-Kherala`, Baseline and Operating-Point Owner), 2026-12-11.
+- **P, Partition:** Evaluation-only field samples `data/field_a.csv` (`360` messages, `90` fraud, `0` OOS) and `data/field_b.csv` (`40` messages, `7` fraud, `5` OOS; `100%` raw agreement, Cohen's `kappa = 1.00` in `results/field/field_b_agreement.json`). Neither sample was used for training or threshold selection.
+- **R, Reference first:** Previously only Mean Embedding (`0.80`) had field scores (`results/field/field_a_scores.json`: `45.28%` auto, `16/90` fraud wrong-queue, `Rs 98,011.11`/1,000; `results/field/field_b_scores.json`: `40.00%` auto, `1/7` fraud wrong-queue, `1/5` OOS auto-routed, `Rs 60,200.00`/1,000), while the TF-IDF baseline had no field evaluation (`docs/PRD.md`, `README.md`).
+- **O, One change:** Run `src/evaluate_field_baseline.py` and `client/accept.py score` on `models/baseline_v1.joblib` (`0.44/0.42`) and `models/baseline_v2.joblib` (`0.54/0.42`) against Field A and Field B, and review every missed field fraud error (`results/field/*_fraud_errors.csv`).
+- **V, Verified where we did not tune:** Official scorer outputs in `results/field/a_baseline.json`, `results/field/b_baseline.json`, `results/field/a_baseline_v2.json`, and `results/field/b_baseline_v2.json`; `data/frozen_test.csv` was not accessed.
+- **Alternatives eliminated:**
+  1. Deploying `baseline_v1` (`0.44/0.42`): fails Field A (`9/90` fraud missed, `11.9%` misroutes, `46.7%` auto, `Rs 58,622`/1,000) and Field B (`2/7` fraud missed, `22.2%` misroutes, `45.0%` auto, `Rs 110,600`/1,000).
+  2. Deploying `baseline_v2` (`0.54/0.42`): cuts Field A fraud misses to `1/90` (`PASS`, `Rs 14,689`/1,000, `3.1%` misroutes), but coverage drops to `26.7%` on out-of-domain phrasing, and Field B still misses `2/7` Hinglish fraud messages (`B05` SIM-swap transfer fraud → `TRANSFERS`, `B06` ATM cash fraud → `CASH`, `Rs 111,800`/1,000).
+  3. Deploying Mean Embedding (`0.80`): fails both Field A (`16/90` fraud missed, `Rs 98,011`/1,000) and Field B (`1/7` fraud missed, `Rs 60,200`/1,000).
+- **E, Explain and record:** **Product decision remains NO-GO for real-bank or customer deployment.** All evaluated models (TF-IDF `baseline_v1`, `baseline_v2`, and Mean Embedding) fail field automation and Hinglish/out-of-domain fraud safety on Field A and Field B. Keep the predictor CLI strictly as a teaching prototype until representative field coverage, multilingual/Hinglish fraud handling, and authorized frozen-test gates are resolved.
+- **What would change this decision:** Representative banking traffic evaluation + Hinglish/code-mixed fraud training/guardrails + authorized frozen-test evaluation passing all 5 client terms.
 ### DEC-010 Select Mean Embedding validation operating point
 
 - **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.

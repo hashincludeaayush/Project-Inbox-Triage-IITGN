@@ -46,17 +46,17 @@ Copy one block per member. Each member fills and commits their own block.
 | The one number I will defend, and its file | |
 | My chapter in the main video (start time) | |
 
-### Nisha (GitHub handle to be added by member)
+### Nisha (@Nisha-Kherala)
 
 | Field | Entry |
 |---|---|
 | Role | Baseline and Operating-Point Owner |
-| Files I own | |
-| Pull requests I authored | Member to complete |
-| Pull requests I reviewed | Member to complete |
-| Decisions I own | Member to complete |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
+| Files I own | `src/keyword_router.py`, `src/baseline.py`, `src/baseline_v2.py`, `src/config.py`, `src/chart.py`, `docs/ERROR_SHEET_baseline.csv`, `tests/test_baseline_predictions.py` |
+| Pull requests I authored | #9, #20 |
+| Pull requests I reviewed | Cross-reviewed `DEC-008` and baseline field evaluations (`results/field/a_baseline*.json`, `results/field/b_baseline*.json`, `docs/PRD.md`) |
+| Decisions I own | `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-007` (`baseline_v2` implementing `DG-002` OOS training + `0.54/0.42` operating point) |
+| The one number I will defend, and its file | `Rs 3,396.66` per 1,000 messages (`0/159` fraud missed, `4/100` OOS auto-routed, `15/1,552` misroutes) for `baseline_v2` (`results/val/baseline_v2.json`), down from `Rs 4,664.44` (`2/159` fraud missed, `30/1,714` misroutes) in `baseline_v1` (`results/val/baseline.json`) |
+| My chapter in the main video (start time) | Not recorded |
 
 ### Malav (GitHub handle to be added by member)
 
@@ -75,9 +75,9 @@ Copy one block per member. Each member fills and commits their own block.
 | Field | Entry |
 |---|---|
 | Role | Product and Field Owner |
-| Files I own | `src/predict.py`, Field B scoring, cost chart, `docs/PRD.md` |
+| Files I own | `src/predict.py`, `src/evaluate_field_baseline.py`, Field B scoring, `docs/cost_model.csv`, `docs/PRD.md` |
 | Pull requests I authored | #2, #4, #11, #13, #16, #17 |
-| Pull requests I reviewed | #9 and #14 (named as reviewer in the PR descriptions; formal review submissions not confirmed) |
-| Decisions I own | No-go for real-bank or customer use based on current field risk; reassess only after representative field evidence and governance gates |
-| The one number I will defend, and its file | 1 of 7 Field B fraud messages was routed to a non-fraud queue (`results/field/field_b_scores.json`) |
+| Pull requests I reviewed | #9, #14 (PR description), #20; peer-reviewed `DEC-004`, `DEC-006`, `DEC-007`, and `docs/ERROR_SHEET_baseline.csv` |
+| Decisions I own | `DEC-008` — No-go for real-bank or customer use based on field fraud and coverage failures across both TF-IDF baselines and Mean Embedding; reassess only after representative field evidence and governance gates |
+| The one number I will defend, and its file | `2 of 7` Field B fraud messages missed by `baseline_v2` (`results/field/b_baseline_v2.json`, `Rs 111,800`/1,000) and `1 of 7` by Mean Embedding (`results/field/field_b_scores.json`, `Rs 60,200`/1,000) |
 | My chapter in the main video (start time) | Not recorded; video work excluded from this update |

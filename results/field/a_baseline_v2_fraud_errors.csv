@@ -1,0 +1,2 @@
+id,gold_queue,predicted_queue,confidence,fraud_prob,text,cause_tag,review_note,reviewed_by
+A068,FRAUD,ACCOUNT,0.669118,0.060312,please stop my account,two_queues,Account-freeze/stop wording overlaps ACCOUNT/TRANSFERS intents in Banking77.,Aayush
