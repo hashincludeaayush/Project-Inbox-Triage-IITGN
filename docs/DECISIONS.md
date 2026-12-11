@@ -229,6 +229,87 @@ This approach preserves dataset integrity, makes the known overlap transparent, 
 
 This is an interim decision made by Harsh acting as TA/Client proxy because the actual TA/client is unavailable. It must not be represented as personal approval from the actual TA/client.
 
+#### Consolidated frozen-test audit addendum — 11 December 2026
+
+This addendum records a read-only audit. The current TA/Client direction authorizes documentation only; frozen-test execution requires separate written approval. No datasets, labels, checkpoints, or historical results were changed for this audit.
+
+**Training/frozen-test overlaps**
+
+An independent comparison of normalized text in `data/splits/train.csv` and `data/frozen_test.csv` found 20 pairs. Nineteen have matching intent and queue labels; one has conflicting labels.
+
+| Training ID / frozen-test ID | Label status |
+|---|---|
+| B77-03104 / T0133 | Match |
+| B77-07170 / T0186 | Match |
+| B77-02064 / T0376 | Match |
+| B77-03117 / T0607 | Match |
+| B77-02331 / T0718 | Match |
+| B77-09679 / T0724 | Match |
+| B77-02316 / T0778 | Match |
+| B77-03735 / T0804 | Conflict |
+| B77-01723 / T0825 | Match |
+| B77-02322 / T0997 | Match |
+| B77-03714 / T1113 | Match |
+| B77-07532 / T1125 | Match |
+| B77-07697 / T1169 | Match |
+| B77-02317 / T1371 | Match |
+| B77-08546 / T2382 | Match |
+| B77-04477 / T2432 | Match |
+| B77-04577 / T2607 | Match |
+| B77-08574 / T2820 | Match |
+| B77-08526 / T3072 | Match |
+| B77-07973 / T3335 | Match |
+
+**Validation/frozen-test overlaps**
+
+An independent comparison of normalized text in `data/splits/val.csv` and `data/frozen_test.csv` verified six distinct pairs. All six have matching intent and queue labels.
+
+| Validation ID / frozen-test ID | Label status |
+|---|---|
+| B77-06985 / T0248 | Match |
+| B77-01164 / T1092 | Match |
+| B77-02298 / T1591 | Match |
+| B77-09922 / T2520 | Match |
+| B77-08516 / T2639 | Match |
+| B77-06765 / T2835 | Match |
+
+The comparisons normalized text in memory and reported only IDs and labels; message contents are not reproduced here. Since validation results were used for threshold selection and model comparison, the six validation overlaps limit the independence of those results from the frozen test.
+
+**Unresolved conflicting-label pair**
+
+Training record B77-03735 has intent `edit_personal_details` and queue `ACCOUNT`. Frozen-test record T0804 has intent `out_of_scope` and queue `OUT_OF_SCOPE`. This conflict remains unresolved pending a documented TA/Client disposition. Neither label should be changed or treated as authoritative based on this audit.
+
+**Model-specific training and validation exposure**
+
+| Model | Training exposure | Validation exposure and provenance |
+|---|---|---|
+| Keyword router | Rules-based; no learned training set. | Its validation comparison includes the six validation overlaps. |
+| TF-IDF + Logistic Regression | The training code fits on the supplied full training dataframe, which contains the 20 overlapping records. The saved model has no run manifest binding its exact training invocation to a training-data hash. | Threshold selection and model comparison use validation data containing the six overlaps. |
+| Mean Embedding | All 20 training-overlap IDs are present in the 8,106-row derived neural training dataset (8,006 Banking77 rows plus 100 OOS training rows). The OOS training data has no normalized-text match to frozen test. Exact checkpoint-to-run provenance is incomplete. | The validation-based threshold and neural model selection use validation data containing the six overlaps. Mean Embedding is the selected neural model. |
+| BiLSTM | Uses the same Phase 2 neural training pipeline, so its derived training inputs contain the 20 overlapping records. Exact checkpoint-to-run provenance is incomplete. | Validation results include the six overlaps. BiLSTM was not selected. |
+
+The neural data audit records the source-data hashes and states that the frozen-test file was not read during dataset preparation. This does not negate the duplicated-text exposure through training and validation. Neural artifacts were committed in `3e81fdf`; that is an implementation/artifact commit, not proof of the exact training invocation. The inference-freeze and field-run manifests record the training commit and timestamp as unknown or unrecoverable. TF-IDF likewise lacks a run manifest linking its saved model to a specific training-data hash.
+
+**TF-IDF threshold provenance**
+
+The retained evidence at commit `fbc2e48` supports a confidence threshold of `0.54` and fraud threshold of `0.42`: `src/config.py` records these settings, and the retained validation score reports 1,554 auto-routed messages, 16 misroutes, no fraud wrong-queue predictions, 5 OOS auto-routes, and cost of ₹3,404.30 per 1,000.
+
+The PR #18 validation-comparison merge commit is `369bf06eb5ab747e42ed0c636e57f2ff6e4b729e` (Git metadata identifies it as “Merge pull request #18 from hashincludeaayush/data_eval_owner_harsh”). Its comparison report shows `0.55` / `0.45` and different metrics. The `0.55` / `0.45` comparison result remains unreconciled with the retained `fbc2e48` evidence; they must not be represented as the same evaluation.
+
+**Frozen-test hash provenance**
+
+The scorer's expected SHA256 is `6f0c377fd64357efea5d4944f2467b506bc5f1dc2727f1149f512e2e615f3fc8`. The committed Git blob at `849b1532c53593f40e1f20b959ddc8bffe5449d3` matches this hash.
+
+The TA/Client reported that a historical frozen-test preflight stopped on a hash mismatch before predictions or scoring. No retained run record independently verifies that reported event.
+
+A separate read-only inspection on 11 December 2026 of the Windows worktree on branch `neural_model_owner_malav`, at `HEAD b13562014bf45fc15d8d8697f6e50c7170e4c10e`, found a working-copy SHA256 of `5978cc33fe5206677122d509bdac59a1419f4afa710d958f7995d1c08dd46873`. The checkout has `core.autocrlf=true`; normalizing its CRLF line endings to LF produces the expected `6f0c377f...` hash. Therefore, the metadata-only match applies to the committed/normalized bytes, not the current working-copy bytes checked by the scorer. The current working copy would fail the scorer's exact hash check. No dataset correction was made.
+
+**Frozen-test evaluation status**
+
+The inference-freeze manifest added in commit `849b1532c53593f40e1f20b959ddc8bffe5449d3` records `frozen_test_evaluation: NOT RUN`. No `results/test_runs.log` or `results/final/` directory is retained in the inspected checkout, and Git history contains no recorded frozen-test outputs. There is no retained evidence of a completed frozen-test evaluation; this does not establish whether an unrecorded external action occurred.
+
+Evidence includes [DATA_AUDIT.md](./DATA_AUDIT.md), [dataset_audit.json](../data/neural/dataset_audit.json), [prepare_neural_data.py](../src/prepare_neural_data.py), [baseline.py](../src/baseline.py), [config.py](../src/config.py), [baseline.json](../results/val/baseline.json), [VALIDATION_MODEL_COMPARISON.md](./VALIDATION_MODEL_COMPARISON.md), [neural.py](../src/neural.py), [evaluate_neural_phase3.py](../src/evaluate_neural_phase3.py), Mean Embedding [training_metadata.json](../results/neural/phase2/mean_embedding/training_metadata.json), BiLSTM [training_metadata.json](../results/neural/phase2/bilstm/training_metadata.json), [neural_run_manifest.json](../results/field/neural_run_manifest.json), [inference_freeze.json](../results/neural/inference_freeze.json), and [accept.py](../client/accept.py).
+
 ### DG-003 — R5 Error Evidence and Counting Policy
 
 **Status:** Approved — Interim TA/Client Proxy Decision
