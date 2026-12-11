@@ -183,3 +183,28 @@ These are substring-match counts, not confirmed semantic mentions. The data has 
 |---|---|---|
 | DEC-001: halted split construction after the conflicting normalized-text intents were discovered | [DEC-001](DECISIONS.md#dec-001-halt-split-construction-for-conflicting-normalized-text-intents) | Data and Evaluation Owner |
 | DEC-002: excluded the two approved conflicting top-up records and preserved the 30 same-intent duplicate groups | [DEC-002](DECISIONS.md#dec-002-exclude-the-approved-conflicting-top-up-records-and-preserve-duplicate-groups) | Data and Evaluation Owner |
+
+## Governance disposition — train/frozen-test overlaps
+
+**Decision reference:** DG-001 in `docs/DECISIONS.md`
+**Status:** Approved — Interim TA/Client Proxy Decision
+**Decision owner:** Harsh, acting as interim TA/Client proxy
+**Date:** 11 December 2026
+
+The audit identified 20 normalized-text overlaps between the canonical training and frozen-test datasets. Nineteen pairs have matching labels. One pair has conflicting labels:
+
+- Training: `B77-03735` — ACCOUNT / `edit_personal_details`
+- Frozen test: `T0804` — OUT_OF_SCOPE / `out_of_scope`
+
+**Approved disposition:**
+
+- Retain all canonical datasets unchanged.
+- Preserve documentation of all 20 overlaps and explicitly flag the conflicting pair.
+- Frozen-test scoring is conditionally permitted only after the evaluation protocol and reporting treatment are documented.
+- Frozen-test results must not be used for training, tuning, threshold selection, or model selection.
+- The overlap limitation and its potential impact must be disclosed in the final evaluation report.
+- The interim decision requires retrospective review by the actual TA/client when available.
+
+**Current evaluation gate:** Frozen-test scoring remains on hold until the evaluation protocol and reporting treatment are documented.
+
+This decision does not establish which label is correct for the conflicting pair and does not authorize any changes to the canonical datasets.
