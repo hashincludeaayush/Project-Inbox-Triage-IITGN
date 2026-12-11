@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mean Embedding Testing Handover</title>
+<style>
+@page { size: A4; margin: 15mm 16mm 16mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Liberation Sans", Arial, sans-serif; color: #1d2b45; font-size: 10pt; line-height: 1.42; }
+h1,h2,h3 { color: #142b4a; margin: 0 0 8px; }
+h1 { font-size: 28pt; line-height: 1.1; }
+h2 { font-size: 17pt; border-bottom: 2px solid #21a6a2; padding-bottom: 5px; margin-top: 6px; }
+h3 { font-size: 12pt; margin-top: 15px; }
+p { margin: 6px 0 10px; }
+.small { color: #66758b; font-size: 8.5pt; }
+.eyebrow { color: #138c91; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; font-size: 9pt; margin-bottom: 12px; }
+.cover { padding-top: 30mm; }
+.subtitle { font-size: 15pt; color: #48617e; margin: 10px 0 28px; }
+.callout { background: #eaf5f6; border-left: 5px solid #159a9c; padding: 12px 15px; margin: 14px 0; }
+.warning { background: #fff3e4; border-left-color: #db8d19; }
+.cards { width: 100%; margin: 18px 0 10px; border-collapse: separate; border-spacing: 8px; }
+.cards td { width: 33.3%; vertical-align: top; }
+.card { background: #f0f4f8; padding: 12px; border-radius: 6px; min-height: 82px; }
+.card-label { color: #66758b; font-size: 8pt; text-transform: uppercase; font-weight: bold; }
+.card-value { color: #142b4a; font-weight: bold; font-size: 20pt; margin: 4px 0; }
+.card-note { color: #63748b; font-size: 8pt; }
+table.data { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 8.8pt; }
+table.data th { background: #18395b; color: white; text-align: left; padding: 7px; }
+table.data td { border-bottom: 1px solid #dbe3eb; padding: 6px 7px; vertical-align: top; }
+table.data tr:nth-child(even) td { background: #f5f8fb; }
+.status { font-weight: bold; color: #267049; }
+.status.outside { color: #a45b0a; }
+.page-break { page-break-before: always; }
+.heatmap { text-align: center; }
+.heatmap img { width: 100%; height: auto; max-height: 245mm; object-fit: contain; }
+.heatmap-note { text-align: left; font-size: 9pt; color: #53647a; }
+code { font-family: "Liberation Mono", monospace; font-size: 8pt; color: #274c77; }
+ul { margin-top: 6px; padding-left: 20px; }
+li { margin: 4px 0; }
+.kicker { color: #128b91; font-weight: bold; }
+hr { border: 0; border-top: 1px solid #dbe3eb; margin: 20px 0; }
+</style></head><body>
+<section class="cover">
+<div class="eyebrow">IITGN Support Inbox Triage ? Evaluation Handover</div>
+<h1>Mean Embedding<br>Testing Results</h1>
+<div class="subtitle">Diagnostic evaluation on the separately supplied labelled testing set</div>
+<p><b>Prepared:</b> 2026-12-11 &nbsp; | &nbsp; <b>Sample size:</b> 850 messages</p>
+<div class="callout warning"><b>Evaluation boundary.</b> This is an additional diagnostic dataset, not the bank's canonical frozen test. It does not constitute official frozen-test acceptance.</div>
+<p>This handover summarizes the model identity, dataset checks, classification and routing metrics, business-cost estimate, and limitations for teammate review.</p>
+<table class="cards"><tr>
+<td><div class="card"><div class="card-label">Intent accuracy</div><div class="card-value">67.65%</div><div class="card-note">78-class model output</div></div></td>
+<td><div class="card"><div class="card-label">Queue accuracy</div><div class="card-value">84.00%</div><div class="card-note">Top intent mapped to queue</div></div></td>
+<td><div class="card"><div class="card-label">Cost per 1,000</div><div class="card-value">Rs 7,534.12</div><div class="card-note">Diagnostic estimate</div></div></td>
+</tr></table>
+<h2>Executive summary</h2>
+<p>The selected Mean Embedding checkpoint evaluated all 850 valid input rows. The model achieved intent macro F1 of <b>0.6760</b> and queue macro F1 of <b>0.8154</b>. The unchanged validation-selected operating point auto-routed 523 messages (61.53%); this is below the 70% diagnostic reference.</p>
+<p>There were 12 queue misroutes among auto-routed messages, one fraud message routed to a non-fraud queue, and no OOS messages automatically routed. Estimated cost was Rs 6,404.00 total, or Rs 7,534.12 per 1,000.</p>
+<h2>Dataset integrity and overlap</h2>
+<p>Input: <code>data/testing_set.csv</code>; columns: <code>id, text, queue, intent, source</code>. There are 77 Banking77 intents (10 rows each) and 80 OUT_OF_SCOPE rows. IDs are unique, text is nonblank, and supplied queue labels match the official intent map.</p>
+<p>All 850 normalized messages are unique; no exact normalized-text overlaps were found against training, effective neural training, OOS training, validation, OOS validation, or frozen-test datasets. No message contents are reproduced in this report. Exact-text checks do not detect semantic similarity.</p>
+</section>
+<section class="page-break">
+<h2>Model identity and inference settings</h2>
+<table class="data"><tr><th>Item</th><th>Recorded value</th></tr>
+<tr><td>Checkpoint</td><td><code>models/neural_mean_embedding_v1.pt</code></td></tr>
+<tr><td>Checkpoint SHA256</td><td><code>0b1538a3f0f52dae10ea426d141ee1523355808c7c273baef117199c07ed1037</code></td></tr>
+<tr><td>Architecture / classes</td><td>MeanEmbeddingNet / 78</td></tr>
+<tr><td>Vocabulary</td><td>Embedded in checkpoint; 2358 entries</td></tr>
+<tr><td>Inference sequence length / embedding dimension</td><td>64 / 128</td></tr>
+<tr><td>Selected threshold</td><td>0.8 (validation-selected; unchanged)</td></tr>
+<tr><td>Out-of-scope handling</td><td>OUT_OF_SCOPE routes to HUMAN</td></tr>
+<tr><td>Additional fraud rule</td><td>None configured</td></tr>
+<tr><td>Device</td><td>CPU, matching the existing predictor</td></tr>
+</table>
+<p class="small">Checkpoint training metadata records best epoch 20 and best validation loss 0.6907289028167725. The saved vocabulary and class mapping were loaded from the checkpoint; no vocabulary was rebuilt.</p>
+<h2>Classification metrics</h2>
+<p>Intent metrics use the 78-class argmax output. OUT_OF_SCOPE is canonicalized for metric calculation; the original label is retained in the prediction CSV.</p>
+<table class="data"><tr><th>Level</th><th>Accuracy</th><th>Macro precision</th><th>Macro recall</th><th>Macro F1</th><th>Weighted precision</th><th>Weighted recall</th><th>Weighted F1</th></tr>
+<tr><td>Intent (78 classes)</td><td>0.6765</td><td>0.6995</td><td>0.6968</td><td>0.6760</td><td>0.7199</td><td>0.6765</td><td>0.6706</td></tr>
+<tr><td>Queue (7 queues + OOS)</td><td>0.8400</td><td>0.8418</td><td>0.8140</td><td>0.8154</td><td>0.8481</td><td>0.8400</td><td>0.8342</td></tr></table>
+<p class="small">Queue classification maps the top predicted intent through the official intent-to-queue mapping. It is distinct from the final thresholded routing decision.</p>
+<h2>Routing and cost breakdown</h2>
+<table class="data"><tr><th>Routing measure</th><th>Result</th></tr>
+<tr><td>Auto-routed</td><td>523 / 850 (61.53%)</td></tr>
+<tr><td>Sent to HUMAN</td><td>327</td></tr>
+<tr><td>Misroutes among auto-routed</td><td>12 / 523 (2.29%)</td></tr>
+<tr><td>Fraud sent to wrong non-fraud queue</td><td>1 / 60</td></tr>
+<tr><td>OOS automatically routed</td><td>0 / 80</td></tr>
+<tr><td>Cost: misroutes / HUMAN / additional fraud</td><td>Rs 480.00 / Rs 3,924.00 / Rs 2,000.00</td></tr>
+<tr><td>Total cost / per 1,000</td><td><b>Rs 6,404.00 / Rs 7,534.12</b></td></tr>
+</table>
+</section>
+<section class="page-break heatmap">
+<h2>Queue-level confusion heatmap</h2>
+<p class="heatmap-note">Rows are true queues; columns are queues from the model's top intent. This is classification output, not the final routing matrix (which may send messages to HUMAN).</p>
+<img src="file:///C:/Users/Dharmen/Desktop/Build_week_10/Project-Inbox-Triage-IITGN/results/testing/neural_testing_confusion_matrix.png" alt="Queue-level confusion heatmap for 850 messages">
+<p class="small">The full 78-class intent matrix and queue matrix are retained in <code>neural_testing_metrics.json</code>.</p>
+</section>
+<section class="page-break">
+<h2>Diagnostic comparison with reference limits</h2>
+<div class="callout warning"><b>Diagnostic comparison only ? not official frozen-test acceptance.</b> Observed denominators differ from the official frozen-test denominators. No official frozen-test PASS/FAIL is claimed.</div>
+<table class="data"><tr><th>Metric</th><th>Observed</th><th>Scaled reference</th><th>Diagnostic result</th></tr>
+<tr><td>Fraud routed to a wrong non-fraud queue</td><td>1 / 60 (1.67%)</td><td>At most 1 / 60</td><td class="status">Within Reference Limit</td></tr><tr><td>Out-of-scope messages automatically routed</td><td>0 / 80 (0.00%)</td><td>At most 8 / 80</td><td class="status">Within Reference Limit</td></tr><tr><td>Misroutes among auto-routed messages</td><td>12 / 523 (2.29%)</td><td>At most 3%</td><td class="status">Within Reference Limit</td></tr><tr><td>Messages automatically routed</td><td>523 / 850 (61.53%)</td><td>At least 70%</td><td class="status">Outside Reference Limit</td></tr><tr><td>Cost per 1,000 messages</td><td>Rs 7,534.12 / 1,000</td><td>Below Rs 12,000 / 1,000</td><td class="status">Within Reference Limit</td></tr>
+</table>
+<h2>Interpretation and limitations</h2>
+<ul>
+<li>Auto-routing coverage is below the 70% reference (61.53%).</li>
+<li>Misroute rate is 2.29% among auto-routed messages; one of 60 fraud messages went to a wrong non-fraud queue.</li>
+<li>Exact normalized-text comparison found zero overlaps, but does not detect semantic similarity or establish population representativeness.</li>
+<li>No training, fine-tuning, vocabulary construction, threshold tuning, or model selection was performed.</li>
+<li>The checkpoint and in-memory model weights were verified unchanged; predictions reproduced exactly across two runs.</li>
+<li>The frozen-test file was used only for overlap counting. No frozen-test predictions or scoring were run. Separate frozen-test execution authorization remains pending.</li>
+</ul>
+<h2>Deliverables and reproduction</h2>
+<table class="data"><tr><th>Artifact</th><th>Path</th></tr><tr><td>Prediction-level results</td><td><code>neural_testing_predictions.csv</code></td></tr><tr><td>Full metrics and confusion matrices</td><td><code>neural_testing_metrics.json</code></td></tr><tr><td>Human-readable report</td><td><code>neural_testing_report.md</code></td></tr><tr><td>Queue confusion heatmap</td><td><code>neural_testing_confusion_matrix.png</code></td></tr><tr><td>Per-intent metrics</td><td><code>neural_testing_per_intent.csv</code></td></tr><tr><td>Per-queue metrics</td><td><code>neural_testing_per_queue.csv</code></td></tr><tr><td>Reproducible evaluator</td><td><code>../../scripts/evaluate_neural_testing.py</code></td></tr></table>
+<p>From the repository root, the evaluation can be reproduced with:</p>
+<p><code>py -3 scripts/evaluate_neural_testing.py --testing-csv data/testing_set.csv --output-dir results/testing</code></p>
+<p class="small">This command runs only the separate diagnostic dataset; it does not invoke the frozen-test scorer.</p>
+</section>
+</body></html>

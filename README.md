@@ -49,13 +49,15 @@ production readiness.
 
 **Product recommendation: no-go for real-bank or customer use.** The field results show material fraud-routing risk; the baseline has not been evaluated on these field samples. Keep the saved-model CLI as a teaching demo only until a candidate has adequate representative field evidence and the data-governance/frozen-test gates are resolved.
 
-Frozen-test scoring remains on hold: the checker currently rejects `data/frozen_test.csv` as the expected client copy, the audit records 20 normalized-text train/test overlaps including one conflicting-label pair, and actual TA/client approval plus a pre-registered evaluation protocol are still required. No `v1-freeze` tag or `results/final/` scores are present.
+The canonical frozen test remains unchanged at 3,380 examples, including all 20 documented train/test overlaps: 19 matching-label pairs and the conflicting-label pair B77-03735 / T0804. If separately authorized, the official evaluation must score the full dataset and disclose both overlap types; it must not be presented as completely unseen-message generalization. Frozen-test examples and results must not be used for training, threshold tuning, or model selection. A supplementary sensitivity analysis excluding the 20 overlaps may be reported only if separately authorized, alongside—not instead of—the official full-dataset result.
+
+Frozen-test scoring remains on hold: the checker currently rejects `data/frozen_test.csv` as the expected client copy, and actual TA/client disposition plus a pre-registered evaluation protocol are still required. No `v1-freeze` tag or `results/final/` scores are present.
 
 ## Known limitations
 
 - The validation data and small field samples do not establish performance on representative bank traffic. The Mean Embedding model had 16/90 Field A and 1/7 Field B fraud messages routed to a non-fraud queue.
 - The TF-IDF baseline has not been evaluated on the field samples.
-- Frozen-test scoring is blocked by dataset-copy verification, the 20 documented overlaps, and pending actual TA/client authorization and protocol.
+- Frozen-test scoring is blocked by dataset-copy verification and pending actual TA/client authorization and protocol. The overlaps are a reportable evaluation limitation, not a reason to change the canonical test data.
 - The current comparison is validation-only; do not treat it as a deployment decision.
 
 ## Run the saved-model demo
