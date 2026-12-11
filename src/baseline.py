@@ -257,14 +257,49 @@ def export_error_sheet(val_df, pred_df, out_path, top_k=30):
         & (merged["predicted_queue"] != merged["gold_queue"])
     ].copy()
     errors = errors.sort_values(by="confidence", ascending=False).head(top_k).reset_index(drop=True)
-    errors["cause_tag"] = ""
-    errors["note"] = ""
-    errors["reviewer"] = ""
+    annotation_columns = ["cause_tag", "note", "reviewer"]
+    if out_path.exists():
+        existing = pd.read_csv(out_path)
+        required_columns = {"id", "gold_queue", "predicted_queue", *annotation_columns}
+        missing_columns = required_columns - set(existing.columns)
+        if missing_columns:
+            raise ValueError(
+                f"Cannot preserve error-sheet annotations in {out_path}; missing "
+                f"columns: {', '.join(sorted(missing_columns))}"
+            )
+        if existing["id"].duplicated().any():
+            raise ValueError(f"Cannot preserve error-sheet annotations in {out_path}; duplicate IDs found")
+        has_annotations = (
+            existing[annotation_columns]
+            .fillna("")
+            .astype(str)
+            .apply(lambda column: column.str.strip().ne(""))
+            .any()
+            .any()
+        )
+        if has_annotations:
+            sample_columns = ["id", "gold_queue", "predicted_queue"]
+            old_sample = existing[sample_columns].astype(str).sort_values("id").reset_index(drop=True)
+            new_sample = errors[sample_columns].astype(str).sort_values("id").reset_index(drop=True)
+            if not old_sample.equals(new_sample):
+                raise ValueError(
+                    f"Refusing to overwrite reviewed error sheet {out_path} because the "
+                    "misroute sample changed; save the new sample to a separate file"
+                )
+        errors = errors.merge(
+            existing[["id", *annotation_columns]],
+            on="id",
+            how="left",
+            validate="many_to_one",
+        )
+        errors[annotation_columns] = errors[annotation_columns].fillna("")
+    else:
+        errors[annotation_columns] = ""
 
-    cols = ["id", "text", "gold_queue", "predicted_queue", "confidence", "cause_tag", "note", "reviewer"]
+    cols = ["id", "text", "gold_queue", "predicted_queue", "confidence", *annotation_columns]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     errors[cols].to_csv(out_path, index=False)
-    print(f"Wrote top {len(errors)} confident misroutes to {out_path} (ready for cause_tag & reviewer)")
+    print(f"Wrote top {len(errors)} confident misroutes to {out_path}")
 
 
 def load_prediction_csv(path):
