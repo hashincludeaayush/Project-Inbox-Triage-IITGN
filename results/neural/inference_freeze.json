@@ -1,0 +1,48 @@
+{
+  "freeze_version": 1,
+  "inference_version": "mean_embedding_v1",
+  "recorded_date": "2026-12-11",
+  "source_revision": {
+    "branch": "neural_model_owner_malav",
+    "commit": "5d9d0002cd110487de45168c2f49939304ef3b3b"
+  },
+  "model": {
+    "architecture": "mean_embedding",
+    "class_count": 78,
+    "checkpoint_path": "models/neural_mean_embedding_v1.pt",
+    "checkpoint_sha256": "0b1538a3f0f52dae10ea426d141ee1523355808c7c273baef117199c07ed1037",
+    "canonical_checkpoint_path": "results/neural/phase2/mean_embedding/best_model.pt",
+    "canonical_checkpoint_sha256": "0b1538a3f0f52dae10ea426d141ee1523355808c7c273baef117199c07ed1037",
+    "matches_canonical_checkpoint": true,
+    "epochs_completed": 20,
+    "best_epoch": 20,
+    "best_validation_loss": 0.6907289028167725,
+    "checkpoint_training_threshold": 0.5,
+    "training_commit": "UNKNOWN / NOT RECOVERABLE",
+    "training_timestamp": "UNKNOWN / NOT RECOVERABLE"
+  },
+  "operating_point": {
+    "inference_threshold": 0.8,
+    "threshold_source": "src/neural_config.py:MEAN_EMBEDDING_THRESHOLD",
+    "selection_artifact": "results/neural/phase3/mean_embedding/phase3_config.json",
+    "selection_artifact_sha256": "c27de4bfa179087de458b0b439efba0fe5294fd16ae49cad073220717f27f62a",
+    "validation_dataset": "data/splits/val.csv",
+    "validation_coverage_percent": 75.89498806682577,
+    "validation_misroute_percent": 1.320754716981132,
+    "validation_cost_per_1000": 4248.210023866349,
+    "validation_fraud_wrong_queue": 1
+  },
+  "inference_code": {
+    "predictor_path": "src/predict.py",
+    "predictor_sha256": "15f2649e517971054388b4c74cbe26a9a61d4aad3e94a7071794ac9a0949dc54",
+    "configuration_path": "src/neural_config.py",
+    "configuration_sha256": "b36a18baaf75303982700197f3b59e1902106b9eec860e72fa2b4a3e8aa4cc53"
+  },
+  "verification": {
+    "checkpoint_files_identical": true,
+    "predictor_loaded_threshold": 0.8,
+    "test_command": "py -3 -m unittest discover -s tests -p \"test_predict.py\" -v",
+    "test_result": "5 tests passed",
+    "frozen_test_evaluation": "NOT RUN"
+  }
+}

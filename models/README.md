@@ -14,4 +14,4 @@ Run the single-message demo after installing the dependencies:
 python src/predict.py --message "I think I was charged twice for a transfer"
 ```
 
-The predictor reads its checkpoint path from the source configuration and its operating threshold from the checkpoint settings.
+The predictor reads its checkpoint path from the source configuration and its validation-selected operating threshold from `src/neural_config.py`.

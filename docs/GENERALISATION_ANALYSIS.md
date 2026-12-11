@@ -28,6 +28,13 @@ be considered robust across field wording and fraud-related field messages. The
 current evidence supports preserving the validation and field results as a
 baseline and investigating evidence-backed improvements in a later cycle.
 
+The selection scope is limited: Mean Embedding is the selected model among the
+neural candidates, not a system-wide or deployment selection. The common
+cross-system validation comparison (`docs/VALIDATION_MODEL_COMPARISON.md`)
+separately reports TF-IDF + Logistic Regression as its strongest overall
+result. Neither validation ranking establishes field safety or production
+readiness.
+
 ## 2. Model and Evaluation Setup
 
 The implementation uses:

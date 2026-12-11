@@ -15,6 +15,7 @@ try:
     from .neural import route_from_probabilities
     from .neural import tokenize
     from .neural_config import EMBEDDING_DIM
+    from .neural_config import MEAN_EMBEDDING_THRESHOLD
     from .neural_config import MAX_LENGTH
     from .neural_config import MODELS_DIR
 except ImportError:
@@ -26,6 +27,7 @@ except ImportError:
     from neural import route_from_probabilities
     from neural import tokenize
     from neural_config import EMBEDDING_DIM
+    from neural_config import MEAN_EMBEDDING_THRESHOLD
     from neural_config import MAX_LENGTH
     from neural_config import MODELS_DIR
 
@@ -82,7 +84,7 @@ def load_predictor():
 
     max_length = int(settings.get("max_length", MAX_LENGTH))
     embedding_dim = int(settings.get("embedding_dim", EMBEDDING_DIM))
-    threshold = settings.get("threshold")
+    threshold = MEAN_EMBEDDING_THRESHOLD
     if max_length < 1 or embedding_dim < 1:
         raise ValueError("The saved model has invalid input dimensions.")
     if (
@@ -91,7 +93,7 @@ def load_predictor():
         or not 0.0 <= threshold <= 1.0
     ):
         raise ValueError(
-            "The saved model operating threshold must be between 0 and 1."
+            "The selected operating threshold must be between 0 and 1."
         )
 
     model = MeanEmbeddingNet(
