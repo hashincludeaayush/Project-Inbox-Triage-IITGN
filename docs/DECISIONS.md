@@ -219,7 +219,7 @@ The data audit identified 20 normalized-text overlaps between the canonical trai
 3. Permit one controlled frozen-test evaluation only after the evaluation protocol and reporting treatment are documented.
 4. Do not use frozen-test results for training, tuning, threshold selection, or model selection.
 5. Disclose the overlap limitation and its potential effect on evaluation metrics in the final report.
-6. Submit this interim decision for retrospective review by the actual TA/client when available.
+6. The actual TA/Client subsequently verbally confirmed the overlap disposition, as recorded in DG-004; the confirmation date was not recorded.
 
 **Rationale**
 
@@ -231,7 +231,7 @@ This is an interim decision made by Harsh acting as TA/Client proxy because the 
 
 #### Consolidated frozen-test audit addendum — 11 December 2026
 
-This addendum records a read-only audit. The current TA/Client direction authorizes documentation only; frozen-test execution requires separate written approval. No datasets, labels, checkpoints, or historical results were changed for this audit.
+This addendum records a read-only audit. DG-001 is the historical interim proxy decision. A subsequent actual TA/Client verbal confirmation of the overlap disposition, reported by the Data and Evaluation Owner, is recorded in DG-004; the confirmation date was not recorded. This verbal confirmation is not written authorization to execute frozen-test evaluation; separate explicit written authorization is still required. No datasets, labels, checkpoints, or historical results were changed for this audit.
 
 **Training/frozen-test overlaps**
 
@@ -277,7 +277,7 @@ The comparisons normalized text in memory and reported only IDs and labels; mess
 
 **Unresolved conflicting-label pair**
 
-Training record B77-03735 has intent `edit_personal_details` and queue `ACCOUNT`. Frozen-test record T0804 has intent `out_of_scope` and queue `OUT_OF_SCOPE`. This conflict remains unresolved pending a documented TA/Client disposition. Neither label should be changed or treated as authoritative based on this audit.
+Training record B77-03735 has intent `edit_personal_details` and queue `ACCOUNT`. Frozen-test record T0804 has intent `out_of_scope` and queue `OUT_OF_SCOPE`. The label interpretation remains unresolved. DG-001 and the verbal confirmation recorded in DG-004 do not determine which label is correct. Neither label should be changed or treated as authoritative based on this audit.
 
 **Model-specific training and validation exposure**
 
@@ -306,7 +306,7 @@ A separate read-only inspection on 11 December 2026 of the Windows worktree on b
 
 **Frozen-test evaluation status**
 
-The inference-freeze manifest added in commit `849b1532c53593f40e1f20b959ddc8bffe5449d3` records `frozen_test_evaluation: NOT RUN`. No `results/test_runs.log` or `results/final/` directory is retained in the inspected checkout, and Git history contains no recorded frozen-test outputs. There is no retained evidence of a completed frozen-test evaluation; this does not establish whether an unrecorded external action occurred.
+The inference-freeze manifest added in commit `849b1532c53593f40e1f20b959ddc8bffe5449d3` records `frozen_test_evaluation: NOT RUN`. No `results/test_runs.log` or `results/final/` directory is retained in the inspected checkout, and Git history contains no recorded frozen-test outputs. There is no retained evidence of a completed frozen-test evaluation; this does not establish whether an unrecorded external action occurred. The verbal confirmation recorded in DG-004 does not authorize an evaluation run.
 
 Evidence includes [DATA_AUDIT.md](./DATA_AUDIT.md), [dataset_audit.json](../data/neural/dataset_audit.json), [prepare_neural_data.py](../src/prepare_neural_data.py), [baseline.py](../src/baseline.py), [config.py](../src/config.py), [baseline.json](../results/val/baseline.json), [VALIDATION_MODEL_COMPARISON.md](./VALIDATION_MODEL_COMPARISON.md), [neural.py](../src/neural.py), [evaluate_neural_phase3.py](../src/evaluate_neural_phase3.py), Mean Embedding [training_metadata.json](../results/neural/phase2/mean_embedding/training_metadata.json), BiLSTM [training_metadata.json](../results/neural/phase2/bilstm/training_metadata.json), [neural_run_manifest.json](../results/field/neural_run_manifest.json), [inference_freeze.json](../results/neural/inference_freeze.json), and [accept.py](../client/accept.py).
 
@@ -335,6 +335,24 @@ Accurate error categorization is more important than meeting a numerical target 
 **Approval limitation**
 
 This is an interim decision made by Harsh acting as TA/Client proxy because the actual TA/client is unavailable. It must not be represented as personal approval from the actual TA/client.
+
+### DG-004 — Subsequent TA/Client Verbal Confirmation of DG-001
+
+**Status:** Verbal confirmation reported by the Data and Evaluation Owner
+
+**Source:** Actual TA/Client, as reported by the Data and Evaluation Owner
+
+**Date:** Not recorded
+
+**Update**
+
+The Data and Evaluation Owner reports that the actual TA/Client verbally confirmed approval of the train/frozen-test overlap disposition recorded in DG-001. The date of the confirmation was not recorded. No verbatim quotation, meeting record, or written approval is available in this repository.
+
+This confirmation updates the approval status of the overlap disposition only. DG-001 remains preserved as the historical interim proxy decision. The confirmation does not resolve which label is correct for the conflicting pair B77-03735 / T0804.
+
+**Execution limitation**
+
+This verbal confirmation is not separate explicit written authorization to execute frozen-test evaluation. It does not authorize a frozen-test run. Any evaluation remains subject to the DG-001 protocol and reporting conditions and requires separate explicit written authorization.
 
 ### DG-002 — OOS Training Extension for Baseline_v2
 

@@ -14,7 +14,7 @@ Our training and validation datasets are intentionally different in how they han
 | Validation | 1,995 | 100 | Evaluate banking classification and OOS rejection |
 | Frozen test | 3,080 | 300 | Final evaluation using the official acceptance criteria |
 
-OOS messages are not included as a separate training class. They are included in validation and the frozen test so that we can measure whether the system incorrectly routes unsupported messages to banking queues.
+The canonical shared training split contains no OOS examples. For neural training only, the separate 100-row `data/oos_train.csv` may be added as the internal `OUT_OF_SCOPE` gold/model class; it is not a final routing queue. OOS examples in validation and the frozen test are evaluation-only, and neural `OUT_OF_SCOPE` predictions must map to `HUMAN`.
 
 ## 2. Why did we make this decision?
 
