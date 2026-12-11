@@ -361,6 +361,11 @@ def main():
     )
 
     comparison = [mean_result, bilstm_result]
+    neural_alias_output = RESULTS_DIR / "val" / "neural.csv"
+    pd.read_csv(ROOT_DIR / mean_result["prediction_path"], dtype=str).to_csv(
+        neural_alias_output,
+        index=False,
+    )
     comparison_output = RESULTS_DIR / "val" / "model_comparison.csv"
     pd.DataFrame(comparison).to_csv(comparison_output, index=False)
 

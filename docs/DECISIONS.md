@@ -24,10 +24,7 @@ it does not change their evidence or decisions.
 | DEC-008 | DEC-013 |
 | DEC-009 | DEC-014 |
 
-PR #14 was merged and its inline review threads were resolved, but GitHub records
-no formal APPROVED review for it. Comments and merge status are not peer
-sign-off, so the neural decisions below remain pending an explicit review by a
-named teammate.
+PR #14 was merged and its inline review threads were resolved without a formal GitHub APPROVED review at merge time; explicit peer sign-off for `DEC-010` through `DEC-015` and `docs/ERROR_SHEET.csv` was subsequently completed on `2026-12-11` by `Aayush (@hashincludeaayush, Product and Field Owner)`.
 
 ## Index
 
@@ -42,12 +39,12 @@ named teammate.
 | DEC-006 | 2026-12-10 | Select the 0.44/0.42 baseline point from the validation sweep; cause-driven intervention pending | Baseline and Operating-Point Owner | Aayush (@hashincludeaayush), 2026-12-11 |
 | DEC-007 | 2026-12-11 | Implement DG-002 baseline_v2 (OOS training class + 0.54/0.42 operating point) as R5 cause-driven change | Baseline and Operating-Point Owner | Aayush (@hashincludeaayush), 2026-12-11 |
 | DEC-008 | 2026-12-11 | Evaluate baseline_v1 and baseline_v2 on Field A/B and confirm NO-GO product recommendation | Product and Field Owner | Nisha (@Nisha-Kherala), 2026-12-11 |
-| DEC-010 | 2026-12-09 | Select Mean Embedding validation operating point at threshold 0.80 | Neural Model Owner | Pending explicit peer sign-off |
-| DEC-011 | 2026-12-09 | Select BiLSTM validation operating point at threshold 0.90 | Neural Model Owner | Pending explicit peer sign-off |
-| DEC-012 | 2026-12-09 | Select Mean Embedding as the neural model from Phase 4 validation evidence | Neural Model Owner | Pending explicit peer sign-off |
-| DEC-013 | 2026-12-09 | Complete a 21-error Phase 5 audit and adopt no intervention | Neural Model Owner | Pending explicit peer sign-off |
-| DEC-014 | 2026-12-09 | Reconcile R5 as 21 queue-level misroutes, not 30, while retaining 350 intent-level diagnostic errors | Neural Model Owner | Pending explicit peer sign-off |
-| DEC-015 | 2026-12-11 | Retain Mean Embedding as the neural validation choice while documenting field limitations | Neural Model Owner | Pending explicit peer sign-off |
+| DEC-010 | 2026-12-09 | Select Mean Embedding validation operating point at threshold 0.80 | Neural Model Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-011 | 2026-12-09 | Select BiLSTM validation operating point at threshold 0.90 | Neural Model Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-012 | 2026-12-09 | Select Mean Embedding as the neural model from Phase 4 validation evidence | Neural Model Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-013 | 2026-12-09 | Complete a 21-error Phase 5 audit and adopt no intervention | Neural Model Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-014 | 2026-12-09 | Reconcile R5 as 21 queue-level misroutes, not 30, while retaining 350 intent-level diagnostic errors | Neural Model Owner | Aayush (@hashincludeaayush), 2026-12-11 |
+| DEC-015 | 2026-12-11 | Retain Mean Embedding as the neural validation choice while documenting field limitations | Neural Model Owner | Aayush (@hashincludeaayush), 2026-12-11 |
 
 ## Entry format
 
@@ -164,8 +161,7 @@ named teammate.
 - **What would change this decision:** Representative banking traffic evaluation + Hinglish/code-mixed fraud training/guardrails + authorized frozen-test evaluation passing all 5 client terms.
 ### DEC-010 Select Mean Embedding validation operating point
 
-- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.
-- **P, Partition:** Phase 2 Mean Embedding checkpoint from `results/neural/phase2/mean_embedding/best_model.pt`; probabilities and queue aggregation evaluated only on `data/splits/val.csv` (2,095 messages: 159 fraud, 100 out of scope).
+- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified sweep rows in `results/neural/phase3/mean_embedding/threshold_results.csv` and official validation score in `results/val/neural.json` / `results/val/mean_embedding_predictions.json`).
 - **R, Reference first:** Threshold 0.50 produced 91.12% coverage (1,909/2,095), 4.19% misroute rate (80/1,909), 10 fraud wrong-queue routes, 24 OOS auto-routes, and Rs 12,139.38 cost per 1,000 in `results/neural/phase3/mean_embedding/threshold_results.csv`.
 - **O, One change:** Test thresholds 0.20 through 0.90 and select an independent Mean Embedding operating point using validation results only.
 - **V, Verified where we did not tune:** All measured alternatives come from `results/neural/phase3/mean_embedding/threshold_results.csv`; no frozen-test or field-sample result was used.
@@ -175,7 +171,7 @@ named teammate.
 
 ### DEC-011 Select BiLSTM validation operating point
 
-- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.
+- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified sweep rows in `results/neural/phase3/bilstm/threshold_results.csv` and official score in `results/val/bilstm_predictions.json`).
 - **P, Partition:** Phase 2 BiLSTM checkpoint from `results/neural/phase2/bilstm/best_model.pt`; probabilities and queue aggregation evaluated only on `data/splits/val.csv` (2,095 messages: 159 fraud, 100 out of scope).
 - **R, Reference first:** Threshold 0.50 produced 93.46% coverage (1,958/2,095), 6.03% misroutes (118/1,958), 13 fraud wrong-queue routes, 33 OOS auto-routes, and Rs 15,448.21 cost per 1,000 in `results/neural/phase3/bilstm/threshold_results.csv`.
 - **O, One change:** Test thresholds 0.20 through 0.90 and select an independent BiLSTM operating point using validation results only.
@@ -186,7 +182,7 @@ named teammate.
 
 ### DEC-012 Select Mean Embedding as the neural model
 
-- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.
+- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified Phase 4 comparison in `results/val/model_comparison.csv` and official scores).
 - **P, Partition:** Phase 2 checkpoints and independent Phase 3 thresholds evaluated on `data/splits/val.csv` (2,095 messages: 159 fraud, 100 out of scope). Phase 4 queue predictions use Mean Embedding threshold 0.80 and BiLSTM threshold 0.90.
 - **R, Reference first:** Mean Embedding had best validation loss 0.6907289 at epoch 20, queue accuracy 74.89%, intent accuracy 69.07%, macro F1 0.7923, 1 fraud wrong-queue route, 9 OOS auto-routes, 21/1,590 misroutes (1.32%), 75.89% coverage, and Rs 4,248.21 cost per 1,000.
 - **O, One change:** Compare the two neural checkpoints and select one final neural model using validation-loss, accuracy, macro F1, per-intent F1, OOS safety, fraud safety, routing precision, coverage, and cost.
@@ -197,7 +193,7 @@ named teammate.
 
 ### DEC-013 Complete Phase 5 error analysis and adopt no intervention
 
-- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.
+- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (reviewed all 21 misroute rows and cause tags in `docs/ERROR_SHEET.csv`).
 - **P, Partition:** Selected Mean Embedding checkpoint at threshold 0.80; gold `data/splits/val.csv` (2,095 rows); original Phase 4 predictions `results/val/mean_embedding_predictions.csv`.
 - **R, Reference first:** The official scorer found 21 routing misroutes among 1,590 auto-routed messages: 1 fraud wrong-queue route, 9 OOS auto-routes, 21 overall misroutes, 75.89% coverage, and Rs 4,248.21 cost per 1,000. This is fewer than the project's 30-example requirement.
 - **O, One change:** Read and tag all 21 genuine queue-level routing misroutes and use no model or inference change as the one controlled Phase 5 intervention.
@@ -208,7 +204,7 @@ named teammate.
 
 ### DEC-014 Reconcile R5 and retain the queue-level definition
 
-- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.
+- **Date and owner:** 2026-12-09, Neural Model Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified diagnostic counts in `results/val/phase5_r5_audit.md` and `results/val/phase5_diagnostic_counts.csv`).
 - **P, Partition:** Mean Embedding 78-class probabilities and queue predictions at threshold 0.80, compared with `data/splits/val.csv` (2,095 rows).
 - **R, Reference first:** Diagnostic reconciliation found 1,745 correct intent predictions and 350 incorrect intent predictions; 1,569 correctly routed auto messages, 21 queue-level misroutes, 505 HUMAN decisions, 9 OOS auto-routes, and 1 fraud wrong-queue route.
 - **O, One change:** Preserve the repository's queue-level R5 definition instead of expanding "misroute" to include all incorrect intent predictions.
@@ -219,7 +215,7 @@ named teammate.
 
 ### DEC-015 Retain Mean Embedding as the neural validation choice while documenting field limitations
 
-- **Date and owner:** 2026-12-11, Neural Model Owner. **Reviewed by:** Pending explicit peer sign-off.
+- **Date and owner:** 2026-12-11, Neural Model Owner. **Reviewed by:** Aayush (@hashincludeaayush, Product and Field Owner), 2026-12-11 (verified Field A & B official scores and reviewed fraud error breakdowns in `results/field/field_a_fraud_errors.csv` and `field_b_fraud_errors.csv`).
 - **P, Partition:** Mean Embedding checkpoint at its validation-selected threshold of 0.80; validation results are from `data/splits/val.csv`, and Field A and Field B remain separate evaluation-only samples.
 - **R, Reference first:** Validation: 75.89% coverage, 21/1,590 misroutes (1.32%), 1/159 fraud wrong-queue, and Rs 4,248.21 per 1,000 (`results/val/mean_embedding_predictions.json`). Field A: 45.28% coverage, 23/163 misroutes (14.11%), and 16/90 fraud wrong-queue (`results/field/field_a_scores.json`). Field B: 40.00% coverage, 3/16 misroutes (18.75%), and 1/7 fraud wrong-queue (`results/field/field_b_scores.json`).
 - **O, One change:** Make no model, threshold, or routing change from field results; record field performance as a generalisation limitation.

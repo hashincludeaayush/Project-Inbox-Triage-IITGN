@@ -11,7 +11,7 @@ Validation and field reports are committed, but these are not frozen-test result
 | Keyword router (`results/val/keyword.json`) | Client rules | 72.65% | 352 / 1,522 (23.13%) | 58 / 159 | 2 / 100 | Rs 65,372.79 | 2 / 5 |
 | TF-IDF + LR `baseline_v1` (`results/val/baseline.json`) | 0.44; fraud 0.42 | 81.81% | 30 / 1,714 (1.75%) | 2 / 159 | 7 / 100 | Rs 4,664.44 | 5 / 5 |
 | TF-IDF + LR `baseline_v2` (`results/val/baseline_v2.json`) | 0.54; fraud 0.42 + OOS | 74.08% | 15 / 1,552 (0.97%) | 0 / 159 | 4 / 100 | Rs 3,396.66 | 5 / 5 |
-| Mean Embedding (`results/val/mean_embedding_predictions.json`) | 0.80 | 75.89% | 21 / 1,590 (1.32%) | 1 / 159 | 9 / 100 | Rs 4,248.21 | 5 / 5 |
+| Mean Embedding (`results/val/neural.json` / `mean_embedding_predictions.json`) | 0.80 | 75.89% | 21 / 1,590 (1.32%) | 1 / 159 | 9 / 100 | Rs 4,248.21 | 5 / 5 |
 | BiLSTM (`results/val/bilstm_predictions.json`) | 0.90 | 77.47% | 20 / 1,623 (1.23%) | 6 / 159 | 2 / 100 | Rs 8,813.37 | 4 / 5 |
 
 These are validation indicators only. Per-term client-limit results are in the scorer JSON files under `results/val/`; passing validation terms does not establish frozen-test acceptance. (`baseline_v1` at `0.54/0.42` is also preserved in `results/val/reproducibility/tfidf_lr_score.json`: `74.18%` auto, `16` misroutes, `0` fraud missed, `5` OOS, `Rs 3,404.30`.)
@@ -86,6 +86,12 @@ flowchart LR
 ```
 
 The saved checkpoint and shared model configuration are included on this branch. Run `bash setup.sh` to install the dependencies before using the demo. Empty and all-unknown messages are explicitly handed off; remaining routing depends on the saved model and its routing helper.
+
+### Neural training and stopping rule
+
+- **Training setup (`src/neural_config.py`, `src/neural.py`):** 78-class `CrossEntropyLoss`, `Adam` (`lr = 0.001`), `BATCH_SIZE = 64`, `MAX_LENGTH = 64`, `SEED = 42`, trained on `data/neural/train.csv` (`8,006` Banking77 + `100` `OUT_OF_SCOPE` rows from `data/oos_train.csv`).
+- **Stopping rule / early stopping:** Validation loss is evaluated every epoch; the checkpoint with the lowest validation loss (`val_loss < best_val_loss`) is retained, and early stopping halts training if validation loss does not improve for `PATIENCE = 3` consecutive epochs (up to `MAX_EPOCHS = 20`), restoring the best validation-loss weights.
+- **Logged runs & artifacts:** Mean Embedding trained all `20` epochs (`best_epoch = 20`, `best_validation_loss = 0.6907`, `stopped_early = false`; `results/neural/phase2/mean_embedding/loss_history.csv` & `loss_curve.png`, `results/neural_mean_embedding_loss.png`); BiLSTM early-stopped at epoch `13` (`best_epoch = 10`, `best_validation_loss = 0.6545`, `stopped_early = true`; `results/neural/phase2/bilstm/loss_history.csv` & `loss_curve.png`, `results/neural_bilstm_loss.png`). The selected neural validation result is scored in `results/val/neural.json` (and `results/val/mean_embedding_predictions.json`).
 
 ## Team and roles
 

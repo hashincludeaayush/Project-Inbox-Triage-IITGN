@@ -635,6 +635,25 @@ class NeuralPhaseOneTests(unittest.TestCase):
         self.assertEqual(agreement["cohen_kappa"], 1.0)
         self.assertEqual(agreement["disagreement_count"], 0)
 
+    def test_neural_pm_artifacts_and_peer_reviews(self):
+        root = Path(__file__).resolve().parent.parent
+        neural_score = json.loads(
+            (root / "results" / "val" / "neural.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue(neural_score["all_terms_pass"])
+        self.assertEqual(neural_score["n"], 2095)
+        self.assertEqual(neural_score["auto"], 1590)
+        self.assertEqual(neural_score["mis"], 21)
+        self.assertEqual(neural_score["fraud_missed"], 1)
+        self.assertEqual(neural_score["oos_auto"], 9)
+
+        error_sheet = pd.read_csv(root / "docs" / "ERROR_SHEET.csv", dtype=str)
+        self.assertFalse(
+            error_sheet["reviewer"].str.contains("Pending", case=False, na=True).any()
+        )
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        self.assertRegex(readme.lower(), r"stopping rule|early stopping|patience")
+
 
 if __name__ == "__main__":
     unittest.main()
