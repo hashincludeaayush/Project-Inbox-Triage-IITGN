@@ -1,0 +1,851 @@
+id,text,queue,intent,source
+NT0001,Is there an issue causing top-ups to stay pending today?,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0002,what are the symptoms of seasonal allergies,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0003,Can I order a second physical card for the same account?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0004,Can I get a burner virtual card for a one-time online checkout?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0005,How long does a bank transfer take to arrive?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0006,Why is my outgoing bank transfer stuck in pending status?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0007,Help me activate my card so I can use it at the store today.,CARDS,activate_my_card,synthetic_banking77_test
+NT0008,I'm missing a credit back onto my card from a canceled booking.,CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0009,There is a suspicious card payment showing up in my transaction history.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0010,Why do I have to verify a card I've already used to top up?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0011,A restaurant charge has been pending since Saturday—when will it clear?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0012,"I see a reverted card transaction in my history, please explain.",CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0013,Why does the merchant say my virtual card is invalid or declined?,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0014,My selfie verification keeps failing—what am I doing wrong?,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0015,I lost my wallet and my debit card was inside—please freeze it!,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0016,I received my card envelope today—how do I get it ready for purchases?,CARDS,activate_my_card,synthetic_banking77_test
+NT0017,Can you help me claim a refund from a seller who stopped replying?,CHARGES,request_refund,synthetic_banking77_test
+NT0018,Are your debit cards issued on Visa or Mastercard?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0019,How much can I withdraw from an ATM before fees kick in?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0020,How do I check my PIN before using my physical card at a shop?,CARDS,get_physical_card,synthetic_banking77_test
+NT0021,I think someone copied my card details at a gas station.,FRAUD,compromised_card,synthetic_banking77_test
+NT0022,Why did the merchant charge me two times for one order?,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0023,Can I cancel a top-up that is currently pending?,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0024,How do I block my account if my mobile phone goes missing?,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0025,What's the minimum threshold to trigger an auto top-up?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0026,Will a pending card charge drop off if the merchant doesn't claim it?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0027,Where is the option to add a disposable virtual card?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0028,Why is my cash deposit still not showing up in the app?,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0029,How much do you charge for urgent or international transfers?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0030,My friend says the transfer I made never arrived in their bank account.,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0031,I forgot my card PIN—where do I look it up?,CARDS,get_physical_card,synthetic_banking77_test
+NT0032,Can you explain this extra fee showing up on my account statement?,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0033,how many teaspoons are in a tablespoon,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0034,When will my pending transfer change to completed?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0035,My card information may have been leaked in a data breach.,FRAUD,compromised_card,synthetic_banking77_test
+NT0036,Can I open a Canadian Dollar sub-account?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0037,Why won't my card register when I tap it on contactless readers?,CARDS,contactless_not_working,synthetic_banking77_test
+NT0038,Tell me the fees for topping up via bank card.,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0039,My card payment at the hotel was reverted—will they charge me again?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0040,how do i keep avocados from turning brown,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0041,Do you support holding and exchanging Polish Zloty or Swedish Krona?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0042,How can I modify my current card PIN?,CARDS,change_pin,synthetic_banking77_test
+NT0043,Why is there a delay updating my balance after a bank transfer?,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0044,Where can I view my remaining daily and monthly top-up limits?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0045,"I entered the virtual card numbers accurately, why did the payment fail?",CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0046,Can I see the exact exchange rate before confirming a transaction?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0047,What is the reason behind the mandatory identity check?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0048,Tell me the rules and limits for single-use virtual cards.,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0049,Walk me through creating a disposable card in the app.,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0050,I lodged a cheque last week—why hasn't my total updated?,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0051,What do I do to cancel an outgoing payment before it clears?,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0052,How do I get a new card number if I think mine was compromised?,FRAUD,compromised_card,synthetic_banking77_test
+NT0053,My cash withdrawal is stuck in pending status since yesterday.,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0054,Can you send me a reset link or code for my forgotten passcode?,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0055,My card keeps failing whenever I try to buy anything.,CARDS,card_not_working,synthetic_banking77_test
+NT0056,Do I need to take a live video or photo for identity verification?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0057,I want to reset my PIN to something easier to remember.,CARDS,change_pin,synthetic_banking77_test
+NT0058,The ATM withdrawal charged me way more than the live exchange rate.,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0059,I sent funds to my account two days ago and they still aren't showing.,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0060,Can you tell me why my top-up attempt didn't go through?,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0061,Why was my ATM withdrawal declined just now?,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0062,What are the usage limits for disposable virtual cards?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0063,There is a direct debit on my account that I never set up!,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0064,"Are credit cards allowed for topping up, or only debit cards?",CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0065,Can I start using my card right away or do I need to activate it first?,CARDS,activate_my_card,synthetic_banking77_test
+NT0066,Why does the app say I reached my top-up limit?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0067,Which card network do your virtual cards run on?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0068,Is the exchange rate locked in when I initiate a conversion?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0069,what is the weather forecast for tomorrow in chicago,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0070,I changed my phone number and need to update my account profile.,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0071,Why can't I create another disposable virtual card right now?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0072,How do I permanently block a lost card and order a replacement?,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0073,Does my card stop working immediately on the expiry date?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0074,How do I upload proof of income / source of wealth in the app?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0075,Why do I always have to insert my card instead of tapping?,CARDS,contactless_not_working,synthetic_banking77_test
+NT0076,My account total hasn't gone up after an inbound bank transfer.,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0077,Why did the system cancel and revert my top-up?,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0078,Are virtual cards free to create on my account?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0079,Walk me through changing the PIN on my physical card.,CARDS,change_pin,synthetic_banking77_test
+NT0080,I was billed twice for the exact same coffee shop purchase!,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0081,Is it possible to set a custom PIN for my card?,CARDS,change_pin,synthetic_banking77_test
+NT0082,The currency conversion rate used on my foreign purchase looks way off.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0083,Help me regain access to my account after forgetting my password.,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0084,Where do I go to issue myself a new virtual card?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0085,Can I get an additional card linked to my main balance?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0086,"A retailer refunded my purchase on Tuesday, when will the funds clear?",CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0087,I spotted an unfamiliar direct debit charge in my statement.,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0088,My wire transfer was declined—can you explain the reason?,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0089,My iPhone says this card cannot be added to Wallet—why?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0090,Can I hold both USD and EUR wallets and swap between them?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0091,What types of bank cards are accepted to load my balance?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0092,My payment got rejected at checkout—can you tell me why?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0093,Can I pull out cash at regular high-street ATMs?,CASH,atm_support,synthetic_banking77_test
+NT0094,"Did the ATM apply dynamic currency conversion, or was your rate wrong?",CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0095,My account top-up has been stuck on 'pending' all morning.,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0096,Which card networks and currencies are supported for funding?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0097,How long does it take for a reverted top-up to return to my card?,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0098,When should I expect my renewal card before my current one expires?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0099,What are the limits for topping up by card vs bank transfer?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0100,Do I have to make a chip-and-PIN transaction to activate my card?,CARDS,activate_my_card,synthetic_banking77_test
+NT0101,The cash point ran out of bills mid-withdrawal and gave me half my money.,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0102,Help—my contactless feature doesn't respond at any checkout terminal.,CARDS,contactless_not_working,synthetic_banking77_test
+NT0103,Where do I go to unblock a blocked card PIN?,CARDS,pin_blocked,synthetic_banking77_test
+NT0104,Do you offer services to residents of Australia or New Zealand?,ACCOUNT,country_support,synthetic_banking77_test
+NT0105,Can I use my card at any bank's cash machine?,CASH,atm_support,synthetic_banking77_test
+NT0106,what is the national animal of scotland,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0107,Please check why my recent top-up hasn't finished processing.,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0108,Is there a block on my card causing payments to be declined?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0109,Which documents are accepted to verify my identity?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0110,Which ATMs accept this card without issues?,CASH,atm_support,synthetic_banking77_test
+NT0111,How do I re-enable contactless payments on my card?,CARDS,contactless_not_working,synthetic_banking77_test
+NT0112,"Someone pickpocketed my card, please block it right away.",FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0113,I got charged a fee on my card top-up—why?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0114,Will my card work at offline terminals like toll booths or planes?,CARDS,card_acceptance,synthetic_banking77_test
+NT0115,"If I pay for priority delivery, how fast will I get my card?",CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0116,How do I order a virtual card instead of a plastic one?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0117,How many virtual cards can I have active at one time?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0118,Can I get a temporary virtual card that destroys itself after one payment?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0119,Do you charge extra for using a non-EEA bank card to add funds?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0120,Help! My debit card was stolen today.,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0121,How do I update my card's 4-digit PIN?,CARDS,change_pin,synthetic_banking77_test
+NT0122,How do I send funds from my savings account at another bank into here?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0123,How long does it take for the top-up verification code to appear on my bank statement?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0124,how many ounces are in two liters of water,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0125,It's been two weeks and my physical card still hasn't arrived.,CARDS,card_arrival,synthetic_banking77_test
+NT0126,Why is my top-up taking so long to process?,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0127,"My card worked fine yesterday, why is it completely unresponsive now?",CARDS,card_not_working,synthetic_banking77_test
+NT0128,What happens to my remaining balance if I terminate my account?,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0129,Is there a cap on how many times I can top up per day?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0130,Is your banking service available in the UK and EU?,ACCOUNT,country_support,synthetic_banking77_test
+NT0131,How do I update my contact details in the app?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0132,"I put cash into my account, why is the balance still the same?",TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0133,What are your foreign exchange fees?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0134,how long do golden retrievers usually live,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0135,"My card details might be exposed, should I cancel and reorder?",FRAUD,compromised_card,synthetic_banking77_test
+NT0136,Is there something holding up my pending transfer?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0137,I don't recognize this merchant on my recent card transactions.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0138,Can a friend use their card to top up my account?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0139,Are transfers between users on this app free of charge?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0140,Can you tell me why my transfer didn't succeed?,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0141,Usually how long before a newly ordered card lands in my mailbox?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0142,Which cash machines let me check my balance or withdraw funds?,CASH,atm_support,synthetic_banking77_test
+NT0143,I bought a card at a retail store—how do I pair it with my profile?,CARDS,card_linking,synthetic_banking77_test
+NT0144,what is the distance between earth and mars,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0145,I've tried uploading my ID three times and it still won't verify.,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0146,Walk me through exchanging currencies using your mobile app.,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0147,When will my new card arrive if I order it today?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0148,The cash machine said transaction declined when I tried to take out cash.,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0149,"The ATM didn't dispense any cash, yet the withdrawal shows as pending!",CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0150,Are there weekly or monthly limits on generating disposable cards?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0151,Where in the world do you operate and issue cards?,ACCOUNT,country_support,synthetic_banking77_test
+NT0152,Explain why I got hit with a fee on my card purchase yesterday.,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0153,what are good stretches for lower back pain,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0154,Can you push through a transfer that has been pending since yesterday?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0155,How do I convert money from one currency to another inside the app?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0156,"Still waiting on a refund from an online store, how long does it usually take?",CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0157,Can you release the pending hold from an unsuccessful ATM withdrawal?,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0158,What is the cutoff time for same-day bank transfers?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0159,can you help me plan a 3 day itinerary for paris,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0160,Can I keep using my old card until the replacement arrives before expiry?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0161,Is my card broken or blocked? Nothing works when I try to pay.,CARDS,card_not_working,synthetic_banking77_test
+NT0162,Why is my cash withdrawal still pending on my statement?,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0163,Where do I send my salary slips for the source of funds request?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0164,Is there a block on my virtual card preventing online purchases?,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0165,I tried sending money to a friend and the transfer got rejected.,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0166,How can I increase my account's top-up limit?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0167,Are currency conversions free up to a certain monthly limit?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0168,Why did an extra charge appear alongside my normal transaction?,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0169,How do I move funds between my currency accounts in the app?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0170,Can you check why my bank transfer request was rejected?,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0171,What info do I need to transfer money into my account from abroad?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0172,I'm ready to verify my identity—where do I start?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0173,I'd like to get a transaction refunded—what evidence do you need?,CHARGES,request_refund,synthetic_banking77_test
+NT0174,"I sent money to the wrong person, can you stop the transfer?",TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0175,find cheap flights from new york to london next month,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0176,I can't find my card anywhere and think it might be stolen.,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0177,My Apple Pay top-up failed—can you check why?,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0178,Why would a completed top-up suddenly reverse itself?,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0179,Where do I find my IBAN and routing details to receive money?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0180,I misplaced my phone and I'm worried about my account security.,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0181,Do I need to configure anything special to get direct deposits?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0182,"Did I hit my contactless limit, or is the NFC chip on my card broken?",CARDS,contactless_not_working,synthetic_banking77_test
+NT0183,"Please freeze my card, I see an unauthorized payment in the app.",FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0184,Is there an upper age limit for opening a new account?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0185,Can I add money to my account by depositing cash at a post office or shop?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0186,Is contactless turned off in my card security settings?,CARDS,contactless_not_working,synthetic_banking77_test
+NT0187,Someone used my card details to buy something online without my permission.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0188,What is the fee structure for ATM cash withdrawals?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0189,How can I load physical cash into my account?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0190,"I got my card in the mail, how do I connect it to my app?",CARDS,card_linking,synthetic_banking77_test
+NT0191,How quickly can I generate a single-use virtual card?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0192,How do I recover my card after the cash machine swallowed it?,CASH,card_swallowed,synthetic_banking77_test
+NT0193,Do you support Japanese Yen and Swiss Francs?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0194,How do I find out the PIN for my physical card?,CARDS,get_physical_card,synthetic_banking77_test
+NT0195,Why do some merchants say they don't take prepaid or debit cards like mine?,CARDS,card_acceptance,synthetic_banking77_test
+NT0196,Why isn't my new card automatically linked in the mobile app?,CARDS,card_linking,synthetic_banking77_test
+NT0197,I need a virtual card for online subscriptions—how do I set one up?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0198,Which fiat currencies can I receive and spend in?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0199,Can I link this card with Google Pay for tap-to-pay?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0200,I was withdrawing cash and the ATM swallowed my card.,CASH,card_swallowed,synthetic_banking77_test
+NT0201,Can I sign up for an account if I live in Canada?,ACCOUNT,country_support,synthetic_banking77_test
+NT0202,Walk me through connecting my card to Google Pay.,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0203,How could someone withdraw cash from my account while my card is in my wallet?,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0204,Someone set up an unauthorized direct debit on my account.,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0205,There's a fee on my statement I don't understand at all.,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0206,Are there any fees for terminating my account?,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0207,How quickly can I receive a card if I need it before my trip?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0208,The ATM gave me the wrong amount of money—please help!,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0209,When will my transferred funds appear in my balance?,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0210,Where do I go to pick a new PIN for my debit card?,CARDS,change_pin,synthetic_banking77_test
+NT0211,I lost my smartphone—how do I log out and secure my account?,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0212,Help me identify an extra charge that showed up on my statement.,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0213,How do I add my card to Apple Wallet on my iPhone?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0214,Tell me the minimum and maximum top-up thresholds.,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0215,Which countries are eligible to open an account with you?,ACCOUNT,country_support,synthetic_banking77_test
+NT0216,How often does the limit on disposable cards reset?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0217,Check if my country is on your supported territories list.,ACCOUNT,country_support,synthetic_banking77_test
+NT0218,I tried paying my rent via transfer and it was declined.,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0219,What is the full list of supported currencies?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0220,Walk me through ordering a physical card for my account.,CARDS,order_physical_card,synthetic_banking77_test
+NT0221,"My receipt says I withdrew €150, yet only €100 came out of the slot.",CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0222,How fast does an in-app currency exchange happen?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0223,What is a disposable virtual card and how do I get one?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0224,"Do you support Samsung Pay, Google Pay, or Apple Pay?",CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0225,Where can I go to top up my account with cash?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0226,I'm locked out because I forgot my password—help!,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0227,Why was there a fee added when I transferred money abroad?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0228,Explain the charge that appeared after I withdrew cash.,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0229,What steps should I take immediately after losing my phone with your app?,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0230,Do I get charged a fee when my card expires and needs replacing?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0231,How many disposable virtual cards can I generate per day?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0232,who painted the starry night,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0233,One of these duplicate charges is pending and one is completed—will one drop?,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0234,Why can't I pay this specific beneficiary from my account?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0235,I don't recognize this recurring direct debit pulling money from my balance.,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0236,How do I terminate my membership and shut down my account?,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0237,My auto top-up didn't trigger when my balance dropped below $20.,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0238,Can I use this card for online subscriptions and recurring bills?,CARDS,card_acceptance,synthetic_banking77_test
+NT0239,I need help completing the card verification step for topping up.,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0240,Why was a different FX rate applied to my foreign ATM withdrawal?,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0241,Can I start spending with a virtual card immediately after signing up?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0242,When do foreign exchange fees apply on my account?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0243,Why won't my Discover or Amex card work for topping up?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0244,Why was my recent top-up reverted and sent back to my bank?,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0245,Which currencies can I top up in without conversion issues?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0246,I see a card payment fee on my statement that nobody warned me about.,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0247,Why was I billed using such a bad conversion rate on my card payment?,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0248,suggest a catchy name for a new coffee shop,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0249,I suspect someone else has my card number and CVV.,FRAUD,compromised_card,synthetic_banking77_test
+NT0250,how do i take a screenshot on a macbook,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0251,I keep getting an error saying this beneficiary isn't supported.,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0252,"My replacement card isn't showing up in my app, how do I add it?",CARDS,card_linking,synthetic_banking77_test
+NT0253,Should I reorder my card if it hasn't turned up after 10 business days?,CARDS,card_arrival,synthetic_banking77_test
+NT0254,"Every time I initiate this transfer, it comes back declined.",TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0255,Is there a difference in fees between debit card and credit card top-ups?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0256,how do i propagate a monstera plant in water,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0257,Can I pay for gas at automated pumps with this card?,CARDS,card_acceptance,synthetic_banking77_test
+NT0258,Where is the currency exchange feature located in the app?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0259,How do I get a refund for a transaction that was charged twice?,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0260,How fast are SEPA transfers compared to SWIFT transfers?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0261,Do international ATMs work with my card?,CASH,atm_support,synthetic_banking77_test
+NT0262,Is contactless mobile payment via Apple Pay or Google Pay available?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0263,Is there an ATM locator inside your app?,CASH,atm_support,synthetic_banking77_test
+NT0264,I spotted an unfamiliar card payment on my statement today.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0265,Are corporate card top-ups subject to a surcharge?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0266,how do i fix a leaky kitchen faucet,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0267,How do I report that my ordered card never arrived?,CARDS,card_arrival,synthetic_banking77_test
+NT0268,Why are you asking me to prove where my money came from?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0269,How long do international transfers typically stay pending?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0270,Are US residents allowed to open an account right now?,ACCOUNT,country_support,synthetic_banking77_test
+NT0271,play some relaxing jazz music for studying,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0272,Do you accept paper cheques to top up my balance?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0273,I forgot my app login passcode and can't get in.,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0274,Did my transfer trigger a security block and get declined?,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0275,How can I deposit funds from my other bank via wire transfer?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0276,"My card got stuck inside a bank ATM, can you get it back for me?",CASH,card_swallowed,synthetic_banking77_test
+NT0277,Can I top up my balance using Apple Pay?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0278,Can my employer pay my wages into this account?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0279,who won the world series in 1998,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0280,Is there a fee for using my card on weekends or overseas?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0281,How do I turn off automatic top-ups on my account?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0282,Walk me through transferring cash into my account.,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0283,Still waiting on my card in the mail—can you check its status?,CARDS,card_arrival,synthetic_banking77_test
+NT0284,give me tips for sleeping better on long flights,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0285,Where in the app do I upload my ID and selfie?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0286,"My recipient is waiting, why is the transfer still pending?",TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0287,Where in the app can I order a physical card to be mailed to me?,CARDS,order_physical_card,synthetic_banking77_test
+NT0288,I was overcharged on a foreign purchase because of a faulty exchange rate.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0289,"I'm trying to set up Apple Pay on my Apple Watch, is it supported?",CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0290,Which world currencies can I hold in my account?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0291,"The merchant confirmed they issued my refund 5 days ago, where is the money?",CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0292,how do i tie a windsor knot on a necktie,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0293,How do I change the payment card used for automatic top-ups?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0294,How do I file a refund claim for an item that never arrived?,CHARGES,request_refund,synthetic_banking77_test
+NT0295,Can I request a Visa card specifically when ordering?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0296,My balance didn't change after I deposited a cheque.,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0297,"I entered the right PIN, so why was my cash withdrawal declined?",CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0298,what are the ingredients in a classic mojito,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0299,How many active cards am I allowed to have at once?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0300,I want to request a refund for a purchase I made with my card.,CHARGES,request_refund,synthetic_banking77_test
+NT0301,What exchange rate do you use for currency conversions?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0302,What types of recipients are restricted from receiving transfers?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0303,My top-up transaction was reverted without any explanation.,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0304,How long does it take to unblock a card PIN?,CARDS,pin_blocked,synthetic_banking77_test
+NT0305,I see a cash withdrawal from last night that wasn't me.,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0306,My account is restricted until I verify my source of funds—what qualifies?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0307,My statement doesn't show the refund I received from the hotel.,CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0308,"I no longer need this account, walk me through closing it.",ACCOUNT,terminate_account,synthetic_banking77_test
+NT0309,Do I need to order a replacement because the cash machine kept my card?,CASH,card_swallowed,synthetic_banking77_test
+NT0310,I moved money over via bank transfer and the balance still says zero.,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0311,"Please freeze my account, my iPhone was stolen tonight.",FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0312,"The card arrived today, how do I attach it to my user profile?",CARDS,card_linking,synthetic_banking77_test
+NT0313,How do I create a standard virtual card in the app?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0314,Why isn't my physical card working at stores today?,CARDS,card_not_working,synthetic_banking77_test
+NT0315,How long does it normally take for a pending top-up to complete?,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0316,Where is the 'forgot passcode' option to recover my account?,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0317,Please halt the transfer I submitted five minutes ago.,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0318,Is there a fee for ordering an extra physical card?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0319,Can my 16-year-old son get his own card under my account?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0320,It's been past the estimated time and my recipient still has no money.,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0321,What is the estimated delivery timeframe for a replacement card?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0322,Do I need to visit a specific ATM to unblock my PIN?,CARDS,pin_blocked,synthetic_banking77_test
+NT0323,There's a card charge on my account that I definitely didn't make.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0324,Show me how to move money into my account from an outside bank.,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0325,I paid in a check three days ago and my balance hasn't budged.,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0326,Where in the app can I create a disposable card for online shopping?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0327,Can I schedule an automatic top-up every month?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0328,Where can I view my card's PIN in the app?,CARDS,get_physical_card,synthetic_banking77_test
+NT0329,give me three fun facts about octopuses,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0330,Explain the fee charged on my recent currency exchange.,CHARGES,exchange_charge,synthetic_banking77_test
+NT0331,can you recommend a good pasta recipe for dinner tonight,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0332,who wrote the novel pride and prejudice,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0333,Should I cancel my card if an ATM pulled it in and didn't return it?,CASH,card_swallowed,synthetic_banking77_test
+NT0334,I noticed a fee deducted from my international transfer—how much is it?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0335,What is the minimum age requirement for signing up?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0336,How do I dispute and cancel an unrecognized direct debit payment?,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0337,How do I add money to my account using a debit or credit card?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0338,Why didn't I get the interbank rate when I withdrew foreign currency?,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0339,Is this card accepted at hotels and car rental agencies?,CARDS,card_acceptance,synthetic_banking77_test
+NT0340,Did I hit a daily ATM withdrawal limit? My request was declined.,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0341,Why won't websites accept my virtual card?,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0342,Is there an auto-reload feature so I never run out of funds?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0343,How do I request a spare debit card in the app?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0344,I misplaced my card—should I freeze it temporarily or cancel it?,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0345,Why did my top-up fail when I tried adding money just now?,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0346,I tried loading funds into my account and received an error message.,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0347,My disposable virtual card failed at checkout—what happened?,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0348,Where can I withdraw cash using my physical card?,CASH,atm_support,synthetic_banking77_test
+NT0349,The system blocks me every time I try to send money to this IBAN.,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0350,what are the seven wonders of the ancient world,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0351,Can I use my driver's license instead of a passport for verification?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0352,Why did your app deduct a fee when I pulled cash from a machine?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0353,How do I place an order for a physical card?,CARDS,order_physical_card,synthetic_banking77_test
+NT0354,Do you accept American Express cards for adding funds?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0355,how many days until christmas day,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0356,Tap payments keep failing on my physical card.,CARDS,contactless_not_working,synthetic_banking77_test
+NT0357,what is a good workout routine for beginners at home,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0358,My app shows an ATM withdrawal I never made!,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0359,Can I save my debit card in the app for quicker top-ups?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0360,The app says transfers to this beneficiary are not permitted.,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0361,How do I dispute an ATM dispensing the wrong cash amount?,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0362,My debit card isn't working at all—please help!,CARDS,card_not_working,synthetic_banking77_test
+NT0363,Where do I find the instructions to transfer money into my account?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0364,what is the difference between espresso and drip coffee,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0365,My contactless payment failed at the subway turnstile today.,CARDS,contactless_not_working,synthetic_banking77_test
+NT0366,Will I be billed any fee if I send money from my bank to top up?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0367,"I requested $100 from the ATM, but it only dispensed $60!",CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0368,Do you add a commission when converting between currencies?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0369,Think a family member used my card without asking—what should I do?,FRAUD,compromised_card,synthetic_banking77_test
+NT0370,Can you check the FX rate used for my international card transaction?,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0371,What steps are involved in verifying my account?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0372,My debit card is expiring soon—what do I need to do?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0373,How do I create a new app passcode when I don't know the old one?,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0374,Why do you need a selfie and ID before I can unlock full features?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0375,My fingerprint login stopped working and I forgot my backup passcode.,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0376,what is the capital city of kazakhstan,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0377,The exchange rate on my overseas purchase doesn't match the market rate.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0378,I tried transferring money to pay a bill and got a failure notice.,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0379,What happens if I choose not to verify my identity?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0380,Still waiting for my balance to reflect a cash deposit I made.,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0381,Why was my card declined at the grocery store when I have plenty of money?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0382,I want to swap some Dollars for Euros—how do I do that here?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0383,who invented the telephone,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0384,Can you explain why my recent card purchase was declined at the terminal?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0385,Is there a limit on how much money I can receive via bank transfer?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0386,Where do I tap to load funds via Visa or Mastercard?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0387,The merchant canceled/reverted my card payment—do I owe them money?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0388,Are SEPA bank transfer top-ups completely free?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0389,Do exchange rates fluctuate on weekends when markets are closed?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0390,What do I need to verify my identity when resetting a forgotten passcode?,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0391,Do you charge fees for making regular card payments?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0392,How do I generate a single-use disposable virtual card?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0393,I want to buy from an unfamiliar site using a disposable virtual card—how?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0394,Walk me through verifying my debit card for top-ups.,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0395,Can I use a property sale contract to verify my source of funds?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0396,Walk me through topping up my balance with my bank card.,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0397,set an alarm for 6:30 am tomorrow morning,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0398,There is a duplicate charge on my card from yesterday—please fix it.,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0399,Where can I check your live FX rates in the app?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0400,When will my balance go back up from a pending ATM withdrawal?,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0401,I tried funding my account and now the top-up status is reverted.,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0402,how do i reset my wifi router,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0403,Do transfers process over the weekend or only on weekdays?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0404,Can I create multiple disposable cards at the same time?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0405,Help me unlock my PIN so I can use my card again.,CARDS,pin_blocked,synthetic_banking77_test
+NT0406,"I deposited cash earlier today, why isn't it reflected in my balance?",TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0407,I entered the wrong PIN three times and now my card PIN is blocked.,CARDS,pin_blocked,synthetic_banking77_test
+NT0408,How long does it take for my identity check to be approved?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0409,How long do pending card authorizations stay on my account?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0410,explain photosynthesis like i am ten years old,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0411,How do I verify my card so my top-up limit gets lifted?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0412,I'm having trouble passing the KYC identity check—can you help?,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0413,How many business days before a processed refund shows up in my app?,CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0414,what does the latin phrase 'carpe diem' mean,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0415,Is my card widely accepted across Europe and North America?,CARDS,card_acceptance,synthetic_banking77_test
+NT0416,I was debited for $80 at an ATM that only handed out $40.,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0417,I want a backup card to keep in my travel bag—how do I get a spare?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0418,How many days does standard card delivery take?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0419,When will my transfer reach the destination bank if I send it tonight?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0420,"I have sufficient balance, why was my transfer declined?",TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0421,Why is there an unexplained extra charge on my monthly statement?,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0422,what is the currency used in south korea,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0423,What causes a transfer to fail immediately after submitting?,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0424,What is the typical delivery time for an international wire transfer?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0425,I only have a virtual card—how do I request a plastic card?,CARDS,order_physical_card,synthetic_banking77_test
+NT0426,Is topping up by card instant?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0427,Is it possible to recall a transfer that is still pending?,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0428,"If someone steals my phone, can they change my PIN or transfer money?",FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0429,Does the PIN arrive in a separate letter from the physical card?,CARDS,get_physical_card,synthetic_banking77_test
+NT0430,can you summarize the plot of inception,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0431,How can I view today's currency exchange rates?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0432,who is the lead singer of coldplay,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0433,Can I see my card PIN on my phone right now?,CARDS,get_physical_card,synthetic_banking77_test
+NT0434,who was the first person to walk on the moon,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0435,Is there a minimum top-up amount required?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0436,What's the procedure when an ATM retains your physical card?,CASH,card_swallowed,synthetic_banking77_test
+NT0437,"I didn't take any money out of an ATM today, why is there a withdrawal listed?",FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0438,What do I do when an ATM gives me less cash than I asked for?,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0439,Will a payslip or tax return work for the source of funds check?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0440,Please stop this fraudulent direct debit and refund my money.,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0441,My balance dropped due to an ATM cash withdrawal I didn't authorize.,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0442,give me ideas for a weekend road trip in california,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0443,Neither online nor in-person purchases are going through on my card.,CARDS,card_not_working,synthetic_banking77_test
+NT0444,I accidentally locked my PIN—can I still use contactless or online pay?,CARDS,pin_blocked,synthetic_banking77_test
+NT0445,Do you offer the interbank exchange rate?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0446,Is there a maximum amount I can pay with one disposable card?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0447,How much does it cost to load money using a Visa credit card?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0448,recommend a board game for four players,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0449,I think I was overcharged due to an erroneous exchange rate at the ATM.,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0450,"The app says the transfer is complete, so why hasn't the recipient received it?",TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0451,"I wired money from my bank yesterday, why hasn't my balance increased?",TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0452,How is my ID data protected once I complete verification?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0453,recommend a podcast about true crime,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0454,Why won't you let me add this payee for a bank transfer?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0455,Can you help me set up automatic funding from my linked debit card?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0456,My transfer status says 'failed'—please help me complete it.,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0457,What age must someone be to qualify for a personal account?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0458,Check if my Maestro card is supported for funding my account.,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0459,How soon before the expiration date can I order a replacement card?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0460,Which debit and credit cards can I use to top up my account?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0461,Is ATM cash withdrawal disabled in my card settings?,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0462,"My new debit card arrived today, how do I turn it on?",CARDS,activate_my_card,synthetic_banking77_test
+NT0463,what is the difference between a crocodile and an alligator,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0464,What's the easiest way to move funds from my external bank to my balance?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0465,There is an unauthorized cash withdrawal on my account history.,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0466,translate 'where is the train station' into spanish,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0467,What are your fees for SWIFT and cross-border transfers?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0468,How long until a bank transfer reflects in my available balance?,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0469,Can I order another physical card without canceling my existing one?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0470,Is my card PIN sent by post or shown inside the app?,CARDS,get_physical_card,synthetic_banking77_test
+NT0471,give me five gift ideas for my dad's 60th birthday,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0472,Walk me through linking my physical card to my digital wallet/app.,CARDS,card_linking,synthetic_banking77_test
+NT0473,Why do some card payments have an additional charge added?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0474,How many days will it take for money sent from the UK to arrive?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0475,what is the speed of light in meters per second,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0476,"I just got my physical card in the mail, what steps are needed to enable it?",CARDS,activate_my_card,synthetic_banking77_test
+NT0477,what are the rules of cricket explained simply,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0478,What are the common reasons a top-up fails?,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0479,Why did my international transfer fail?,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0480,Can I keep balances in multiple currencies at once?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0481,Do you allow teenagers under 18 to hold a card?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0482,I bought something in Euros and the exchange rate applied was incorrect.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0483,"Where can I view my virtual card number, expiry, and CVV?",CARDS,getting_virtual_card,synthetic_banking77_test
+NT0484,Can someone manually review my documents since automated verification failed?,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0485,What should I do if the app says it's unable to verify my identity?,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0486,"Everyone else got theirs in a few days, why is my card taking so long?",CARDS,card_arrival,synthetic_banking77_test
+NT0487,who directed the movie pulp fiction,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0488,convert 75 degrees fahrenheit to celsius,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0489,What countries do you ship cards and provide accounts to?,ACCOUNT,country_support,synthetic_banking77_test
+NT0490,How do I order my first physical debit card?,CARDS,order_physical_card,synthetic_banking77_test
+NT0491,Is there a way to deposit a check using my phone camera?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0492,I see a random $1 fee on my statement—what is that for?,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0493,"I already received the goods, why was the card payment reverted?",CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0494,I'd like to request a physical card to be shipped to my address.,CARDS,order_physical_card,synthetic_banking77_test
+NT0495,Is it possible to set an auto-exchange target rate in the app?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0496,Report an unrecognized cash machine withdrawal immediately.,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0497,Why did I lose a small amount when funding my account by wire transfer?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0498,How many transactions does a disposable card allow before expiring?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0499,Where can I use my card to pay for things?,CARDS,card_acceptance,synthetic_banking77_test
+NT0500,How can I change my surname on my account after getting married?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0501,There is a surcharge attached to my recent card purchase—what is it?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0502,Are international ATM withdrawals subject to a percentage fee?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0503,How long until a failed ATM withdrawal stops showing as pending?,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0504,What's the quickest way to activate a brand new card?,CARDS,activate_my_card,synthetic_banking77_test
+NT0505,Walk me through changing my personal information.,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0506,How do we track down a missing transfer that hasn't arrived?,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0507,Show me the steps to top up my account using a card.,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0508,Why hasn't my international transfer landed in the recipient's account?,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0509,what are the best houseplants for low light apartments,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0510,Can you replace my card? I'm worried its details were compromised.,FRAUD,compromised_card,synthetic_banking77_test
+NT0511,how do i change a flat tire on a honda civic,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0512,"My bank says there's no block, so why is my top-up failing here?",TOPUPS,top_up_failed,synthetic_banking77_test
+NT0513,Why am I seeing an extra line-item charge on my account?,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0514,Are domestic bank transfer top-ups free of charge?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0515,"My app says the card was dispatched, but I haven't received it.",CARDS,card_arrival,synthetic_banking77_test
+NT0516,Do I need to upload documents to change my legal name?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0517,Do you offer junior or teen banking accounts for minors?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0518,"Tap-to-pay isn't working on my card, though inserting the chip works.",CARDS,contactless_not_working,synthetic_banking77_test
+NT0519,Where is the money I transferred to my landlord? They say nothing arrived.,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0520,Are there limits on how much auto top-up can add per week?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0521,Is there a phone number or app menu to activate my newly delivered card?,CARDS,activate_my_card,synthetic_banking77_test
+NT0522,I have cash in hand—how do I get it onto my card?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0523,Why does the terminal say 'transaction declined' when I use my card?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0524,When do transfer fees apply?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0525,Why was I charged a fee for sending a bank transfer?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0526,Why didn't my balance update right after I transferred money in?,TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0527,I tried paying online and the card was declined immediately.,CARDS,declined_card_payment,synthetic_banking77_test
+NT0528,My card was refused at a restaurant tonight—what happened?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0529,Are there hidden transaction fees when paying by debit card?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0530,How much does it cost to exchange USD to EUR?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0531,A strange direct debit came out of my account this morning.,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0532,what is the tallest mountain in africa,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0533,Why won't the app let my transfer go through?,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0534,how long does it take to drive from los angeles to san francisco,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0535,how do i remove a red wine stain from a white shirt,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0536,Do intermediary banks charge fees when I top up via SWIFT?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0537,The rate I got when paying in USD was much lower than advertised.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0538,My transfer failed and the money bounced back—why?,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0539,"My bank shows the transfer succeeded, yet my app balance is unchanged.",TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0540,"Help, I've been double-charged by a retailer!",CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0541,Why is there a charge from a store I've never visited?,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0542,I want a real card I can carry in my wallet—how do I get one?,CARDS,order_physical_card,synthetic_banking77_test
+NT0543,Why do you ask for personal ID documents when signing up?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0544,The ATM refused my cash withdrawal even though I have funds.,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0545,Will my recurring payments break when my current card expires?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0546,Can I pick a specific delivery date for my card?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0547,Can you check why my virtual card keeps getting rejected?,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0548,Help—I can't complete any transactions with my virtual card.,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0549,How much does it cost to top up via an international bank transfer?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0550,What caused my transfer to be refused by the system?,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0551,Can I use my card internationally while traveling abroad?,CARDS,card_acceptance,synthetic_banking77_test
+NT0552,Can I change my PIN directly inside the mobile app?,CARDS,change_pin,synthetic_banking77_test
+NT0553,Please delete my account and all my personal data.,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0554,Where is the option to close my account in the app settings?,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0555,Why was I charged an extra fee when I paid with my card?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0556,My bank transfer failed to go through—what happened?,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0557,Can I set up a youth account for my kids?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0558,I think a wrong exchange rate was applied to my purchase in Japan.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0559,Walk me through getting a virtual card in the mobile app.,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0560,Which FX rate benchmark does your app rely on?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0561,My online order payment is stuck in pending status.,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0562,"I made a duplicate transfer by mistake, how do I cancel one?",TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0563,My payee hasn't seen the funds yet—can you check the status?,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0564,I believe my card has been skimmed at an ATM.,FRAUD,compromised_card,synthetic_banking77_test
+NT0565,Why does my statement say I withdrew $200 when I haven't been near an ATM?,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0566,Where is the cancel button for a scheduled transfer?,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0567,Why was my outgoing bank transfer declined?,TRANSFERS,declined_transfer,synthetic_banking77_test
+NT0568,how many calories are in a medium avocado,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0569,Why did my card payment get reversed automatically?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0570,Can you track the delivery of my card? Nothing is in my mailbox.,CARDS,card_arrival,synthetic_banking77_test
+NT0571,I can't remember the PIN/passcode to open the mobile app.,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0572,The cash machine short-changed me by 20 pounds—how do I get it back?,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0573,A store payment from last week got reversed—what happened?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0574,Do I need 3D Secure verification to top up with my card?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0575,Why did I get a worse exchange rate when I paid by card abroad?,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0576,"The cash machine timed out, why is the amount still pending?",CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0577,how do i bake sourdough bread from scratch,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0578,I think my card fell out of my pocket on the train.,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0579,How long should I wait before worrying about a transfer's arrival?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0580,Why is an ATM transaction pending when I never got the money?,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0581,Why did my card get declined on a small coffee purchase?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0582,I need to report an unrecognized card transaction right away.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0583,There's an additional charge listed on my statement that makes no sense.,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0584,An ATM retained my debit card—what should I do now?,CASH,card_swallowed,synthetic_banking77_test
+NT0585,"I have a new phone number, where do I edit it in the app?",ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0586,When will I receive the PIN for my physical card?,CARDS,get_physical_card,synthetic_banking77_test
+NT0587,Why am I blocked from sending money to this recipient?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0588,My card is missing—can you lock it immediately so nobody can use it?,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0589,Can I add money using a foreign Visa or Mastercard?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0590,Can I verify my identity using a residence permit or national ID?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0591,Why can't I pull out cash from this ATM today?,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0592,I didn't expect a fee on my bank transfer—can you explain it?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0593,The ATM ate my card and won't give it back!,CASH,card_swallowed,synthetic_banking77_test
+NT0594,Why did a card payment cost more than the receipt amount?,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0595,How do I link an existing physical card to my account?,CARDS,card_linking,synthetic_banking77_test
+NT0596,How do I dispute a purchase to get a refund?,CHARGES,request_refund,synthetic_banking77_test
+NT0597,Do I have to visit an ATM to change my card PIN?,CARDS,change_pin,synthetic_banking77_test
+NT0598,Can I top up using a prepaid card or business credit card?,CARDS,supported_cards_and_currencies,synthetic_banking77_test
+NT0599,I took out Euros from an ATM and the conversion rate looks incorrect.,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0600,How old do you have to be to open an account with you?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0601,Why hasn't my transfer completed yet? All recipient details are right.,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0602,"The machine kept my card at the end of my transaction, please help.",CASH,card_swallowed,synthetic_banking77_test
+NT0603,Why won't the system verify my driver's license?,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0604,Does my card work at Mastercard or Visa ATMs worldwide?,CASH,atm_support,synthetic_banking77_test
+NT0605,I'd like to cancel my account right away.,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0606,How do I find a nearby cash point that supports my card?,CASH,atm_support,synthetic_banking77_test
+NT0607,My card was charged for an online order I never placed.,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0608,Why was I charged a fee for taking cash out of an ATM?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0609,What counts as valid documentation for source of funds verification?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0610,can you help me write a cover letter for a marketing job,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0611,what is the largest ocean on earth,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0612,How long does it take for a cheque deposit to update my account balance?,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0613,I'm concerned someone has unauthorized access to my card credentials.,FRAUD,compromised_card,synthetic_banking77_test
+NT0614,Is transferring money into my account instant?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0615,The exchange rate I got when withdrawing cash abroad was terrible and wrong.,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0616,Can I convert my GBP balance into AUD before my trip?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0617,Why is the app asking for a 4-digit verification code for my top-up?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0618,Someone withdrew cash from my account in another city—freeze my card!,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0619,Why did transferring money to my friend cost an extra fee?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0620,Are top-up limits higher for newly verified accounts?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0621,I've tried three different terminals and my card won't process.,CARDS,card_not_working,synthetic_banking77_test
+NT0622,How do I dispute a fraudulent card charge I never authorized?,FRAUD,card_payment_not_recognised,synthetic_banking77_test
+NT0623,Can someone pay a cheque into my account?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0624,Do I need to check my bank statement for a small verification code?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0625,Where do I find the verification code to confirm my top-up card?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0626,Explain why banks and apps have to run KYC identity checks.,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0627,How do your exchange rates compare to standard bank rates?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0628,"My balance shows a $200 withdrawal, but the machine only dispensed $150.",CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0629,I moved to a new house—how do I update my home address?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0630,What is the current rate for converting Euros to British Pounds?,CHARGES,exchange_rate,synthetic_banking77_test
+NT0631,"My bank already debited the top-up, why is it still pending here?",TOPUPS,pending_top_up,synthetic_banking77_test
+NT0632,The merchant refuses to refund me for a defective product—can you help?,CHARGES,request_refund,synthetic_banking77_test
+NT0633,I see two identical transactions for the same amount on my statement.,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0634,Are accounts restricted to users 18 and older?,ACCOUNT,age_limit,synthetic_banking77_test
+NT0635,Why does my transfer keep failing every time I try to send it?,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0636,I noticed a small unexplained deduction on my statement today.,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0637,Where do I configure recurring top-ups in the app?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0638,When will the funds from my cash deposit become available?,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0639,Where do I retrieve the PIN for my new physical debit card?,CARDS,get_physical_card,synthetic_banking77_test
+NT0640,How do I request a new card ahead of my expiration date?,CARDS,card_about_to_expire,synthetic_banking77_test
+NT0641,Do you issue Mastercards in my country?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0642,how do i make cold brew coffee at home,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0643,I got billed a fee on my cash withdrawal—thought withdrawals were free?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0644,Why did a completed card purchase revert into my account?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0645,"I tried swiping and inserting my chip, and the card just won't work.",CARDS,card_not_working,synthetic_banking77_test
+NT0646,"I can't remember my PIN, how do I view it in the app?",CARDS,get_physical_card,synthetic_banking77_test
+NT0647,I'm stuck on the identity verification screen and can't move forward.,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0648,Where are my bank account details for incoming transfers?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0649,Can I update my email address in my account profile?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0650,how do i get rid of fruit flies in the kitchen,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0651,Does it matter whether I get Visa or Mastercard for international travel?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0652,I noticed a small extra fee on a card transaction at a shop.,CHARGES,card_payment_fee_charged,synthetic_banking77_test
+NT0653,Where do I report a lost or stolen card in the app?,FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0654,Why was my transfer to a brokerage account rejected as not allowed?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0655,How long does the source of funds review take after I upload bank statements?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0656,How do I share my account number and sort code to get paid?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0657,What happened to the money I added? The top-up says reverted.,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0658,How long does international shipping take for physical cards?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0659,How much money am I allowed to add to my account per year?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0660,I added money via card and it says pending—when can I spend it?,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0661,recommend a beginner guitar song to learn,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0662,Is identity verification legally required by financial regulators?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0663,What are the shipping times for standard vs express card delivery?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0664,My PIN got locked at the ATM—what do I do to reset it?,CARDS,pin_blocked,synthetic_banking77_test
+NT0665,Can I mail a cheque to add funds to my balance?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0666,"I need to add funds urgently, why won't the top-up succeed?",TOPUPS,top_up_failed,synthetic_banking77_test
+NT0667,Do you charge a fee when I convert currency in the app?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0668,Can you check why a refund hasn't hit my account after a week?,CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0669,What's wrong with my card? It fails every time I use it.,CARDS,card_not_working,synthetic_banking77_test
+NT0670,what is the population of brazil right now,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0671,How do I transfer money from my main bank account into this one?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0672,Why won't the cash point let me withdraw money?,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0673,The app keeps rejecting my passport photo during identity verification!,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0674,Are there specific ATM networks I should look for?,CASH,atm_support,synthetic_banking77_test
+NT0675,The terminal glitched and billed my card twice for my groceries.,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0676,I'm worried my card got lost in the post because it hasn't shown up.,CARDS,card_arrival,synthetic_banking77_test
+NT0677,I'm relocating to Germany—is my country supported?,ACCOUNT,country_support,synthetic_banking77_test
+NT0678,Why did taking out $50 cost me an extra $2 fee?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0679,How fast does money appear when topping up by card?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0680,Are there certain businesses or accounts I'm not allowed to transfer to?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0681,Please help me permanently deactivate and close my account.,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0682,"Every time I try to add money, the top-up fails immediately.",TOPUPS,top_up_failed,synthetic_banking77_test
+NT0683,What does it mean when a card transaction says 'pending'?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0684,"I was promised a refund last week, yet it still hasn't appeared in my account.",CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0685,Can I abort a wire transfer before it reaches the recipient?,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0686,Please walk me through activating my replacement card.,CARDS,activate_my_card,synthetic_banking77_test
+NT0687,how many planets are in our solar system,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0688,I have a card in hand but don't see it listed under my cards.,CARDS,card_linking,synthetic_banking77_test
+NT0689,"Someone stole my purse with my card in it, what should I do?",FRAUD,lost_or_stolen_card,synthetic_banking77_test
+NT0690,The ATM froze and didn't eject my card—how do I secure my account?,CASH,card_swallowed,synthetic_banking77_test
+NT0691,Can you undo a transfer if I entered the wrong account number?,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0692,"Do you support local currency accounts for USD, GBP, and EUR?",CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0693,how long should i boil eggs for soft boiled,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0694,I tried getting $100 out of the cash machine and it declined my card.,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0695,How do I get a transfer confirmation receipt to show my recipient's bank?,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0696,"The transfer left my external bank account this morning, where is it?",TRANSFERS,balance_not_updated_after_bank_transfer,synthetic_banking77_test
+NT0697,Do you provide both Mastercard and Visa options?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0698,tell me a funny joke about penguins,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0699,How is the exchange rate calculated for foreign card payments? Mine looks wrong.,CHARGES,card_payment_wrong_exchange_rate,synthetic_banking77_test
+NT0700,Why hasn't my payment finished processing yet?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0701,Can you check why my purchase at Amazon was declined?,CARDS,declined_card_payment,synthetic_banking77_test
+NT0702,Where do I submit a refund request in the app?,CHARGES,request_refund,synthetic_banking77_test
+NT0703,Is there a minimum deposit required before I can order a physical card?,CARDS,order_physical_card,synthetic_banking77_test
+NT0704,give me a quick 15 minute dinner idea with chicken,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0705,recommend a good book about ancient roman history,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0706,Why was I charged a fee for swapping GBP to USD?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0707,I never authorized this subscription direct debit—help me dispute it.,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0708,Why can't I add my virtual card to Apple Pay?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0709,What are the standard processing timeframes for bank transfers?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0710,Why was I charged a percentage fee when I topped up using my credit card?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0711,Can you send me a physical card so I can withdraw cash at ATMs?,CARDS,order_physical_card,synthetic_banking77_test
+NT0712,Is there an option in card settings to remove a PIN block?,CARDS,pin_blocked,synthetic_banking77_test
+NT0713,How can I get my money back for a canceled flight?,CHARGES,request_refund,synthetic_banking77_test
+NT0714,I see a pending cash withdrawal in the app—will it automatically revert?,CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0715,What does 'pending' mean on a bank transfer I initiated?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0716,Please explain what you need for verifying the origin of my funds.,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0717,"I have enough funds, so why did my card payment fail?",CARDS,declined_card_payment,synthetic_banking77_test
+NT0718,Did I exceed my free ATM withdrawal limit and get charged?,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0719,"I need to send this money urgently, why is the transfer failing?",TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0720,How do I unblock my PIN after too many failed attempts at the store?,CARDS,pin_blocked,synthetic_banking77_test
+NT0721,Who do I contact when an ATM doesn't give the full withdrawal amount?,CASH,wrong_amount_of_cash_received,synthetic_banking77_test
+NT0722,I have a hotel hold still showing as pending—when does it release?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0723,My top-up showed up briefly and then got canceled/reverted.,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0724,Are domestic transfers processed same-day or next business day?,TRANSFERS,transfer_timing,synthetic_banking77_test
+NT0725,Can you check if there's an issue with my card? It stopped working.,CARDS,card_not_working,synthetic_banking77_test
+NT0726,Does your card work with Google Wallet on Android phones?,CARDS,apple_pay_or_google_pay,synthetic_banking77_test
+NT0727,Nothing has come through for the refund the merchant processed for me.,CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0728,My ATM withdrawal got rejected—can you check what went wrong?,CASH,declined_cash_withdrawal,synthetic_banking77_test
+NT0729,Is there a spending cap on single-use disposable cards?,CARDS,disposable_card_limits,synthetic_banking77_test
+NT0730,I see an unexpected fee linked to my ATM withdrawal yesterday.,CHARGES,cash_withdrawal_charge,synthetic_banking77_test
+NT0731,Does ordering a physical card cost anything?,CARDS,order_physical_card,synthetic_banking77_test
+NT0732,"Tell me if your cards are Visa, Mastercard, or both.",CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0733,what are the best sci-fi movies on netflix right now,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0734,I didn't receive any code on my statement to verify my top-up.,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0735,What details do I give someone so they can transfer money to me?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0736,what is the chemical symbol for gold,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0737,Is there a cost for topping up my account using SWIFT?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0738,I noticed a typo in my date of birth/name—how do I fix it?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0739,Why was my identity verification rejected?,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0740,Can I get a virtual debit card right away without waiting for mail?,CARDS,getting_virtual_card,synthetic_banking77_test
+NT0741,Are card top-ups free or is there a processing fee?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0742,how do you spell 'accommodation' correctly,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0743,How long does it take to completely close an account?,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0744,Can I choose whether I get a Visa or a Mastercard?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0745,I topped up my account an hour ago and it's still pending.,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0746,How do I complete identity verification on my new account?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0747,Why is the money deducted even though the card payment is still pending?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0748,What is the verification charge on my bank statement for my top-up?,TOPUPS,verify_top_up,synthetic_banking77_test
+NT0749,Are domestic transfers free or do they cost money?,CHARGES,transfer_fee_charged,synthetic_banking77_test
+NT0750,Why hasn't my replacement card been delivered yet?,CARDS,card_arrival,synthetic_banking77_test
+NT0751,I entered my card on a sketchy website and want to secure my account.,FRAUD,compromised_card,synthetic_banking77_test
+NT0752,I sent money earlier today and it still says pending.,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0753,Can I link more than one card to the same account in the app?,CARDS,card_linking,synthetic_banking77_test
+NT0754,Why hasn't my top-up cleared into my available balance yet?,TOPUPS,pending_top_up,synthetic_banking77_test
+NT0755,I need to secure my banking profile because I lost my phone.,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0756,"I only bought one ticket, why are there two identical charges?",CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0757,Why did my friend get a Mastercard while mine is a Visa?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0758,how do i parallel park in a tight space,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0759,The camera won't scan my national ID card properly.,ACCOUNT,unable_to_verify_identity,synthetic_banking77_test
+NT0760,Why was money returned to my account as a reverted payment?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0761,My virtual card isn't working for my streaming subscription.,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0762,How can I set my account to top up automatically when my balance gets low?,TOPUPS,automatic_top_up,synthetic_banking77_test
+NT0763,Do you offer express shipping for faster card delivery?,CARDS,card_delivery_estimate,synthetic_banking77_test
+NT0764,I'd like to change my PIN for security reasons—how does that work?,CARDS,change_pin,synthetic_banking77_test
+NT0765,Are cash and cheque top-ups supported on your platform?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0766,what is the best way to prune rose bushes in spring,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0767,Why was my card payment suddenly reverted back to my balance?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0768,what year did the titanic sink,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0769,My transfer has been pending for two days—when will it go through?,TRANSFERS,pending_transfer,synthetic_banking77_test
+NT0770,Why did adding $100 by card cost me $101.50?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0771,what is a good substitute for buttermilk in pancakes,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0772,My card keeps getting declined even though my balance covers it.,CARDS,declined_card_payment,synthetic_banking77_test
+NT0773,What does 'reverted card payment' mean on my statement?,CHARGES,reverted_card_payment?,synthetic_banking77_test
+NT0774,What is the maximum number of physical cards per account?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0775,how do i clean stainless steel appliances without streaks,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0776,I topped up via card and it was reverted—when will my bank refund it?,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0777,Check the exchange rate used on my cash withdrawal in Mexico yesterday.,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0778,Can friends send money to my account from a regular bank?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0779,Can I access my account from a computer if my phone was stolen?,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0780,Do restaurants and supermarkets everywhere accept your card?,CARDS,card_acceptance,synthetic_banking77_test
+NT0781,How can I receive my monthly salary directly into this account?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0782,Check if there's an incoming wire fee for topping up.,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0783,Why did my account top-up get declined?,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0784,I'd like to order a spare card just in case I lose my main one.,CARDS,getting_spare_card,synthetic_banking77_test
+NT0785,I accidentally typed the wrong amount on a transfer—please reverse it!,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0786,"Someone stole my phone, can they access my money or virtual cards?",FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0787,"I tried taking out $40, the machine errored, and now it's pending.",CASH,pending_cash_withdrawal,synthetic_banking77_test
+NT0788,How many different fiat currencies are available on your platform?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0789,Is Indian Rupee or Singapore Dollar supported for holding?,CHARGES,fiat_currency_support,synthetic_banking77_test
+NT0790,"My virtual card worked yesterday, why is it failing today?",CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0791,"My daughter is 17, can she register for an account by herself?",ACCOUNT,age_limit,synthetic_banking77_test
+NT0792,Where do I go to edit my residential address on file?,ACCOUNT,edit_personal_details,synthetic_banking77_test
+NT0793,My card top-up keeps getting rejected—what is wrong?,TOPUPS,top_up_failed,synthetic_banking77_test
+NT0794,Is my physical card a Visa or a Mastercard?,CARDS,visa_or_mastercard,synthetic_banking77_test
+NT0795,Why was my virtual card declined when I tried paying online?,CARDS,virtual_card_not_working,synthetic_banking77_test
+NT0796,I sent money three days ago and the recipient still hasn't got it.,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0797,Where do I enter the card number to link it to my account?,CARDS,card_linking,synthetic_banking77_test
+NT0798,Can you clear or cancel a pending card payment for me?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0799,what is the boiling point of water at high altitude,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0800,How do I report an unauthorized direct debit mandate?,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0801,I want to close my account permanently—how do I do that?,ACCOUNT,terminate_account,synthetic_banking77_test
+NT0802,Is there a fee for topping up my account with a debit card?,CHARGES,top_up_by_card_charge,synthetic_banking77_test
+NT0803,How do I cancel a bank transfer I just initiated?,TRANSFERS,cancel_transfer,synthetic_banking77_test
+NT0804,Can I exchange currency 24/7 inside the application?,CHARGES,exchange_via_app,synthetic_banking77_test
+NT0805,Why am I required to upload my passport just to use this app?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0806,Does it take extra days for cheque deposits to clear into my balance?,TOPUPS,balance_not_updated_after_cheque_or_cash_deposit,synthetic_banking77_test
+NT0807,Can I initiate a bank transfer from my high-street bank to fund this account?,TRANSFERS,transfer_into_account,synthetic_banking77_test
+NT0808,I paid for a service I didn't receive and need a refund.,CHARGES,request_refund,synthetic_banking77_test
+NT0809,Can you check why I got such a poor exchange rate on my cash withdrawal?,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0810,Do I need a paid plan to access disposable virtual cards?,CARDS,get_disposable_virtual_card,synthetic_banking77_test
+NT0811,I'm trying to send funds to another account and it keeps erroring out.,TRANSFERS,failed_transfer,synthetic_banking77_test
+NT0812,What is this miscellaneous charge on my statement?,CHARGES,extra_charge_on_statement,synthetic_banking77_test
+NT0813,Can my friend in Spain register for an account?,ACCOUNT,country_support,synthetic_banking77_test
+NT0814,Do you allow users to hold two physical cards simultaneously?,CARDS,getting_spare_card,synthetic_banking77_test
+NT0815,Please investigate a fraudulent ATM withdrawal on my statement.,FRAUD,cash_withdrawal_not_recognised,synthetic_banking77_test
+NT0816,Is there an extra markup for exchanging currencies on weekends?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0817,Do the name and address on my profile have to match my ID exactly?,ACCOUNT,verify_my_identity,synthetic_banking77_test
+NT0818,how do i fold a fitted sheet neatly,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0819,What documents do I need to submit to verify my source of funds?,ACCOUNT,verify_source_of_funds,synthetic_banking77_test
+NT0820,Where in the mobile app do I go to activate my card?,CARDS,activate_my_card,synthetic_banking77_test
+NT0821,Why is my card payment still marked as pending after several days?,CHARGES,pending_card_payment,synthetic_banking77_test
+NT0822,"My card expires next month, will you send a new one automatically?",CARDS,card_about_to_expire,synthetic_banking77_test
+NT0823,Why did a company take money via direct debit without my mandate?,FRAUD,direct_debit_payment_not_recognised,synthetic_banking77_test
+NT0824,Are there any merchants or websites that don't accept this card?,CARDS,card_acceptance,synthetic_banking77_test
+NT0825,Can I transfer funds to a cryptocurrency exchange account?,TRANSFERS,beneficiary_not_allowed,synthetic_banking77_test
+NT0826,How can I add funds from my regular bank's debit card?,TOPUPS,topping_up_by_card,synthetic_banking77_test
+NT0827,Why hasn't my returned item credit posted to my balance yet?,CHARGES,Refund_not_showing_up,synthetic_banking77_test
+NT0828,My card stopped doing tap-and-go payments all of a sudden.,CARDS,contactless_not_working,synthetic_banking77_test
+NT0829,How do I reset my passcode if I can't remember it?,ACCOUNT,passcode_forgotten,synthetic_banking77_test
+NT0830,What is the maximum amount I can top up in a single day?,TOPUPS,top_up_limits,synthetic_banking77_test
+NT0831,remind me to buy milk and eggs after work,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0832,Why does the rate on my foreign cash withdrawal not match your app's rate?,CHARGES,wrong_exchange_rate_for_cash_withdrawal,synthetic_banking77_test
+NT0833,Can you unlock my card PIN inside the app?,CARDS,pin_blocked,synthetic_banking77_test
+NT0834,what time does target close on sundays,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0835,how many hours of sleep does an adult need,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0836,Why did the app prompt me to verify my identity again?,ACCOUNT,why_verify_identity,synthetic_banking77_test
+NT0837,Do you charge a fee when I add money via bank transfer?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0838,Do you support PayPoint or retail cash top-ups?,TOPUPS,top_up_by_cash_or_cheque,synthetic_banking77_test
+NT0839,what are the top tourist attractions in kyoto japan,OUT_OF_SCOPE,out_of_scope,synthetic_clinc150_oos_test
+NT0840,My phone was stolen and your banking app is installed on it!,FRAUD,lost_or_stolen_phone,synthetic_banking77_test
+NT0841,Is topping up by bank transfer cheaper than topping up by card?,CHARGES,top_up_by_bank_transfer_charge,synthetic_banking77_test
+NT0842,Can you remove the duplicate charge from my account?,CHARGES,transaction_charged_twice,synthetic_banking77_test
+NT0843,Can you explain why my account top-up got reversed?,TOPUPS,top_up_reverted,synthetic_banking77_test
+NT0844,Where in settings can I change my card's PIN code?,CARDS,change_pin,synthetic_banking77_test
+NT0845,"My card hits its expiry date at the end of the month, how do I renew it?",CARDS,card_about_to_expire,synthetic_banking77_test
+NT0846,Can you trace a transfer that hasn't reached the beneficiary yet?,TRANSFERS,transfer_not_received_by_recipient,synthetic_banking77_test
+NT0847,Walk me through requesting a chargeback or refund on a transaction.,CHARGES,request_refund,synthetic_banking77_test
+NT0848,Can I receive international wire transfers in USD or EUR?,TRANSFERS,receiving_money,synthetic_banking77_test
+NT0849,Is there a flat fee or percentage fee on currency exchanges?,CHARGES,exchange_charge,synthetic_banking77_test
+NT0850,Where is my new card? I ordered it ages ago.,CARDS,card_arrival,synthetic_banking77_test
