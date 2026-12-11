@@ -1,0 +1,10 @@
+id,gold_queue,predicted_queue,confidence,fraud_prob,text,cause_tag,review_note,reviewed_by
+A061,FRAUD,TRANSFERS,0.469018,0.108856,can you freeze my bank account,two_queues,Account-freeze/stop wording overlaps ACCOUNT/TRANSFERS intents in Banking77.,Aayush
+A068,FRAUD,ACCOUNT,0.663529,0.061636,please stop my account,two_queues,Account-freeze/stop wording overlaps ACCOUNT/TRANSFERS intents in Banking77.,Aayush
+A088,FRAUD,TRANSFERS,0.442348,0.056816,i need my bank account frozen,other,Out-of-domain phrasing reduced FRAUD queue probability below fraud_threshold.,Aayush
+A089,FRAUD,TRANSFERS,0.509375,0.094882,how do i freeze my bank account,two_queues,Account-freeze/stop wording overlaps ACCOUNT/TRANSFERS intents in Banking77.,Aayush
+A142,FRAUD,CARDS,0.457245,0.154234,i would like to report my american express card stolen,fraud_signal_missed,Explicit stolen/lost card phrasing did not clear fraud_threshold=0.42.,Aayush
+A282,FRAUD,CHARGES,0.46695,0.262503,i have a bogus transaction from amazon on my account,other,Out-of-domain phrasing reduced FRAUD queue probability below fraud_threshold.,Aayush
+A284,FRAUD,CHARGES,0.46695,0.262503,i have a crap transaction from guitar center on my account,other,Out-of-domain phrasing reduced FRAUD queue probability below fraud_threshold.,Aayush
+A287,FRAUD,CHARGES,0.46695,0.262503,i have a bs transaction from ebay on my account,other,Out-of-domain phrasing reduced FRAUD queue probability below fraud_threshold.,Aayush
+A298,FRAUD,CHARGES,0.46667,0.23435,i have a false charge on my account from mcdonald's,other,Out-of-domain phrasing reduced FRAUD queue probability below fraud_threshold.,Aayush

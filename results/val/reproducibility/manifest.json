@@ -1,0 +1,91 @@
+
+{
+  "project": "Indian Digital Bank Support Inbox Triage",
+  "purpose": "Reproducible common validation model comparison",
+  "evaluation_date": "2026-12-11",
+  "branch": "data_eval_owner_harsh",
+  "repository_commit_at_evaluation": "5d9d0002cd110487de45168c2f49939304ef3b3b",
+  "gold_dataset": {
+    "path": "data/splits/val.csv",
+    "rows": 2095,
+    "sha256": "4112290646DF77F7B2230D927221E5607FFBB0C56A2DC43155FA59A07776D182"
+  },
+  "scorer": {
+    "path": "client/accept.py",
+    "command": "python client/accept.py score",
+    "sha256": "6C124607DC34A672AA89E3ED0ACB3046E465B023EBAE58C5A16681CD877C0043"
+  },
+  "models": [
+    {
+      "name": "keyword",
+      "prediction_file": "results/val/keyword.csv",
+      "prediction_sha256": "9A64D33407E11B2FAB6BBCA70DEC3521C3CBD61581DF9B27F5828E73CF2480E5",
+      "prediction_last_changed_commit": "a4bdbc2f7ace5a24a956fcff622e722e485eebac",
+      "existing_score_json_commit_field": "029f799",
+      "fresh_score_file": "results/val/reproducibility/keyword_score.json",
+      "fresh_score_sha256": "EF99CCF4720D64DC6A34B1C3133C37D85189CDBC2E7D1D764C516D7DCB9307ED",
+      "metrics": {
+        "auto_routed": 1522,
+        "misroutes": 352,
+        "fraud_wrong_queue": 58,
+        "oos_auto_routed": 2,
+        "cost_per_1000": 65372.79
+      }
+    },
+    {
+      "name": "tfidf_logistic_regression",
+      "prediction_file": "results/val/baseline.csv",
+      "prediction_sha256": "386C70216B8DF2EF778177F5CF23DF2D2E8276C8BAB2A2DCD00992F5EAEC5A7A",
+      "prediction_last_changed_commit": "fbc2e4887f1ad8ad8cb84887e0e376c06d4a77a2",
+      "existing_score_json_commit_field": "fbc2e48",
+      "fresh_score_file": "results/val/reproducibility/tfidf_lr_score.json",
+      "fresh_score_sha256": "282C8E0D8C3E7E90BA30FDEC97F0F9D993B84CAD6404D190BC38229A693CB976",
+      "metrics": {
+        "auto_routed": 1554,
+        "misroutes": 16,
+        "fraud_wrong_queue": 0,
+        "oos_auto_routed": 5,
+        "cost_per_1000": 3404.3
+      }
+    },
+    {
+      "name": "mean_embedding",
+      "prediction_file": "results/val/mean_embedding_predictions.csv",
+      "prediction_sha256": "22E2E29924531AD96E6C03FE405C5789CE406CA48DB51D59A0DC1413E1C9B23C",
+      "prediction_last_changed_commit": "3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7",
+      "existing_score_json_commit_field": "a8dc2f5",
+      "fresh_score_file": "results/val/reproducibility/mean_embedding_score.json",
+      "fresh_score_sha256": "CFF62FB83C215A540F6D071099261AABFA41C042811EDED3B495339FA3DB0B9D",
+      "metrics": {
+        "auto_routed": 1590,
+        "misroutes": 21,
+        "fraud_wrong_queue": 1,
+        "oos_auto_routed": 9,
+        "cost_per_1000": 4248.21
+      }
+    },
+    {
+      "name": "bilstm",
+      "prediction_file": "results/val/bilstm_predictions.csv",
+      "prediction_sha256": "691822FB7A5FC191213512F3EB1394D569A1410A13A1F333CEC38DD26176F5D0",
+      "prediction_last_changed_commit": "3e81fdf4777156b6e9daa4d007fb4c9c44c7b3e7",
+      "existing_score_json_commit_field": "a8dc2f5",
+      "fresh_score_file": "results/val/reproducibility/bilstm_score.json",
+      "fresh_score_sha256": "D0708DD1A81AF9F51F6D0EF20BF3FFD40413F53D7301A6C098B779C32076AC17",
+      "metrics": {
+        "auto_routed": 1623,
+        "misroutes": 20,
+        "fraud_wrong_queue": 6,
+        "oos_auto_routed": 2,
+        "cost_per_1000": 8813.37
+      }
+    }
+  ],
+  "provenance_notes": [
+    "prediction_last_changed_commit identifies the latest Git commit touching each prediction file; it does not independently establish the model training commit.",
+    "existing_score_json_commit_field records the commit value embedded in the pre-existing scorer JSON.",
+    "Fresh scorer outputs were generated against the canonical validation dataset using the current client/accept.py.",
+    "Validation acceptance terms are diagnostic guides, not frozen-test acceptance verdicts.",
+    "No frozen-test data was used in this evaluation."
+  ]
+}

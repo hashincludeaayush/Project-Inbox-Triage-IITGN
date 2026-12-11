@@ -1,0 +1,17 @@
+threshold,fraud_threshold,all_pass,auto_share,mis_rate,fraud_missed,fraud_limit,oos_auto,oos_limit,cost_per_1000,auto,mis,humans,pass_fraud,pass_oos,pass_mis,pass_auto,pass_cost
+0.4,0.42,False,0.8482,0.0208,3,2,5,10,5391.89,1777,37,318,False,True,True,True,True
+0.42,0.42,False,0.8277,0.0185,3,2,5,10,5542.72,1734,32,361,False,True,True,True,True
+0.44,0.42,True,0.8148,0.0164,2,2,5,10,4666.35,1707,28,388,True,True,True,True,True
+0.46,0.42,True,0.8019,0.0137,1,2,5,10,3770.88,1680,23,415,True,True,True,True,True
+0.48,0.42,True,0.7862,0.0128,1,2,5,10,3921.72,1647,21,448,True,True,True,True,True
+0.5,0.42,True,0.7723,0.0117,1,2,4,10,4049.64,1618,19,477,True,True,True,True,True
+0.52,0.42,True,0.758,0.0107,1,2,4,10,4183.29,1588,17,507,True,True,True,True,True
+0.54,0.42,True,0.7408,0.0097,0,2,4,10,3396.66,1552,15,543,True,True,True,True,True
+0.56,0.42,True,0.7217,0.0099,0,2,4,10,3625.78,1512,15,583,True,True,True,True,True
+0.58,0.42,True,0.7041,0.0102,0,2,4,10,3837.71,1475,15,620,True,True,True,True,True
+0.6,0.42,False,0.6888,0.0097,0,2,4,10,4001.91,1443,14,652,True,True,True,False,True
+0.62,0.42,False,0.6726,0.0099,0,2,4,10,4196.66,1409,14,686,True,True,True,False,True
+0.64,0.42,False,0.6506,0.0095,0,2,4,10,4441.05,1363,13,732,True,True,True,False,True
+0.66,0.42,False,0.6291,0.0083,0,2,4,10,4660.62,1318,11,777,True,True,True,False,True
+0.68,0.42,False,0.6014,0.0071,0,2,2,10,4954.65,1260,9,835,True,True,True,False,True
+0.7,0.42,False,0.58,0.0074,0,2,2,10,5212.41,1215,9,880,True,True,True,False,True
