@@ -31,7 +31,7 @@ BASELINE_SCORE_PATH = VAL_DIR / "baseline.json"
 TRADEOFF_CHART_PATH = RESULTS_DIR / "baseline_tradeoff.png"
 
 # Error sheet path (exact header: id,text,gold_queue,predicted_queue,confidence,cause_tag,note,reviewer)
-ERROR_SHEET_PATH = ROOT_DIR / "docs" / "ERROR_SHEET.csv"
+ERROR_SHEET_PATH = ROOT_DIR / "docs" / "ERROR_SHEET_baseline.csv"
 ERROR_TOP_K = 30
 
 # Queues & fallback
@@ -72,5 +72,5 @@ LOGREG_PARAMS = {
 THRESHOLD_GRID = [round(0.40 + 0.02 * i, 2) for i in range(16)]  # 0.40 to 0.70
 
 # Selected operating point (update after inspecting baseline_sweep.csv)
-SELECTED_THRESHOLD = 0.54
+SELECTED_THRESHOLD = 0.44
 SELECTED_FRAUD_THRESHOLD = 0.42

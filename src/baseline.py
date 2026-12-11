@@ -247,7 +247,7 @@ def run_threshold_sweep(val_df, prob_df, thresholds, fraud_threshold=None):
 
 
 def export_error_sheet(val_df, pred_df, out_path, top_k=30):
-    """Populate docs/ERROR_SHEET.csv with top-K most confident auto-routed misroutes."""
+    """Populate docs/ERROR_SHEET_baseline.csv with top-K most confident auto-routed misroutes."""
     merged = val_df[["id", "text", "queue"]].rename(columns={"queue": "gold_queue"}).merge(
         pred_df[["id", "queue", "confidence"]].rename(columns={"queue": "predicted_queue"}),
         on="id",
@@ -257,14 +257,65 @@ def export_error_sheet(val_df, pred_df, out_path, top_k=30):
         & (merged["predicted_queue"] != merged["gold_queue"])
     ].copy()
     errors = errors.sort_values(by="confidence", ascending=False).head(top_k).reset_index(drop=True)
-    errors["cause_tag"] = ""
-    errors["note"] = ""
-    errors["reviewer"] = ""
+    annotation_columns = ["cause_tag", "note", "reviewer"]
+    if out_path.exists():
+        existing = pd.read_csv(out_path)
+        required_columns = {"id", "gold_queue", "predicted_queue", *annotation_columns}
+        missing_columns = required_columns - set(existing.columns)
+        if missing_columns:
+            raise ValueError(
+                f"Cannot preserve error-sheet annotations in {out_path}; missing "
+                f"columns: {', '.join(sorted(missing_columns))}"
+            )
+        if existing["id"].duplicated().any():
+            raise ValueError(f"Cannot preserve error-sheet annotations in {out_path}; duplicate IDs found")
+        has_annotations = (
+            existing[annotation_columns]
+            .fillna("")
+            .astype(str)
+            .apply(lambda column: column.str.strip().ne(""))
+            .any()
+            .any()
+        )
+        if has_annotations:
+            sample_columns = ["id", "gold_queue", "predicted_queue"]
+            old_sample = existing[sample_columns].astype(str).sort_values("id").reset_index(drop=True)
+            new_sample = errors[sample_columns].astype(str).sort_values("id").reset_index(drop=True)
+            if not old_sample.equals(new_sample):
+                raise ValueError(
+                    f"Refusing to overwrite reviewed error sheet {out_path} because the "
+                    "misroute sample changed; save the new sample to a separate file"
+                )
+        errors = errors.merge(
+            existing[["id", *annotation_columns]],
+            on="id",
+            how="left",
+            validate="many_to_one",
+        )
+        errors[annotation_columns] = errors[annotation_columns].fillna("")
+    else:
+        errors[annotation_columns] = ""
 
-    cols = ["id", "text", "gold_queue", "predicted_queue", "confidence", "cause_tag", "note", "reviewer"]
+    cols = ["id", "text", "gold_queue", "predicted_queue", "confidence", *annotation_columns]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     errors[cols].to_csv(out_path, index=False)
-    print(f"Wrote top {len(errors)} confident misroutes to {out_path} (ready for cause_tag & reviewer)")
+    print(f"Wrote top {len(errors)} confident misroutes to {out_path}")
+
+
+def load_prediction_csv(path):
+    """Load an explicit prediction file for error-sheet export."""
+    prediction_path = Path(path)
+    if not prediction_path.exists():
+        raise ValueError(f"--predictions file not found: {prediction_path}")
+
+    pred_df = pd.read_csv(prediction_path)
+    missing_columns = {"id", "queue", "confidence"} - set(pred_df.columns)
+    if missing_columns:
+        raise ValueError(
+            "--predictions must contain id,queue,confidence columns; missing "
+            f"{', '.join(sorted(missing_columns))}"
+        )
+    return pred_df
 
 
 def main():
@@ -273,7 +324,12 @@ def main():
     parser.add_argument("--val", default=str(VAL_SPLIT_PATH))
     parser.add_argument("--threshold", type=float, default=SELECTED_THRESHOLD)
     parser.add_argument("--fraud-threshold", type=float, default=SELECTED_FRAUD_THRESHOLD)
-    parser.add_argument("--write-errors", action="store_true", help="Write top 30 misroutes to docs/ERROR_SHEET.csv")
+    parser.add_argument("--write-errors", action="store_true", help="Write top 30 misroutes to docs/ERROR_SHEET_baseline.csv")
+    parser.add_argument(
+        "--predictions",
+        default=None,
+        help="Optional existing id,queue,confidence prediction CSV to use for --write-errors",
+    )
     args = parser.parse_args()
 
     train_df = pd.read_csv(args.train)
@@ -344,7 +400,19 @@ def main():
     print(f"Saved validation predictions to {BASELINE_PRED_PATH}")
 
     if args.write_errors:
-        export_error_sheet(val_df, final_pred_df, ERROR_SHEET_PATH, top_k=ERROR_TOP_K)
+        if args.predictions is None:
+            export_pred_df = final_pred_df
+        else:
+            try:
+                export_pred_df = load_prediction_csv(args.predictions)
+            except ValueError as exc:
+                parser.error(str(exc))
+        export_error_sheet(
+            val_df,
+            export_pred_df,
+            ERROR_SHEET_PATH,
+            top_k=ERROR_TOP_K,
+        )
 
 
 if __name__ == "__main__":
