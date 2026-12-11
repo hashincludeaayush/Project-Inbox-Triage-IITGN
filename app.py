@@ -87,7 +87,7 @@ def get_sample_batch_df(n_rows: int = 50) -> pd.DataFrame:
 
 def _init_session_state() -> None:
     if "triage_input" not in st.session_state:
-        st.session_state["triage_input"] = SAMPLE_MESSAGES["Fraud Alert"]
+        st.session_state["triage_input"] = "My card was stolen and there is a payment I do not recognise."
     if "batch_results" not in st.session_state:
         st.session_state["batch_results"] = None
 
@@ -137,7 +137,7 @@ def render_live_triage(models: dict, benchmark_df: pd.DataFrame) -> None:
 
     st.markdown('<div class="page-title">Live Inbox Triage Simulator</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="page-subtitle">Real-time 7-Queue Routing, Guardrail Explainer & Cross-Model Comparison</div>',
+        '<div class="page-subtitle">Real-time 7-Queue Routing, Guardrail Explainer &amp; Cross-Model Comparison</div>',
         unsafe_allow_html=True,
     )
 
@@ -193,14 +193,13 @@ def render_live_triage(models: dict, benchmark_df: pd.DataFrame) -> None:
             unsafe_allow_html=True,
         )
 
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    message = st.text_area(
-        "Incoming Customer Support Message",
-        key="triage_input",
-        height=88,
-        placeholder="Type or paste a banking support message (English or Hinglish)...",
-    )
-    st.markdown("</div>", unsafe_allow_html=True)
+    with st.container(border=True):
+        message = st.text_area(
+            "Incoming Customer Support Message",
+            key="triage_input",
+            height=84,
+            placeholder="Type or paste a banking support message (English or Hinglish)...",
+        )
 
     primary = predict_message_detailed(
         message,
@@ -243,37 +242,34 @@ def render_live_triage(models: dict, benchmark_df: pd.DataFrame) -> None:
 
     c1, c2, c3 = st.columns([1.25, 1.15, 0.95])
     with c1:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_queue_probabilities_chart(
-                primary["queue_probabilities"],
-                threshold if spec["supports_threshold"] else 0.0,
-                primary["queue"],
-            ),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_queue_probabilities_chart(
+                    primary["queue_probabilities"],
+                    threshold if spec["supports_threshold"] else 0.0,
+                    primary["queue"],
+                ),
+                width="stretch",
+                theme=None,
+            )
     with c2:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_top_intents_chart(primary["top_intents"]),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_top_intents_chart(primary["top_intents"]),
+                width="stretch",
+                theme=None,
+            )
     with c3:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_confidence_gauge(
-                primary["confidence"],
-                threshold if spec["supports_threshold"] else 0.50,
-                primary["queue"],
-            ),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_confidence_gauge(
+                    primary["confidence"],
+                    threshold if spec["supports_threshold"] else 0.50,
+                    primary["queue"],
+                ),
+                width="stretch",
+                theme=None,
+            )
 
 
 def render_operating_point(models: dict, benchmark_df: pd.DataFrame) -> None:
@@ -316,11 +312,11 @@ def render_operating_point(models: dict, benchmark_df: pd.DataFrame) -> None:
             sim_fraud_th = None
 
     st.markdown(
-        '<div class="page-title">Operating-Point & Business Cost Explorer</div>',
+        '<div class="page-title">Operating-Point &amp; Business Cost Explorer</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="page-subtitle">Client Acceptance Terms & Rs / 1,000 Message Cost Model (Validation Split, n=2,095)</div>',
+        '<div class="page-subtitle">Client Acceptance Terms &amp; Rs / 1,000 Message Cost Model (Validation Split, n=2,095)</div>',
         unsafe_allow_html=True,
     )
 
@@ -349,26 +345,24 @@ def render_operating_point(models: dict, benchmark_df: pd.DataFrame) -> None:
 
     r1_c1, r1_c2 = st.columns(2)
     with r1_c1:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_threshold_sweep_chart(
-                sweep_df,
-                selected_threshold=sim_threshold,
-                selected_cost=sim["total_cost_1k"],
-                selected_coverage=sim["coverage_pct"],
-            ),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_threshold_sweep_chart(
+                    sweep_df,
+                    selected_threshold=sim_threshold,
+                    selected_cost=sim["total_cost_1k"],
+                    selected_coverage=sim["coverage_pct"],
+                ),
+                width="stretch",
+                theme=None,
+            )
     with r1_c2:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_cost_breakdown_chart(benchmark_df),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_cost_breakdown_chart(benchmark_df),
+                width="stretch",
+                theme=None,
+            )
 
     pareto_sweeps = {
         "Mean Embedding": load_threshold_sweep_df("mean_embedding"),
@@ -378,13 +372,12 @@ def render_operating_point(models: dict, benchmark_df: pd.DataFrame) -> None:
     if "tfidf_lr_v2" in models:
         pareto_sweeps["TF-IDF + LR v2"] = load_threshold_sweep_df("tfidf_lr_v2", fraud_threshold=0.42)
 
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.altair_chart(
-        make_pareto_frontier_chart(pareto_sweeps),
-        width="stretch",
-        theme=None,
-    )
-    st.markdown("</div>", unsafe_allow_html=True)
+    with st.container(border=True):
+        st.altair_chart(
+            make_pareto_frontier_chart(pareto_sweeps),
+            width="stretch",
+            theme=None,
+        )
 
 
 def render_field_generalisation(models: dict, benchmark_df: pd.DataFrame) -> None:
@@ -410,12 +403,12 @@ def render_field_generalisation(models: dict, benchmark_df: pd.DataFrame) -> Non
     field_data = get_field_data(selected_field_model)
 
     st.markdown(
-        '<div class="page-title">Model Benchmark & Field Generalisation</div>',
+        '<div class="page-title">Model Benchmark &amp; Field Generalisation</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
         f'<div class="page-subtitle">Domain-Shift Analysis ({MODEL_SPECS[selected_field_model]["short_label"]}): '
-        "Validation vs. Field A (n=360) & Field B (n=40)</div>",
+        "Validation vs. Field A (n=360) &amp; Field B (n=40)</div>",
         unsafe_allow_html=True,
     )
 
@@ -444,37 +437,34 @@ def render_field_generalisation(models: dict, benchmark_df: pd.DataFrame) -> Non
         f"(Cohen's kappa = {agr.get('cohens_kappa', 1.0):.2f})."
     )
 
-    c1, c2, c3 = st.columns([1.05, 1.1, 1.05])
+    c1, c2, c3 = st.columns([1.05, 1.15, 1.00])
     with c1:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_field_comparison_chart(summary_df),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_field_comparison_chart(summary_df),
+                width="stretch",
+                theme=None,
+            )
     with c2:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_queue_allocation_chart(field_data["queue_dist_df"]),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_queue_allocation_chart(field_data["queue_dist_df"]),
+                width="stretch",
+                theme=None,
+            )
     with c3:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        if heatmap_choice.startswith("Field A"):
-            mat = field_data["field_a_matrix"]
-            title = "Field A Misroute Matrix"
-        else:
-            mat = field_data["field_b_matrix"]
-            title = "Field B Misroute Matrix"
-        st.altair_chart(
-            make_confusion_heatmap(mat, title),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            if heatmap_choice.startswith("Field A"):
+                mat = field_data["field_a_matrix"]
+                title = "Field A Misroute Matrix"
+            else:
+                mat = field_data["field_b_matrix"]
+                title = "Field B Misroute Matrix"
+            st.altair_chart(
+                make_confusion_heatmap(mat, title),
+                width="stretch",
+                theme=None,
+            )
 
     with st.expander("Official Common Validation Benchmark (All Models + All-Human)", expanded=False):
         display_cols = [
@@ -518,76 +508,73 @@ def render_error_batch_inspector(models: dict) -> None:
         )
 
     st.markdown(
-        '<div class="page-title">Error Audit & Batch CSV Triage Inspector</div>',
+        '<div class="page-title">Error Audit &amp; Batch CSV Triage Inspector</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="page-subtitle">Inspect Misroutes, Fraud Failures & Score Custom CSV Batches</div>',
+        '<div class="page-subtitle">Inspect Misroutes, Fraud Failures &amp; Score Custom CSV Batches</div>',
         unsafe_allow_html=True,
     )
 
     top_l, top_r = st.columns([1.15, 0.95])
     with top_l:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        uploaded = st.file_uploader(
-            "Drop an id,text CSV file here (or run on a 50-message validation sample)",
-            type=["csv"],
-        )
-        if uploaded is not None:
-            batch_df = pd.read_csv(uploaded, dtype=str, keep_default_na=False)
-            source_label = f"{uploaded.name} ({len(batch_df)} rows)"
-        else:
-            batch_df = get_sample_batch_df(50)
-            source_label = f"Sample validation slice ({len(batch_df)} rows)"
-
-        st.caption(f"Loaded batch: **{source_label}**")
-        if "text" not in batch_df.columns:
-            st.error("Uploaded CSV must contain a 'text' column (and ideally 'id').")
-            st.markdown("</div>", unsafe_allow_html=True)
-            return
-
-        btn_c1, btn_c2 = st.columns(2)
-        with btn_c1:
-            run_clicked = st.button("Run Batch Triage", type="primary", width="stretch")
-
-        batch_key = (source_label, batch_model)
-        if (
-            run_clicked
-            or st.session_state["batch_results"] is None
-            or st.session_state.get("batch_source_key") != batch_key
-        ):
-            spec = MODEL_SPECS[batch_model]
-            scored = predict_batch(
-                batch_df,
-                model_key=batch_model,
-                models=models,
-                threshold=spec["default_threshold"],
-                fraud_threshold=spec["default_fraud_threshold"],
+        with st.container(border=True):
+            uploaded = st.file_uploader(
+                "Drop an id,text CSV file here (or run on a 50-message validation sample)",
+                type=["csv"],
             )
-            st.session_state["batch_results"] = scored
-            st.session_state["batch_source_key"] = batch_key
+            if uploaded is not None:
+                batch_df = pd.read_csv(uploaded, dtype=str, keep_default_na=False)
+                source_label = f"{uploaded.name} ({len(batch_df)} rows)"
+            else:
+                batch_df = get_sample_batch_df(50)
+                source_label = f"Sample validation slice ({len(batch_df)} rows)"
 
-        batch_out = st.session_state["batch_results"]
-        with btn_c2:
-            csv_bytes = batch_out[["id", "queue", "confidence"]].to_csv(index=False).encode("utf-8")
-            st.download_button(
-                "Download CSV",
-                data=csv_bytes,
-                file_name=f"batch_predictions_{batch_model}.csv",
-                mime="text/csv",
-                width="stretch",
-            )
-        st.markdown("</div>", unsafe_allow_html=True)
+            st.caption(f"Loaded batch: **{source_label}**")
+            if "text" not in batch_df.columns:
+                st.error("Uploaded CSV must contain a 'text' column (and ideally 'id').")
+                return
+
+            btn_c1, btn_c2 = st.columns(2)
+            with btn_c1:
+                run_clicked = st.button("Run Batch Triage", type="primary", width="stretch")
+
+            batch_key = (source_label, batch_model)
+            if (
+                run_clicked
+                or st.session_state["batch_results"] is None
+                or st.session_state.get("batch_source_key") != batch_key
+            ):
+                spec = MODEL_SPECS[batch_model]
+                scored = predict_batch(
+                    batch_df,
+                    model_key=batch_model,
+                    models=models,
+                    threshold=spec["default_threshold"],
+                    fraud_threshold=spec["default_fraud_threshold"],
+                )
+                st.session_state["batch_results"] = scored
+                st.session_state["batch_source_key"] = batch_key
+
+            batch_out = st.session_state["batch_results"]
+            with btn_c2:
+                csv_bytes = batch_out[["id", "queue", "confidence"]].to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    "Download CSV",
+                    data=csv_bytes,
+                    file_name=f"batch_predictions_{batch_model}.csv",
+                    mime="text/csv",
+                    width="stretch",
+                )
 
     with top_r:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        counts = batch_out["queue"].value_counts()
-        st.altair_chart(
-            make_batch_donut_chart(counts),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            counts = batch_out["queue"].value_counts()
+            st.altair_chart(
+                make_batch_donut_chart(counts),
+                width="stretch",
+                theme=None,
+            )
 
     error_df = load_error_inspector_data(selected_audit)
     if search_query.strip():
@@ -609,26 +596,23 @@ def render_error_batch_inspector(models: dict) -> None:
 
     mid_l, mid_r = st.columns(2)
     with mid_l:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_confidence_distribution_chart(conf_df, threshold=conf_thr),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_confidence_distribution_chart(conf_df, threshold=conf_thr),
+                width="stretch",
+                theme=None,
+            )
     with mid_r:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-        st.altair_chart(
-            make_error_tags_chart(filtered_errors),
-            width="stretch",
-            theme=None,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.altair_chart(
+                make_error_tags_chart(filtered_errors),
+                width="stretch",
+                theme=None,
+            )
 
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.markdown(f"**Misroute & Fraud Error Log** ({len(filtered_errors)} rows)")
-    st.dataframe(filtered_errors, width="stretch", hide_index=True, height=280)
-    st.markdown("</div>", unsafe_allow_html=True)
+    with st.container(border=True):
+        st.markdown(f"**Misroute & Fraud Error Log** ({len(filtered_errors)} rows)")
+        st.dataframe(filtered_errors, width="stretch", hide_index=True, height=280)
 
 
 def main() -> None:
@@ -654,7 +638,7 @@ def main() -> None:
     models = get_models()
     benchmark_df = get_benchmark_df()
 
-    main_col, right_col = st.columns([3.85, 1.05], gap="medium")
+    main_col, right_col = st.columns([3.65, 1.20], gap="medium")
 
     with right_col:
         st.markdown(
