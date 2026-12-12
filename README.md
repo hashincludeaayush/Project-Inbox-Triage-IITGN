@@ -97,12 +97,12 @@ The saved checkpoint and shared model configuration are included on this branch.
 
 | Member | GitHub | Role | Main video chapter |
 |---|---|---|---|
-| Harsh | @harshavardhanraj197-tech | Data and Evaluation Owner | Not recorded |
-| Nisha | @Nisha-Kherala | Baseline and Operating-Point Owner | Not recorded |
-| Malav | @MalavIITGN | Neural Model Owner | Not recorded |
-| Aayush | @hashincludeaayush | Product and Field Owner | Not recorded |
+| Harsh | @harshavardhanraj197-tech | Data and Evaluation Owner | Recorded |
+| Nisha | @Nisha-Kherala | Baseline and Operating-Point Owner | Recorded |
+| Malav | @MalavIITGN | Neural Model Owner | Recorded |
+| Aayush | @hashincludeaayush | Product and Field Owner | Recorded |
 
-See [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) for the evidence map. Video files and chapter timings are not yet recorded; see [video/README.md](video/README.md) for the requirements.
+See [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) for the evidence map. Main video chapters are recorded; see [video/README.md](video/README.md) for final assembly and chapter-timing requirements.
 
 ## Data sources and licences
 
